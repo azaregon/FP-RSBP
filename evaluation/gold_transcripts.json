@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "description": "5 independently hand-labelled gold transcripts for ITS Informatics Study Path Planner evaluation (E1, E2, E3, E4). All personas are fictional/anonymized.",
+  "policy": {
+    "pass_threshold": "C",
+    "skill_threshold": "B"
+  },
+  "transcripts": [
+    {
+      "id": "GOLD_01_RANI_DS_FAIL",
+      "name": "Rani (Sem 3 — DS Track w/ Failed Linear Algebra)",
+      "current_semester": 3,
+      "default_max_sks": 24,
+      "transcript": [
+        {"course_code": "EF234101", "grade": "A", "semester": 1, "status": "PASSED"},
+        {"course_code": "KM234101", "grade": "AB", "semester": 1, "status": "PASSED"},
+        {"course_code": "EF234103", "grade": "E", "semester": 1, "status": "FAILED"},
+        {"course_code": "KM234201", "grade": "B", "semester": 2, "status": "PASSED"},
+        {"course_code": "EF234201", "grade": "A", "semester": 2, "status": "PASSED"},
+        {"course_code": "EF234305", "grade": "AB", "semester": 3, "status": "PASSED"},
+        {"course_code": "EF234306", "grade": "B", "semester": 3, "status": "PASSED"},
+        {"course_code": "EF234402", "grade": "A", "semester": 3, "status": "PASSED"},
+        {"course_code": "EF234404", "grade": "AB", "semester": 3, "status": "PASSED"}
+      ],
+      "expected_mastered_skills": ["SK01", "SK02", "SK04", "SK05"],
+      "expected_weak_skills": [],
+      "what_if_cases": [
+        {"label": "fail_ef234406", "simulated_failures": [{"course_code": "EF234406", "mode": "fail"}]},
+        {"label": "skip_ef234511", "simulated_failures": [{"course_code": "EF234511", "mode": "skip"}]}
+      ]
+    },
+    {
+      "id": "GOLD_02_BUDI_CS",
+      "name": "Budi (Sem 4 — Cybersecurity Foundation)",
+      "current_semester": 4,
+      "default_max_sks": 24,
+      "transcript": [
+        {"course_code": "EF234101", "grade": "AB", "semester": 1, "status": "PASSED"},
+        {"course_code": "EF234102", "grade": "B", "semester": 1, "status": "PASSED"},
+        {"course_code": "EF234201", "grade": "B", "semester": 2, "status": "PASSED"},
+        {"course_code": "EF234202", "grade": "A", "semester": 2, "status": "PASSED"},
+        {"course_code": "EF234303", "grade": "A", "semester": 3, "status": "PASSED"}
+      ],
+      "expected_mastered_skills": ["SK01", "SK02", "SK11", "SK12"],
+      "expected_weak_skills": [],
+      "what_if_cases": [
+        {"label": "fail_ef234303", "simulated_failures": [{"course_code": "EF234303", "mode": "fail"}]},
+        {"label": "fail_ef234502", "simulated_failures": [{"course_code": "EF234502", "mode": "fail"}]}
+      ]
+    },
+    {
+      "id": "GOLD_03_SARI_WD",
+      "name": "Sari (Sem 4 — Web Developer Foundation)",
+      "current_semester": 4,
+      "default_max_sks": 24,
+      "transcript": [
+        {"course_code": "EF234101", "grade": "A", "semester": 1, "status": "PASSED"},
+        {"course_code": "EF234201", "grade": "AB", "semester": 2, "status": "PASSED"},
+        {"course_code": "EF234301", "grade": "A", "semester": 3, "status": "PASSED"},
+        {"course_code": "EF234302", "grade": "A", "semester": 3, "status": "PASSED"},
+        {"course_code": "EF234404", "grade": "B", "semester": 4, "status": "PASSED"}
+      ],
+      "expected_mastered_skills": ["SK01", "SK02", "SK05", "SK17", "SK19"],
+      "expected_weak_skills": [],
+      "what_if_cases": [
+        {"label": "fail_ef234302", "simulated_failures": [{"course_code": "EF234302", "mode": "fail"}]},
+        {"label": "skip_ef234613", "simulated_failures": [{"course_code": "EF234613", "mode": "skip"}]}
+      ]
+    },
+    {
+      "id": "GOLD_04_DIMAS_WEAK_BOUNDARY",
+      "name": "Dimas (Sem 3 — Dual Grade Boundary C/BC vs B vs D)",
+      "current_semester": 3,
+      "default_max_sks": 22,
+      "transcript": [
+        {"course_code": "EF234101", "grade": "C", "semester": 1, "status": "PASSED"},
+        {"course_code": "EF234102", "grade": "B", "semester": 1, "status": "PASSED"},
+        {"course_code": "EF234103", "grade": "B", "semester": 1, "status": "PASSED"},
+        {"course_code": "EF234201", "grade": "BC", "semester": 2, "status": "PASSED"},
+        {"course_code": "EF234202", "grade": "C", "semester": 2, "status": "PASSED"},
+        {"course_code": "EF234301", "grade": "A", "semester": 3, "status": "PASSED"},
+        {"course_code": "EF234303", "grade": "D", "semester": 3, "status": "FAILED"}
+      ],
+      "expected_mastered_skills": ["SK03", "SK17"],
+      "expected_weak_skills": ["SK01", "SK02", "SK12"],
+      "what_if_cases": [
+        {"label": "fail_ef234103", "simulated_failures": [{"course_code": "EF234103", "mode": "fail"}]},
+        {"label": "fail_ef234404", "simulated_failures": [{"course_code": "EF234404", "mode": "fail"}]}
+      ]
+    },
+    {
+      "id": "GOLD_05_NADIA_ADV_SEM5",
+      "name": "Nadia (Sem 5 — Multi-Domain Advanced Student)",
+      "current_semester": 5,
+      "default_max_sks": 24,
+      "transcript": [
+        {"course_code": "EF234101", "grade": "A", "semester": 1, "status": "PASSED"},
+        {"course_code": "EF234102", "grade": "AB", "semester": 1, "status": "PASSED"},
+        {"course_code": "EF234103", "grade": "A", "semester": 1, "status": "PASSED"},
+        {"course_code": "KM234101", "grade": "B", "semester": 1, "status": "PASSED"},
+        {"course_code": "EF234201", "grade": "A", "semester": 2, "status": "PASSED"},
+        {"course_code": "EF234202", "grade": "B", "semester": 2, "status": "PASSED"},
+        {"course_code": "KM234201", "grade": 	"B", "semester": 2, "status": "PASSED"},
+        {"course_code": "EF234301", "grade": "AB", "semester": 3, "status": "PASSED"},
+        {"course_code": "EF234302", "grade": "C", "semester": 3, "status": "PASSED"},
+        {"course_code": "EF234303", "grade": "B", "semester": 3, "status": "PASSED"},
+        {"course_code": "EF234305", "grade": "AB", "semester": 3, "status": "PASSED"},
+        {"course_code": "EF234306", "grade": "A", "semester": 3, "status": "PASSED"},
+        {"course_code": "EF234402", "grade": "B", "semester": 4, "status": "PASSED"},
+        {"course_code": "EF234404", "grade": "A", "semester": 4, "status": "PASSED"},
+        {"course_code": "EF234405", "grade": "AB", "semester": 4, "status": "PASSED"},
+        {"course_code": "EF234406", "grade": "A", "semester": 4, "status": "PASSED"},
+        {"course_code": "EF234501", "grade": "B", "semester": 5, "status": "PASSED"},
+        {"course_code": "EF234502", "grade": "AB", "semester": 5, "status": "PASSED"}
+      ],
+      "expected_mastered_skills": ["SK01", "SK02", "SK03", "SK04", "SK05", "SK06", "SK11", "SK12", "SK13", "SK17", "SK18"],
+      "expected_weak_skills": ["SK19"],
+      "what_if_cases": [
+        {"label": "fail_ef234615", "simulated_failures": [{"course_code": "EF234615", "mode": "fail"}]},
+        {"label": "skip_ef234611", "simulated_failures": [{"course_code": "EF234611", "mode": "skip"}]}
+      ]
+    }
+  ]
+}
