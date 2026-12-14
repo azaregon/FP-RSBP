@@ -1,0 +1,8 @@
+check_id,description,violations,status
+CHECK_A,Semua owl:Class memiliki rdfs:label,0,PASS (0 pelanggaran)
+CHECK_B,Semua relasi ObjectProperty memenuhi rdfs:domain dan rdfs:range,0,PASS (0 pelanggaran)
+CHECK_C,Tidak ada individu pada dua kelas yang owl:disjointWith,0,PASS (0 pelanggaran)
+CHECK_D,Setiap Course memiliki tepat satu tipe konkret (CoreCourse XOR Elective),0,PASS (0 pelanggaran)
+CHECK_E,Setiap Skill memiliki tepat >=1 Topic (partOf) dan escoUri,0,PASS (0 pelanggaran)
+CHECK_F,Tidak ada siklus prasyarat pada ABox (prerequisiteOf+),0,PASS (0 pelanggaran)
+CHECK_G,Setiap Course mengajarkan >=1 Skill dan mencakup >=1 Topic,0,PASS (0 pelanggaran)
