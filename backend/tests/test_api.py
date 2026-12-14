@@ -20,10 +20,10 @@ def test_health_endpoint(client: TestClient) -> None:
     assert resp.status_code == 200
     data = resp.json()
     assert data["status"] == "ok"
-    assert data["reasoning_mode"] == "mock"
+    assert data["reasoning_mode"] in {"mock", "live"}
     assert data["graph_stats"]["courses"] == 61
-    assert data["graph_stats"]["professions"] == 3
-    assert data["graph_stats"]["skills"] == 21
+    assert data["graph_stats"]["professions"] == 8
+    assert data["graph_stats"]["skills"] == 38
     assert data["graph_stats"]["prerequisite_cycles"] == 0
     for key in ("neo4j", "gds", "prolog", "sympy", "z3"):
         assert key in data["components"]
@@ -34,7 +34,7 @@ def test_catalog_endpoint(client: TestClient) -> None:
     assert resp.status_code == 200
     data = resp.json()
     assert len(data["courses"]) == 61
-    assert len(data["professions"]) == 3
+    assert len(data["professions"]) == 8
     assert len(data["topics"]) == 8
     assert len(data["presets"]) == 3
 
@@ -179,8 +179,8 @@ def test_readiness_compare_and_differentiation(client: TestClient) -> None:
     )
     assert resp.status_code == 200
     data = resp.json()
-    assert len(data["professions"]) == 3
-    assert len(data["pairwise_course_diff_matrix"]) == 3
+    assert len(data["professions"]) == 8
+    assert len(data["pairwise_course_diff_matrix"]) == 28
     for pair in data["pairwise_course_diff_matrix"]:
         assert pair["symmetric_diff_count"] >= 3
         assert pair["meets_target"] is True

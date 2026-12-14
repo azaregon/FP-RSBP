@@ -1,7 +1,9 @@
 export type Grade = 'A' | 'AB' | 'B' | 'BC' | 'C' | 'D' | 'E';
+export type GradeOrIP = Grade | 'IP';
 export type OfferedTerm = 'odd' | 'even' | 'both';
 export type CourseCategory = 'core' | 'elective';
 export type PlannerEngine = 'z3' | 'greedy' | 'mock';
+export type WorkloadStrategy = 'finish_fast' | 'balanced' | 'light_final_year';
 
 export const GRADES: Grade[] = ['A', 'AB', 'B', 'BC', 'C', 'D', 'E'];
 
@@ -75,7 +77,7 @@ export interface TranscriptEntry {
   course_code: string;
   grade: Grade;
   semester?: number | null;
-  status?: 'PASSED' | 'FAILED' | null;
+  status?: 'PASSED' | 'FAILED' | 'IN_PROGRESS' | null;
 }
 
 export interface StudentPreset {
@@ -96,6 +98,11 @@ export interface CatalogResponse {
   presets: StudentPreset[];
 }
 
+export interface UnavailableOffering {
+  course_code: string;
+  semester: number;
+}
+
 export interface PlanOptions {
   skill_threshold: Grade;
   pass_threshold: Grade;
@@ -103,6 +110,17 @@ export interface PlanOptions {
   planner_engine: PlannerEngine;
   max_semester: number;
   retake_weak_courses: string[];
+  secondary_profession: string | null;
+  unavailable_offerings: UnavailableOffering[];
+  allow_final_year_coreq: boolean;
+  min_total_sks: number | null;
+  min_elective_sks: number | null;
+  workload_strategy: WorkloadStrategy;
+  pinned_courses: string[];
+  excluded_courses: string[];
+  internship_semester: number | null;
+  internship_sks_cap: number;
+  max_heavy_courses_per_sem: number | null;
 }
 
 export interface PlanGenerateRequest {
@@ -201,10 +219,35 @@ export interface SkillSummary {
 }
 
 export interface RemediationHint {
-  action_type: 'raise_sks_cap' | 'extend_horizon' | 'disable_term_parity';
+  action_type: 'raise_sks_cap' | 'extend_horizon' | 'disable_term_parity' | 'enable_coreq_waiver';
   label: string;
   description: string;
   params: Record<string, unknown>;
+}
+
+export interface CoreqWarning {
+  course_code: string;
+  course_name: string;
+  prereq_code: string;
+  prereq_name: string;
+  semester: number;
+  message: string;
+}
+
+export interface CareerPivotCost {
+  profession_id: string;
+  profession_name: string;
+  current_readiness_pct: number;
+  remaining_elective_sks: number;
+  matching_electives_taken: string[];
+}
+
+export interface MultiTrackAdvisory {
+  detected: boolean;
+  active_professions: string[];
+  cross_track_electives_taken: string[];
+  summary: string;
+  pivot_costs: CareerPivotCost[];
 }
 
 export interface UnsatDiagnostics {
@@ -241,11 +284,14 @@ export interface PlanGenerateResponse {
   status: 'optimal' | 'infeasible' | 'extended';
   current_semester: number;
   target_profession: { id: string; name: string; esco_code: string } | null;
+  secondary_profession: { id: string; name: string; esco_code: string } | null;
   target_topic: { id: string; name: string } | null;
   semesters: PlannedSemester[];
   explanations: Record<string, CourseExplanation>;
   skill_summary: SkillSummary;
   blocked_courses: BlockedCourseInfo[];
+  coreq_warnings: CoreqWarning[];
+  multi_track_advisory: MultiTrackAdvisory | null;
   unsat_diagnostics: UnsatDiagnostics | null;
   extended_plan: PlannedSemester[] | null;
   reasoning_trace: ReasoningTrace;
@@ -253,11 +299,14 @@ export interface PlanGenerateResponse {
 
 export interface SimulatedFailure {
   course_code: string;
-  mode: 'fail' | 'skip';
+  mode: 'fail' | 'skip' | 'unavailable';
+  semester?: number | null;
 }
 
 export interface WhatIfRequest extends PlanGenerateRequest {
   simulated_failures: SimulatedFailure[];
+  ips_sks_penalty?: number;
+  next_semester_sks_cap_override?: number | null;
 }
 
 export interface CourseSemesterDiff {
@@ -277,6 +326,9 @@ export interface WhatIfResponse {
   baseline_graduation_semester: number;
   revised_graduation_semester: number;
   graduation_delay_semesters: number;
+  next_semester_cap_before: number | null;
+  next_semester_cap_after: number | null;
+  coreq_warnings: CoreqWarning[];
   baseline_vs_revised_diff: CourseSemesterDiff[];
   baseline_plan: PlannedSemester[];
   revised_plan: PlannedSemester[];

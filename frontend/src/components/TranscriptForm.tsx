@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react';
-import { ChevronDown, ChevronRight, ChevronUp, RotateCcw, Search } from 'lucide-react';
+import { ChevronDown, ChevronRight, ChevronUp, Plus, RotateCcw, Search, X } from 'lucide-react';
 import {
   GRADES,
   type CatalogResponse,
   type Grade,
+  type GradeOrIP,
   type PlanOptions,
   type PlannerEngine,
   type StudentPreset,
+  type WorkloadStrategy,
 } from '../types/api';
 
 interface TranscriptFormProps {
@@ -14,8 +16,8 @@ interface TranscriptFormProps {
   activePresetId: string | null;
   currentSemester: number;
   onChangeCurrentSemester: (sem: number) => void;
-  transcriptMap: Record<string, Grade>;
-  onSetCourseGrade: (code: string, grade: Grade | null) => void;
+  transcriptMap: Record<string, GradeOrIP>;
+  onSetCourseGrade: (code: string, grade: GradeOrIP | null) => void;
   onApplyPreset: (preset: StudentPreset) => void;
   onClearTranscript: () => void;
   goalMode: 'profession' | 'topic';
@@ -82,10 +84,14 @@ export function TranscriptForm({
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'core' | 'elective' | 'selected'>('all');
   const [policyOpen, setPolicyOpen] = useState(false);
   const [expandedUpperSems, setExpandedUpperSems] = useState<Record<number, boolean>>({});
+  const [unavailCourse, setUnavailCourse] = useState('EF234511');
+  const [unavailSem, setUnavailSem] = useState(5);
+  const [prefCourse, setPrefCourse] = useState('EF234601');
 
   const stats = useMemo(() => {
     let passedSks = 0;
     let passedCount = 0;
+    let inProgressCount = 0;
     let weakCount = 0;
     let failedCount = 0;
     const passMin = GRADE_RANK[options.pass_threshold];
@@ -94,6 +100,10 @@ export function TranscriptForm({
     for (const c of catalog.courses) {
       const g = transcriptMap[c.code];
       if (!g) continue;
+      if (g === 'IP') {
+        inProgressCount++;
+        continue;
+      }
       if (GRADE_RANK[g] < passMin) {
         failedCount++;
       } else {
@@ -102,7 +112,7 @@ export function TranscriptForm({
         if (GRADE_RANK[g] < skillMin) weakCount++;
       }
     }
-    return { passedSks, passedCount, weakCount, failedCount };
+    return { passedSks, passedCount, inProgressCount, weakCount, failedCount };
   }, [catalog.courses, transcriptMap, options.pass_threshold, options.skill_threshold]);
 
   const groupedCourses = useMemo(() => {
@@ -182,6 +192,9 @@ export function TranscriptForm({
               <span className="text-[#171717]">
                 {stats.passedCount} passed ({stats.passedSks} SKS)
               </span>
+              {stats.inProgressCount > 0 && (
+                <span className="text-[#1e40af]">{stats.inProgressCount} IP</span>
+              )}
               {stats.weakCount > 0 && (
                 <span className="text-[#b45309]">{stats.weakCount} weak</span>
               )}
@@ -318,6 +331,20 @@ export function TranscriptForm({
                               >
                                 —
                               </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onSetCourseGrade(course.code, currentGrade === 'IP' ? null : 'IP')
+                                }
+                                title="Currently taking this semester (In Progress)"
+                                className={`h-7 rounded-[6px] border px-1.5 font-mono text-xs transition-colors duration-150 ${
+                                  currentGrade === 'IP'
+                                    ? 'border-[#1d4ed8] bg-[#1d4ed8] text-white'
+                                    : 'border-[#171717]/[0.08] bg-[#ffffff] text-[#525252] hover:border-[#1d4ed8]/40 hover:text-[#1e40af]'
+                                }`}
+                              >
+                                IP
+                              </button>
                               {GRADES.map((g) => (
                                 <button
                                   key={g}
@@ -356,28 +383,44 @@ export function TranscriptForm({
           <div className="card-surface rounded-xl p-5">
             <h2 className="text-base font-medium text-[#171717]">Standing &amp; target</h2>
 
-            <div className="mt-4">
-              <div className="flex items-center justify-between text-xs text-[#525252]">
-                <span>Completed semester</span>
-                <span className="font-mono tabular text-[#737373]">
-                  Starts Sem {currentSemester + 1} ({(currentSemester + 1) % 2 === 1 ? 'Ganjil' : 'Genap'})
-                </span>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <div>
+                <div className="text-xs text-[#525252]">Completed semester</div>
+                <div className="mt-1.5 grid grid-cols-7 gap-1">
+                  {[1, 2, 3, 4, 5, 6, 7].map((s) => (
+                    <button
+                      key={s}
+                      type="button"
+                      onClick={() => onChangeCurrentSemester(s)}
+                      className={`h-8 rounded-md border font-mono text-xs tabular transition-colors duration-150 ${
+                        currentSemester === s
+                          ? 'border-[#171717] bg-[#171717] font-medium text-white'
+                          : 'border-[#171717]/[0.08] bg-[#fafafa] text-[#525252] hover:border-[#171717]/20 hover:text-[#171717]'
+                      }`}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
               </div>
-              <div className="mt-2 grid grid-cols-7 gap-1">
-                {[1, 2, 3, 4, 5, 6, 7].map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => onChangeCurrentSemester(s)}
-                    className={`h-8 rounded-lg border font-mono text-xs tabular transition-colors duration-150 ${
-                      currentSemester === s
-                        ? 'border-[#171717] bg-[#171717] font-medium text-white'
-                        : 'border-[#171717]/[0.08] bg-[#fafafa] text-[#525252] hover:border-[#171717]/20 hover:text-[#171717]'
-                    }`}
-                  >
-                    S{s}
-                  </button>
-                ))}
+              <div>
+                <div className="text-xs text-[#525252]">Target graduation</div>
+                <div className="mt-1.5 grid grid-cols-4 gap-1">
+                  {[7, 8, 9, 10].map((h) => (
+                    <button
+                      key={h}
+                      type="button"
+                      onClick={() => onChangeOptions({ ...options, max_semester: h })}
+                      className={`h-8 rounded-md border font-mono text-xs tabular transition-colors duration-150 ${
+                        options.max_semester === h
+                          ? 'border-[#1d4ed8] bg-[#1d4ed8] font-medium text-white'
+                          : 'border-[#171717]/[0.08] bg-[#fafafa] text-[#525252] hover:border-[#171717]/20 hover:text-[#171717]'
+                      }`}
+                    >
+                      S{h}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -408,33 +451,63 @@ export function TranscriptForm({
               </div>
 
               {goalMode === 'profession' ? (
-                <div className="mt-3 space-y-2">
-                  {catalog.professions.map((p) => {
-                    const active = targetProfession === p.id;
-                    return (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => onChangeTargetProfession(p.id)}
-                        className={`flex w-full items-center justify-between rounded-lg border px-3 py-2.5 text-left transition-colors duration-150 ${
-                          active
-                            ? 'border-[#1d4ed8] bg-[#1d4ed8]/[0.04]'
-                            : 'border-[#171717]/[0.08] bg-[#ffffff] hover:border-[#171717]/20'
-                        }`}
-                      >
-                        <div>
-                          <div className="text-sm font-medium text-[#171717]">{p.name}</div>
-                          <div className="mt-0.5 font-mono text-xs tabular text-[#737373]">
-                            ESCO {p.esco_code} · {p.required_skills.length} skills
+                <div className="mt-3 space-y-2.5">
+                  <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 xl:grid-cols-1">
+                    {catalog.professions.map((p) => {
+                      const active = targetProfession === p.id;
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => onChangeTargetProfession(p.id)}
+                          className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left transition-colors duration-150 ${
+                            active
+                              ? 'border-[#1d4ed8] bg-[#1d4ed8]/[0.04]'
+                              : 'border-[#171717]/[0.08] bg-[#ffffff] hover:border-[#171717]/20'
+                          }`}
+                        >
+                          <div className="min-w-0 pr-2">
+                            <div className="truncate text-xs font-medium text-[#171717]">
+                              {p.name}
+                            </div>
+                            <div className="mt-0.5 font-mono text-[11px] tabular text-[#737373]">
+                              ESCO {p.esco_code} · {p.required_skills.length} skills
+                            </div>
                           </div>
-                        </div>
-                        <span
-                          className="h-2 w-2 rounded-full"
-                          style={{ backgroundColor: active ? '#1d4ed8' : 'transparent' }}
-                        />
-                      </button>
-                    );
-                  })}
+                          <span
+                            className="h-2 w-2 shrink-0 rounded-full"
+                            style={{ backgroundColor: active ? '#1d4ed8' : 'transparent' }}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Secondary Hybrid Profession Selector */}
+                  <div className="pt-1">
+                    <label className="block text-xs text-[#737373]">
+                      Secondary track (optional 70/30 hybrid)
+                    </label>
+                    <select
+                      value={options.secondary_profession ?? ''}
+                      onChange={(e) =>
+                        onChangeOptions({
+                          ...options,
+                          secondary_profession: e.target.value || null,
+                        })
+                      }
+                      className="hairline mt-1 h-9 w-full rounded-lg bg-[#fafafa] px-2.5 text-xs text-[#171717]"
+                    >
+                      <option value="">None (single career focus)</option>
+                      {catalog.professions
+                        .filter((p) => p.id !== targetProfession)
+                        .map((p) => (
+                          <option key={p.id} value={p.id}>
+                            + {p.name}
+                          </option>
+                        ))}
+                    </select>
+                  </div>
                 </div>
               ) : (
                 <div className="mt-3 grid grid-cols-2 gap-2">
@@ -513,19 +586,46 @@ export function TranscriptForm({
                 );
               })}
             </div>
+            {/* Internship / MSIB Semester Cap Preset */}
+            <div className="hairline-t mt-4 pt-3">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-[#525252]">Internship / MSIB semester (9 SKS cap)</span>
+                <div className="flex items-center gap-1">
+                  {[null, 6, 7, 8].map((semVal) => {
+                    const active = options.internship_semester === semVal;
+                    return (
+                      <button
+                        key={String(semVal)}
+                        type="button"
+                        onClick={() =>
+                          onChangeOptions({ ...options, internship_semester: semVal })
+                        }
+                        className={`h-7 rounded-[6px] border px-2 font-mono text-xs transition-colors duration-150 ${
+                          active
+                            ? 'border-[#171717] bg-[#171717] text-white'
+                            : 'border-[#171717]/[0.08] bg-[#fafafa] text-[#525252] hover:text-[#171717]'
+                        }`}
+                      >
+                        {semVal === null ? 'Off' : `S${semVal}`}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Collapsible Academic Policy */}
+          {/* Collapsible Planning Variables & Policy */}
           <div className="card-surface rounded-xl">
             <button
               type="button"
               onClick={() => setPolicyOpen((o) => !o)}
               className="flex h-12 w-full items-center justify-between px-5 text-left"
             >
-              <span className="text-sm font-medium text-[#171717]">Academic policy</span>
+              <span className="text-sm font-medium text-[#171717]">Planning variables &amp; policy</span>
               <span className="flex items-center gap-2 font-mono text-xs text-[#737373]">
                 <span>
-                  &ge;{options.skill_threshold} · {options.planner_engine.toUpperCase()}
+                  {options.workload_strategy.replace('_', ' ')} · &ge;{options.skill_threshold}
                 </span>
                 {policyOpen ? (
                   <ChevronUp size={16} strokeWidth={1.5} />
@@ -537,44 +637,288 @@ export function TranscriptForm({
 
             {policyOpen && (
               <div className="hairline-t space-y-4 p-5 text-xs">
+                {/* Workload Strategy & Max Heavy */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[#525252]">Skill threshold</label>
+                    <label className="block text-[#525252]">Workload strategy</label>
+                    <select
+                      value={options.workload_strategy}
+                      onChange={(e) =>
+                        onChangeOptions({
+                          ...options,
+                          workload_strategy: e.target.value as WorkloadStrategy,
+                        })
+                      }
+                      className="hairline mt-1.5 h-9 w-full rounded-lg bg-[#fafafa] px-2.5 text-xs text-[#171717]"
+                    >
+                      <option value="finish_fast">Finish fast</option>
+                      <option value="balanced">Balanced SKS</option>
+                      <option value="light_final_year">Light final year</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[#525252]">Max heavy MK / sem</label>
+                    <select
+                      value={options.max_heavy_courses_per_sem ?? ''}
+                      onChange={(e) =>
+                        onChangeOptions({
+                          ...options,
+                          max_heavy_courses_per_sem: e.target.value ? Number(e.target.value) : null,
+                        })
+                      }
+                      className="hairline mt-1.5 h-9 w-full rounded-lg bg-[#fafafa] px-2.5 font-mono text-xs text-[#171717]"
+                    >
+                      <option value="">No limit</option>
+                      <option value="2">Max 2 heavy</option>
+                      <option value="3">Max 3 heavy</option>
+                      <option value="4">Max 4 heavy</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Graduation SKS & Elective Quotas */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[#525252]">Min total SKS</label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={160}
+                      placeholder="Off (e.g. 144)"
+                      value={options.min_total_sks ?? ''}
+                      onChange={(e) =>
+                        onChangeOptions({
+                          ...options,
+                          min_total_sks: e.target.value ? Number(e.target.value) : null,
+                        })
+                      }
+                      className="hairline mt-1.5 h-9 w-full rounded-lg bg-[#fafafa] px-2.5 font-mono text-xs tabular text-[#171717]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[#525252]">Min elective SKS</label>
+                    <input
+                      type="number"
+                      min={0}
+                      max={48}
+                      placeholder="Off (e.g. 12)"
+                      value={options.min_elective_sks ?? ''}
+                      onChange={(e) =>
+                        onChangeOptions({
+                          ...options,
+                          min_elective_sks: e.target.value ? Number(e.target.value) : null,
+                        })
+                      }
+                      className="hairline mt-1.5 h-9 w-full rounded-lg bg-[#fafafa] px-2.5 font-mono text-xs tabular text-[#171717]"
+                    />
+                  </div>
+                </div>
+
+                {/* Unavailable Course Offerings */}
+                <div>
+                  <label className="block text-[#525252]">Unavailable course offerings</label>
+                  <div className="mt-1.5 flex gap-1.5">
+                    <select
+                      value={unavailCourse}
+                      onChange={(e) => setUnavailCourse(e.target.value)}
+                      className="hairline h-8 min-w-0 flex-1 rounded-lg bg-[#fafafa] px-2 text-xs text-[#171717]"
+                    >
+                      {catalog.courses
+                        .filter((c) => c.category === 'elective')
+                        .map((c) => (
+                          <option key={c.code} value={c.code}>
+                            {c.code} {c.name}
+                          </option>
+                        ))}
+                    </select>
+                    <input
+                      type="number"
+                      min={1}
+                      max={12}
+                      value={unavailSem}
+                      onChange={(e) => setUnavailSem(Number(e.target.value) || 5)}
+                      className="hairline h-8 w-14 rounded-lg bg-[#fafafa] text-center font-mono text-xs tabular text-[#171717]"
+                      title="Semester unavailable"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const exists = options.unavailable_offerings.some(
+                          (u) => u.course_code === unavailCourse && u.semester === unavailSem,
+                        );
+                        if (!exists) {
+                          onChangeOptions({
+                            ...options,
+                            unavailable_offerings: [
+                              ...options.unavailable_offerings,
+                              { course_code: unavailCourse, semester: unavailSem },
+                            ],
+                          });
+                        }
+                      }}
+                      className="hairline flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#ffffff] text-[#171717] hover:bg-[#f4f4f5]"
+                      title="Mark unavailable"
+                    >
+                      <Plus size={14} strokeWidth={1.5} />
+                    </button>
+                  </div>
+                  {options.unavailable_offerings.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {options.unavailable_offerings.map((u) => (
+                        <span
+                          key={`${u.course_code}_${u.semester}`}
+                          className="hairline inline-flex items-center gap-1 rounded-[4px] bg-[#fafafa] px-2 py-0.5 font-mono text-[#525252]"
+                        >
+                          {u.course_code} ≠ S{u.semester}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onChangeOptions({
+                                ...options,
+                                unavailable_offerings: options.unavailable_offerings.filter(
+                                  (x) =>
+                                    !(x.course_code === u.course_code && x.semester === u.semester),
+                                ),
+                              })
+                            }
+                            className="text-[#737373] hover:text-[#171717]"
+                          >
+                            <X size={12} strokeWidth={1.5} />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Pin / Avoid Electives */}
+                <div>
+                  <label className="block text-[#525252]">Personal elective preferences</label>
+                  <div className="mt-1.5 flex gap-1.5">
+                    <select
+                      value={prefCourse}
+                      onChange={(e) => setPrefCourse(e.target.value)}
+                      className="hairline h-8 min-w-0 flex-1 rounded-lg bg-[#fafafa] px-2 text-xs text-[#171717]"
+                    >
+                      {catalog.courses
+                        .filter((c) => c.category === 'elective')
+                        .map((c) => (
+                          <option key={c.code} value={c.code}>
+                            {c.code} {c.name}
+                          </option>
+                        ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!options.pinned_courses.includes(prefCourse)) {
+                          onChangeOptions({
+                            ...options,
+                            pinned_courses: [...options.pinned_courses, prefCourse],
+                            excluded_courses: options.excluded_courses.filter((c) => c !== prefCourse),
+                          });
+                        }
+                      }}
+                      className="hairline h-8 rounded-lg bg-[#ffffff] px-2 font-medium text-[#1e40af] hover:bg-[#f4f4f5]"
+                    >
+                      Pin
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!options.excluded_courses.includes(prefCourse)) {
+                          onChangeOptions({
+                            ...options,
+                            excluded_courses: [...options.excluded_courses, prefCourse],
+                            pinned_courses: options.pinned_courses.filter((c) => c !== prefCourse),
+                          });
+                        }
+                      }}
+                      className="hairline h-8 rounded-lg bg-[#ffffff] px-2 font-medium text-[#b91c1c] hover:bg-[#f4f4f5]"
+                    >
+                      Avoid
+                    </button>
+                  </div>
+                  {(options.pinned_courses.length > 0 || options.excluded_courses.length > 0) && (
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {options.pinned_courses.map((c) => (
+                        <span
+                          key={`pin_${c}`}
+                          className="hairline inline-flex items-center gap-1 rounded-[4px] bg-[#fafafa] px-2 py-0.5 font-mono text-[#1e40af]"
+                        >
+                          +{c}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onChangeOptions({
+                                ...options,
+                                pinned_courses: options.pinned_courses.filter((x) => x !== c),
+                              })
+                            }
+                          >
+                            <X size={12} strokeWidth={1.5} />
+                          </button>
+                        </span>
+                      ))}
+                      {options.excluded_courses.map((c) => (
+                        <span
+                          key={`ex_${c}`}
+                          className="hairline inline-flex items-center gap-1 rounded-[4px] bg-[#fafafa] px-2 py-0.5 font-mono text-[#b91c1c]"
+                        >
+                          -{c}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onChangeOptions({
+                                ...options,
+                                excluded_courses: options.excluded_courses.filter((x) => x !== c),
+                              })
+                            }
+                          >
+                            <X size={12} strokeWidth={1.5} />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Grade Thresholds & Planner Engine */}
+                <div className="hairline-t grid grid-cols-3 gap-2 pt-3">
+                  <div>
+                    <label className="block text-[#525252]">Skill &ge;</label>
                     <select
                       value={options.skill_threshold}
                       onChange={(e) =>
                         onChangeOptions({ ...options, skill_threshold: e.target.value as Grade })
                       }
-                      className="hairline mt-1.5 h-9 w-full rounded-lg bg-[#fafafa] px-2.5 font-mono text-xs text-[#171717]"
+                      className="hairline mt-1 h-8 w-full rounded-lg bg-[#fafafa] px-2 font-mono text-xs text-[#171717]"
                     >
                       {(['A', 'AB', 'B', 'BC', 'C'] as Grade[]).map((g) => (
                         <option key={g} value={g}>
-                          &ge; {g}
+                          {g}
                         </option>
                       ))}
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[#525252]">Pass threshold</label>
+                    <label className="block text-[#525252]">Pass &ge;</label>
                     <select
                       value={options.pass_threshold}
                       onChange={(e) =>
                         onChangeOptions({ ...options, pass_threshold: e.target.value as Grade })
                       }
-                      className="hairline mt-1.5 h-9 w-full rounded-lg bg-[#fafafa] px-2.5 font-mono text-xs text-[#171717]"
+                      className="hairline mt-1 h-8 w-full rounded-lg bg-[#fafafa] px-2 font-mono text-xs text-[#171717]"
                     >
                       {(['B', 'BC', 'C', 'D'] as Grade[]).map((g) => (
                         <option key={g} value={g}>
-                          &ge; {g}
+                          {g}
                         </option>
                       ))}
                     </select>
                   </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[#525252]">Planner engine</label>
+                    <label className="block text-[#525252]">Engine</label>
                     <select
                       value={options.planner_engine}
                       onChange={(e) =>
@@ -583,44 +927,47 @@ export function TranscriptForm({
                           planner_engine: e.target.value as PlannerEngine,
                         })
                       }
-                      className="hairline mt-1.5 h-9 w-full rounded-lg bg-[#fafafa] px-2.5 text-xs text-[#171717]"
+                      className="hairline mt-1 h-8 w-full rounded-lg bg-[#fafafa] px-2 text-xs text-[#171717]"
                     >
-                      <option value="z3">Z3 MaxSMT</option>
-                      <option value="greedy">Greedy fallback</option>
+                      <option value="z3">Z3</option>
+                      <option value="greedy">Greedy</option>
                     </select>
-                  </div>
-                  <div>
-                    <label className="block text-[#525252]">Target horizon</label>
-                    <input
-                      type="number"
-                      min={6}
-                      max={12}
-                      value={options.max_semester}
-                      onChange={(e) =>
-                        onChangeOptions({
-                          ...options,
-                          max_semester: Math.max(6, Math.min(12, Number(e.target.value) || 8)),
-                        })
-                      }
-                      className="hairline mt-1.5 h-9 w-full rounded-lg bg-[#fafafa] px-2.5 font-mono text-xs tabular text-[#171717]"
-                    />
                   </div>
                 </div>
 
-                <label className="hairline flex items-center justify-between rounded-lg bg-[#fafafa] px-3 py-2.5">
-                  <div>
-                    <div className="text-xs font-medium text-[#171717]">Enforce Ganjil / Genap parity</div>
-                    <div className="text-xs text-[#737373]">Schedule courses only in their offered term</div>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={options.enforce_term_parity}
-                    onChange={(e) =>
-                      onChangeOptions({ ...options, enforce_term_parity: e.target.checked })
-                    }
-                    className="h-4 w-4 accent-[#1d4ed8]"
-                  />
-                </label>
+                <div className="space-y-2">
+                  <label className="hairline flex items-center justify-between rounded-lg bg-[#fafafa] px-3 py-2">
+                    <div>
+                      <div className="font-medium text-[#171717]">Enforce Ganjil / Genap parity</div>
+                      <div className="text-[#737373]">Schedule courses only in their offered term</div>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={options.enforce_term_parity}
+                      onChange={(e) =>
+                        onChangeOptions({ ...options, enforce_term_parity: e.target.checked })
+                      }
+                      className="h-4 w-4 accent-[#1d4ed8]"
+                    />
+                  </label>
+
+                  <label className="hairline flex items-center justify-between rounded-lg bg-[#fafafa] px-3 py-2">
+                    <div>
+                      <div className="font-medium text-[#171717]">Final-year co-requisite waiver</div>
+                      <div className="text-[#737373]">
+                        Allow concurrent prereq in final 2 sems (advisor warning)
+                      </div>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={options.allow_final_year_coreq}
+                      onChange={(e) =>
+                        onChangeOptions({ ...options, allow_final_year_coreq: e.target.checked })
+                      }
+                      className="h-4 w-4 accent-[#1d4ed8]"
+                    />
+                  </label>
+                </div>
               </div>
             )}
           </div>

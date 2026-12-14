@@ -62,7 +62,11 @@ export function SemesterBoard({
     0,
     Math.round((plan.skill_summary.projected_readiness_pct - plan.skill_summary.readiness_pct) * 10) / 10,
   );
-  const targetLabel = plan.target_profession?.name ?? plan.target_topic?.name ?? 'General Informatics';
+  const targetLabel = plan.target_profession
+    ? plan.secondary_profession
+      ? `${plan.target_profession.name} + ${plan.secondary_profession.name}`
+      : plan.target_profession.name
+    : (plan.target_topic?.name ?? 'General Informatics');
   const overflowDelta = Math.max(0, lastActiveSemester - 8);
 
   return (
@@ -268,6 +272,34 @@ export function SemesterBoard({
               )}
             </div>
           )}
+        </section>
+      )}
+
+      {/* Final-Year Co-requisite Waiver Warning Banner */}
+      {plan.coreq_warnings.length > 0 && (
+        <section
+          className="card-surface rounded-xl px-4 py-3 text-xs"
+          style={{ borderLeft: '3px solid #b91c1c' }}
+        >
+          <div className="font-medium text-[#b91c1c]">
+            Final-year co-requisite waiver active ({plan.coreq_warnings.length})
+          </div>
+          <ul className="mt-1 space-y-0.5 text-[#525252]">
+            {plan.coreq_warnings.map((w, i) => (
+              <li key={i}>· {w.message}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Multi-Track / Cross-Profession Pivot Advisory */}
+      {plan.multi_track_advisory?.detected && (
+        <section
+          className="card-surface rounded-xl px-4 py-3 text-xs"
+          style={{ borderLeft: '3px solid #1d4ed8' }}
+        >
+          <span className="font-medium text-[#171717]">Multi-track overlap: </span>
+          <span className="text-[#525252]">{plan.multi_track_advisory.summary}</span>
         </section>
       )}
 

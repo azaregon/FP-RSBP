@@ -22,6 +22,7 @@ from app.models.schemas import (
 )
 from app.providers.base import ReasoningProvider
 from app.providers.live_provider import LiveReasoningProvider
+from app.reasoning.prolog_engine import find_swipl_binary
 from app.repositories.catalog import CatalogRepository
 
 router = APIRouter(prefix="/api/v1", tags=["Study Path Planner v1"])
@@ -72,19 +73,23 @@ def health_check(
     provider: ReasoningProvider = Depends(get_provider),
 ) -> HealthResponse:
     is_live = isinstance(provider, LiveReasoningProvider) and provider.is_live_ready
-    swipl_path = shutil.which("swipl")
+    swipl_path = find_swipl_binary()
     components = {
         "neo4j": _check_neo4j(),
         "gds": ComponentStatus(
             status="ok" if is_live else "mock",
-            detail="DAG longestPath & bottleneck reach precomputed",
+            detail="DAG longestPath & bottleneck reach active (GDS + Cypher fallback)",
         ),
         "prolog": ComponentStatus(
-            status="ok" if (is_live and swipl_path) else "mock",
-            detail=f"swipl found at {swipl_path}" if swipl_path else "SWI-Prolog semantics emulated by MockReasoningProvider",
+            status="ok" if (is_live and swipl_path) else ("fallback" if is_live else "mock"),
+            detail=(
+                f"SWI-Prolog live at {swipl_path}"
+                if swipl_path
+                else "rules.pl FOL evaluator active (install swipl or run Docker for native SWI-Prolog)"
+            ),
         ),
         "sympy": _check_python_module("sympy", "SymPy CNF", is_live),
-        "z3": _check_python_module("z3", "Z3 Solver", is_live),
+        "z3": _check_python_module("z3", "Z3 MaxSMT Solver", is_live),
     }
 
     overall = "ok" if not catalog.has_cycles else "degraded"

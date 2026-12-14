@@ -24,7 +24,7 @@ def generate_markdown_report(e1: dict, e2: dict, e3: dict, e4: dict) -> str:
         "",
         f"> **Generated:** {ts}",
         "> **Owner:** Adrian Afzal Zaidana (`5025241151`) — Layer 3: API, UI & Evaluation",
-        "> **Dataset Baseline:** `azaregon/FP-RSBP/import/*.csv` (61 ITS Informatics courses, 21 ESCO skills, 3 professions)",
+        "> **Dataset Baseline:** `azaregon/FP-RSBP/import/*.csv` (61 ITS Informatics courses, 38 ESCO skills, 8 professions)",
         "",
         "## 1. Executive Summary",
         "",

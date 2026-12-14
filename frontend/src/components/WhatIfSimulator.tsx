@@ -8,8 +8,12 @@ import type {
 
 interface WhatIfSimulatorProps {
   catalog: CatalogResponse;
+  currentSemester: number;
+  inProgressCodes: string[];
   simulations: SimulatedFailure[];
   onChangeSimulations: (next: SimulatedFailure[]) => void;
+  ipsSksPenalty: number;
+  onChangeIpsSksPenalty: (penalty: number) => void;
   result: WhatIfResponse | null;
   loading: boolean;
   onRunSimulation: (overrideSims?: SimulatedFailure[]) => void;
@@ -24,14 +28,18 @@ const QUICK_BOTTLENECKS = [
 
 export function WhatIfSimulator({
   catalog,
+  currentSemester,
+  inProgressCodes,
   simulations,
   onChangeSimulations,
+  ipsSksPenalty,
+  onChangeIpsSksPenalty,
   result,
   loading,
   onRunSimulation,
 }: WhatIfSimulatorProps) {
   const [selectedCode, setSelectedCode] = useState('EF234303');
-  const [selectedMode, setSelectedMode] = useState<'fail' | 'skip'>('fail');
+  const [selectedMode, setSelectedMode] = useState<'fail' | 'skip' | 'unavailable'>('fail');
   const [viewMode, setViewMode] = useState<'diff' | 'timeline'>('diff');
 
   const courseByCode = useMemo(
@@ -44,7 +52,11 @@ export function WhatIfSimulator({
     const filtered = simulations.filter((s) => s.course_code !== selectedCode);
     const next: SimulatedFailure[] = [
       ...filtered,
-      { course_code: selectedCode, mode: selectedMode },
+      {
+        course_code: selectedCode,
+        mode: selectedMode,
+        semester: selectedMode === 'unavailable' ? currentSemester + 1 : undefined,
+      },
     ];
     onChangeSimulations(next);
     onRunSimulation(next);
@@ -131,6 +143,17 @@ export function WhatIfSimulator({
             >
               Skip
             </button>
+            <button
+              type="button"
+              onClick={() => setSelectedMode('unavailable')}
+              className={`h-9 rounded-[6px] px-3 transition-colors duration-150 ${
+                selectedMode === 'unavailable'
+                  ? 'bg-[#ffffff] font-medium text-[#1e40af] shadow-[0_1px_2px_rgba(0,0,0,0.05)]'
+                  : 'text-[#525252] hover:text-[#171717]'
+              }`}
+            >
+              Unavailable
+            </button>
           </div>
 
           <button
@@ -142,6 +165,43 @@ export function WhatIfSimulator({
             <Plus size={16} strokeWidth={1.5} />
             Simulate
           </button>
+        </div>
+
+        {/* IPS Credit Penalty & Currently In-Progress Courses */}
+        <div className="hairline-t mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[#525252]">IPS credit penalty on Sem {currentSemester + 1}</span>
+            {[0, 4, 6].map((pen) => (
+              <button
+                key={pen}
+                type="button"
+                onClick={() => onChangeIpsSksPenalty(pen)}
+                className={`h-7 rounded-[6px] border px-2 font-mono transition-colors duration-150 ${
+                  ipsSksPenalty === pen
+                    ? 'border-[#171717] bg-[#171717] text-white'
+                    : 'border-[#171717]/[0.08] bg-[#fafafa] text-[#525252] hover:text-[#171717]'
+                }`}
+              >
+                {pen === 0 ? 'None' : `-${pen} SKS / fail`}
+              </button>
+            ))}
+          </div>
+
+          {inProgressCodes.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-[#737373]">Fail in-progress:</span>
+              {inProgressCodes.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => triggerQuick(code)}
+                  className="hairline h-7 rounded-[6px] bg-[#fafafa] px-2 font-mono text-[#1e40af] hover:bg-[#f4f4f5]"
+                >
+                  {code}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {simulations.length > 0 && (
@@ -222,7 +282,11 @@ export function WhatIfSimulator({
                 {result.baseline_vs_revised_diff.length}
               </div>
               <div className="mt-2 font-mono text-xs tabular text-[#737373]">
-                Solved in {result.reasoning_trace.solve_time_ms} ms
+                {result.next_semester_cap_before !== null &&
+                result.next_semester_cap_after !== null &&
+                result.next_semester_cap_before !== result.next_semester_cap_after
+                  ? `Sem ${currentSemester + 1} cap: ${result.next_semester_cap_before} → ${result.next_semester_cap_after} SKS`
+                  : `Solved in ${result.reasoning_trace.solve_time_ms} ms`}
               </div>
             </div>
           </section>

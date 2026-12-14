@@ -10,6 +10,7 @@ import { WhatIfSimulator } from './components/WhatIfSimulator';
 import type {
   CatalogResponse,
   Grade,
+  GradeOrIP,
   HealthResponse,
   PlanGenerateRequest,
   PlanGenerateResponse,
@@ -29,6 +30,17 @@ const DEFAULT_OPTIONS: PlanOptions = {
   planner_engine: 'z3',
   max_semester: 8,
   retake_weak_courses: [],
+  secondary_profession: null,
+  unavailable_offerings: [],
+  allow_final_year_coreq: false,
+  min_total_sks: null,
+  min_elective_sks: null,
+  workload_strategy: 'finish_fast',
+  pinned_courses: [],
+  excluded_courses: [],
+  internship_semester: null,
+  internship_sks_cap: 9,
+  max_heavy_courses_per_sem: null,
 };
 
 const GRADE_RANK: Record<Grade, number> = {
@@ -49,7 +61,7 @@ export default function App() {
 
   const [activePresetId, setActivePresetId] = useState<string | null>(null);
   const [currentSemester, setCurrentSemester] = useState<number>(3);
-  const [transcriptMap, setTranscriptMap] = useState<Record<string, Grade>>({});
+  const [transcriptMap, setTranscriptMap] = useState<Record<string, GradeOrIP>>({});
   const [goalMode, setGoalMode] = useState<'profession' | 'topic'>('profession');
   const [targetProfession, setTargetProfession] = useState<string>('PROF_DS');
   const [targetTopic, setTargetTopic] = useState<string>('AI');
@@ -67,6 +79,7 @@ export default function App() {
   const [whatIfSims, setWhatIfSims] = useState<SimulatedFailure[]>([
     { course_code: 'EF234303', mode: 'fail' },
   ]);
+  const [ipsSksPenalty, setIpsSksPenalty] = useState<number>(0);
   const [whatIfResult, setWhatIfResult] = useState<WhatIfResponse | null>(null);
   const [whatIfLoading, setWhatIfLoading] = useState(false);
 
@@ -75,16 +88,25 @@ export default function App() {
 
   const transcriptEntries: TranscriptEntry[] = useMemo(
     () =>
-      Object.entries(transcriptMap).map(([course_code, grade]) => ({
-        course_code,
-        grade,
-      })),
+      Object.entries(transcriptMap).map(([course_code, grade]) =>
+        grade === 'IP'
+          ? { course_code, grade: 'B' as Grade, status: 'IN_PROGRESS' as const }
+          : { course_code, grade },
+      ),
+    [transcriptMap],
+  );
+
+  const inProgressCodes = useMemo(
+    () =>
+      Object.entries(transcriptMap)
+        .filter(([, g]) => g === 'IP')
+        .map(([code]) => code),
     [transcriptMap],
   );
 
   const failedCount = useMemo(() => {
     const passMin = GRADE_RANK[options.pass_threshold];
-    return Object.values(transcriptMap).filter((g) => GRADE_RANK[g] < passMin).length;
+    return Object.values(transcriptMap).filter((g) => g !== 'IP' && GRADE_RANK[g] < passMin).length;
   }, [transcriptMap, options.pass_threshold]);
 
   useEffect(() => {
@@ -176,8 +198,9 @@ export default function App() {
   }, [transcriptEntries, currentSemester, options.skill_threshold, options.pass_threshold]);
 
   const runWhatIf = useCallback(
-    async (overrideSims?: SimulatedFailure[]) => {
+    async (overrideSims?: SimulatedFailure[], overridePenalty?: number) => {
       const sims = overrideSims ?? whatIfSims;
+      const penalty = overridePenalty ?? ipsSksPenalty;
       if (sims.length === 0) return;
       setWhatIfLoading(true);
       setError(null);
@@ -185,6 +208,7 @@ export default function App() {
         const req = {
           ...buildPlanRequest(),
           simulated_failures: sims,
+          ips_sks_penalty: penalty,
         };
         const res = await api.simulateWhatIf(req);
         setWhatIfResult(res);
@@ -194,7 +218,7 @@ export default function App() {
         setWhatIfLoading(false);
       }
     },
-    [buildPlanRequest, whatIfSims],
+    [buildPlanRequest, whatIfSims, ipsSksPenalty],
   );
 
   useEffect(() => {
@@ -246,6 +270,10 @@ export default function App() {
       runGeneratePlan({ options: nextOpts }, false);
     } else if (hint.action_type === 'disable_term_parity') {
       const nextOpts = { ...options, enforce_term_parity: false };
+      setOptions(nextOpts);
+      runGeneratePlan({ options: nextOpts }, false);
+    } else if (hint.action_type === 'enable_coreq_waiver') {
+      const nextOpts = { ...options, allow_final_year_coreq: true };
       setOptions(nextOpts);
       runGeneratePlan({ options: nextOpts }, false);
     } else if (hint.action_type === 'raise_sks_cap') {
@@ -411,11 +439,18 @@ export default function App() {
               {activeTab === 'whatif' && (
                 <WhatIfSimulator
                   catalog={catalog}
+                  currentSemester={currentSemester}
+                  inProgressCodes={inProgressCodes}
                   simulations={whatIfSims}
                   onChangeSimulations={setWhatIfSims}
+                  ipsSksPenalty={ipsSksPenalty}
+                  onChangeIpsSksPenalty={(p) => {
+                    setIpsSksPenalty(p);
+                    if (whatIfSims.length > 0) runWhatIf(whatIfSims, p);
+                  }}
                   result={whatIfResult}
                   loading={whatIfLoading}
-                  onRunSimulation={runWhatIf}
+                  onRunSimulation={(sims) => runWhatIf(sims, ipsSksPenalty)}
                 />
               )}
 

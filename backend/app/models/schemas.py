@@ -106,9 +106,9 @@ class TopicNode(BaseModel):
 
 class TranscriptEntry(BaseModel):
     course_code: str
-    grade: Grade
+    grade: Grade = "B"
     semester: int | None = None
-    status: Literal["PASSED", "FAILED"] | None = None
+    status: Literal["PASSED", "FAILED", "IN_PROGRESS"] | None = None
 
 
 class StudentPreset(BaseModel):
@@ -134,6 +134,14 @@ class CatalogResponse(BaseModel):
 # ---------------------------------------------------------------------------
 
 
+WorkloadStrategy = Literal["finish_fast", "balanced", "light_final_year"]
+
+
+class UnavailableOffering(BaseModel):
+    course_code: str
+    semester: int = Field(ge=1, le=14)
+
+
 class PlanOptions(BaseModel):
     skill_threshold: Grade = "B"
     pass_threshold: Grade = "C"
@@ -141,6 +149,18 @@ class PlanOptions(BaseModel):
     planner_engine: Literal["z3", "greedy", "mock"] = "z3"
     max_semester: int = Field(default=8, ge=4, le=14)
     retake_weak_courses: list[str] = Field(default_factory=list)
+    # Extended real-world ITS planning variables
+    secondary_profession: str | None = None
+    unavailable_offerings: list[UnavailableOffering] = Field(default_factory=list)
+    allow_final_year_coreq: bool = False
+    min_total_sks: int | None = Field(default=None, ge=0, le=200)
+    min_elective_sks: int | None = Field(default=None, ge=0, le=60)
+    workload_strategy: WorkloadStrategy = "finish_fast"
+    pinned_courses: list[str] = Field(default_factory=list)
+    excluded_courses: list[str] = Field(default_factory=list)
+    internship_semester: int | None = Field(default=None, ge=1, le=14)
+    internship_sks_cap: int = Field(default=9, ge=0, le=24)
+    max_heavy_courses_per_sem: int | None = Field(default=None, ge=1, le=8)
 
 
 class PlanGenerateRequest(BaseModel):
@@ -250,10 +270,40 @@ class SkillSummary(BaseModel):
 
 
 class RemediationHint(BaseModel):
-    action_type: Literal["raise_sks_cap", "extend_horizon", "disable_term_parity"]
+    action_type: Literal[
+        "raise_sks_cap",
+        "extend_horizon",
+        "disable_term_parity",
+        "enable_coreq_waiver",
+    ]
     label: str
     description: str
     params: dict[str, Any] = Field(default_factory=dict)
+
+
+class CoreqWarning(BaseModel):
+    course_code: str
+    course_name: str
+    prereq_code: str
+    prereq_name: str
+    semester: int
+    message: str
+
+
+class CareerPivotCost(BaseModel):
+    profession_id: str
+    profession_name: str
+    current_readiness_pct: float
+    remaining_elective_sks: int
+    matching_electives_taken: list[str] = Field(default_factory=list)
+
+
+class MultiTrackAdvisory(BaseModel):
+    detected: bool
+    active_professions: list[str] = Field(default_factory=list)
+    cross_track_electives_taken: list[str] = Field(default_factory=list)
+    summary: str = ""
+    pivot_costs: list[CareerPivotCost] = Field(default_factory=list)
 
 
 class UnsatDiagnostics(BaseModel):
@@ -290,11 +340,14 @@ class PlanGenerateResponse(BaseModel):
     status: Literal["optimal", "infeasible", "extended"]
     current_semester: int
     target_profession: ProfessionSummary | None = None
+    secondary_profession: ProfessionSummary | None = None
     target_topic: TopicSummary | None = None
     semesters: list[PlannedSemester] = Field(default_factory=list)
     explanations: dict[str, CourseExplanation] = Field(default_factory=dict)
     skill_summary: SkillSummary
     blocked_courses: list[BlockedCourseInfo] = Field(default_factory=list)
+    coreq_warnings: list[CoreqWarning] = Field(default_factory=list)
+    multi_track_advisory: MultiTrackAdvisory | None = None
     unsat_diagnostics: UnsatDiagnostics | None = None
     extended_plan: list[PlannedSemester] | None = None
     reasoning_trace: ReasoningTrace
@@ -307,11 +360,14 @@ class PlanGenerateResponse(BaseModel):
 
 class SimulatedFailure(BaseModel):
     course_code: str
-    mode: Literal["fail", "skip"] = "fail"
+    mode: Literal["fail", "skip", "unavailable"] = "fail"
+    semester: int | None = None
 
 
 class WhatIfRequest(PlanGenerateRequest):
     simulated_failures: list[SimulatedFailure] = Field(default_factory=list)
+    ips_sks_penalty: int = Field(default=0, ge=0, le=12)
+    next_semester_sks_cap_override: int | None = Field(default=None, ge=6, le=24)
 
 
 class CourseSemesterDiff(BaseModel):
@@ -331,6 +387,9 @@ class WhatIfResponse(BaseModel):
     baseline_graduation_semester: int
     revised_graduation_semester: int
     graduation_delay_semesters: int
+    next_semester_cap_before: int | None = None
+    next_semester_cap_after: int | None = None
+    coreq_warnings: list[CoreqWarning] = Field(default_factory=list)
     baseline_vs_revised_diff: list[CourseSemesterDiff] = Field(default_factory=list)
     baseline_plan: list[PlannedSemester] = Field(default_factory=list)
     revised_plan: list[PlannedSemester] = Field(default_factory=list)

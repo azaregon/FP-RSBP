@@ -70,6 +70,8 @@ class CourseRecord:
     offered_term: OfferedTerm
     prereq_expr: str | None
     source: str
+    min_semester: int = 0
+    min_credits: int = 0
     prerequisites: list[str] = field(default_factory=list)
     prereq_sources: dict[str, str] = field(default_factory=dict)
     topics: list[str] = field(default_factory=list)
@@ -206,6 +208,8 @@ class CatalogRepository:
 
             prereq_expr = row.get("prereq_expr") or None
             source = row.get("source") or "ITS Informatics Curriculum Handbook 2023"
+            min_sem = int(row.get("min_semester") or 0)
+            min_cred = int(row.get("min_credits") or 0)
 
             self.courses[code] = CourseRecord(
                 code=code,
@@ -216,6 +220,8 @@ class CatalogRepository:
                 offered_term=offered_term,
                 prereq_expr=prereq_expr,
                 source=source,
+                min_semester=min_sem,
+                min_credits=min_cred,
             )
 
     def _load_prerequisites(self) -> None:
@@ -252,10 +258,12 @@ class CatalogRepository:
             if not sid:
                 continue
             name = row.get("name", sid)
+            pref_label = row.get("pref_label", "")
+            display_name = pref_label.strip().capitalize() if pref_label.strip() else _format_skill_display(name)
             self.skills[sid] = SkillRecord(
                 id=sid,
                 name=name,
-                display_name=_format_skill_display(name),
+                display_name=display_name,
                 esco_uri=row.get("esco_uri", ""),
                 topic_id=row.get("topic_id", ""),
                 source=row.get("source") or "ESCO v1.2.1",
@@ -303,6 +311,22 @@ class CatalogRepository:
                 course.skills.append(sid)
 
     def _load_required_for(self) -> None:
+        # Optional v2 job posting demand aggregation: count job mentions per (skill_id, profession_id)
+        job_to_prof: dict[str, str] = {}
+        for row in self._read_csv("job_for_profession.csv"):
+            jid = row.get("job_id", "")
+            pid = row.get("profession_id", "")
+            if jid and pid:
+                job_to_prof[jid] = pid
+
+        job_skill_counts: dict[tuple[str, str], int] = defaultdict(int)
+        for row in self._read_csv("job_requires_skill.csv"):
+            jid = row.get("job_id", "")
+            sid = row.get("skill_id", "")
+            pid = job_to_prof.get(jid)
+            if pid and sid:
+                job_skill_counts[(sid, pid)] += 1
+
         for row in self._read_csv("required_for.csv"):
             sid = row.get("skill_id", "")
             pid = row.get("profession_id", "")
@@ -315,12 +339,20 @@ class CatalogRepository:
 
             raw_freq = row.get("job_freq_count")
             raw_combined = row.get("combined_weight") or row.get("weight")
+            counted_jobs = job_skill_counts.get((sid, pid), 0)
 
             if raw_freq:
                 job_freq = max(0, min(10, int(raw_freq)))
                 combined_weight = (
                     float(raw_combined)
                     if row.get("combined_weight")
+                    else round(0.6 * esco_weight + 0.4 * (job_freq / 10.0), 4)
+                )
+            elif counted_jobs > 0:
+                job_freq = max(1, min(10, counted_jobs))
+                combined_weight = (
+                    round(float(raw_combined), 4)
+                    if raw_combined
                     else round(0.6 * esco_weight + 0.4 * (job_freq / 10.0), 4)
                 )
             elif raw_combined:
@@ -378,7 +410,7 @@ class CatalogRepository:
                     seen.add(nxt)
                     stack.extend(self.prereq_children[nxt])
             self.downstream_map[code] = seen
-            self.courses[code].earliest_semester = earliest[code]
+            self.courses[code].earliest_semester = max(earliest[code], self.courses[code].min_semester)
             self.courses[code].downstream_count = len(seen)
             self.courses[code].is_bottleneck = len(seen) >= 4
 

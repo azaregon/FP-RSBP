@@ -25,7 +25,7 @@ class Settings(BaseSettings):
 
     app_name: str = "Study Path Planner API"
     app_version: str = "1.0.0"
-    reasoning_mode: Literal["mock", "live"] = "mock"
+    reasoning_mode: Literal["mock", "live"] = "live"
     data_dir: Path = _default_data_dir()
 
     # Optional Neo4j configuration (used by health check and LiveReasoningProvider)

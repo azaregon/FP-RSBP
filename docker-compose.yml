@@ -28,7 +28,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      REASONING_MODE: ${REASONING_MODE:-mock}
+      REASONING_MODE: ${REASONING_MODE:-live}
       DATA_DIR: /app/import
       NEO4J_ENABLED: ${NEO4J_ENABLED:-false}
       NEO4J_URI: bolt://neo4j:7687

@@ -19,7 +19,7 @@ export function ReadinessCompare({
   if (loading && !data) {
     return (
       <div className="card-surface rounded-xl p-12 text-center text-sm text-[#737373]">
-        Computing skill readiness across all three professions
+        Computing skill readiness across all career tracks
       </div>
     );
   }
@@ -45,8 +45,8 @@ export function ReadinessCompare({
         </p>
       </header>
 
-      {/* 3 Career Cards */}
-      <section className="grid gap-4 lg:grid-cols-3">
+      {/* Career Readiness Grid (8 Informatics Tracks) */}
+      <section className="grid gap-4 md:grid-cols-2 2xl:grid-cols-4">
         {data.professions.map((card) => {
           const isLeader = card.readiness_pct === bestReadiness && bestReadiness > 0;
           return (
@@ -154,13 +154,13 @@ export function ReadinessCompare({
               <button
                 type="button"
                 onClick={() => onSelectCareerAndPlan(card.profession_id)}
-                className={`mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors duration-150 active:scale-[0.98] ${
+                className={`mt-5 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-150 active:scale-[0.98] ${
                   isLeader
                     ? 'bg-[#1d4ed8] text-white hover:bg-[#1e40af]'
                     : 'hairline bg-[#ffffff] text-[#171717] hover:bg-[#f4f4f5]'
                 }`}
               >
-                Plan for {card.profession_name}
+                Plan this track
                 <ArrowRight size={16} strokeWidth={1.5} />
               </button>
             </div>
@@ -184,7 +184,9 @@ export function ReadinessCompare({
             Pairwise elective differentiation (E2 evaluation metric)
           </span>
           <span className="font-mono text-xs tabular text-[#15803d]">
-            Min diff {Math.min(...data.pairwise_course_diff_matrix.map((r) => r.symmetric_diff_count))} · Pass (&ge; 3)
+            {data.pairwise_course_diff_matrix.filter((r) => r.meets_target).length}/
+            {data.pairwise_course_diff_matrix.length} pairs pass · Min diff{' '}
+            {Math.min(...data.pairwise_course_diff_matrix.map((r) => r.symmetric_diff_count))} (&ge; 3)
           </span>
         </button>
 

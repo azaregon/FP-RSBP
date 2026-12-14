@@ -3,7 +3,7 @@
 > **Course:** Rekayasa Sistem Berbasis Pengetahuan (RSBP / Knowledge-Based Engineering) — Class D, Informatics ITS
 > **Repository:** [`azaregon/FP-RSBP`](https://github.com/azaregon/FP-RSBP)
 
-**Study Path Planner** derives prerequisite-valid, term-valid (*Ganjil*/*Genap*), semester-by-semester study plans (Semesters 1–8) for ITS Informatics undergraduates toward a target career (**Data Scientist**, **Cybersecurity Analyst**, or **Web Developer**) or area of interest, complete with **graph-based provenance explanations** and **interactive what-if failure simulation**.
+**Study Path Planner** derives prerequisite-valid, term-valid (*Ganjil*/*Genap*), semester-by-semester study plans (Semesters 1–8) for ITS Informatics undergraduates across **8 ESCO target professions** (**Data Scientist**, **Cybersecurity Analyst**, **Web Developer**, **AI & Computer Vision Engineer**, **Network & Distributed Systems Engineer**, **Mobile Application Developer**, **IT Governance & Systems Auditor**, and **Simulation & Modeling Engineer**) or areas of interest, complete with **graph-based provenance explanations** and **interactive what-if failure simulation**.
 
 ---
 
@@ -21,7 +21,7 @@
 
 ```text
 FP-RSBP/
-├── import/                           # ITS Informatics curriculum CSVs (61 courses, 21 skills, 3 professions)
+├── import/                           # ITS Informatics curriculum CSVs (61 courses, 38 skills, 8 professions)
 ├── cypher/                           # Neo4j schema, import, and core validation Cypher scripts
 ├── backend/                          # FastAPI orchestrator & shared ReasoningProvider contract
 │   ├── app/
@@ -31,16 +31,24 @@ FP-RSBP/
 │   │   ├── repositories/catalog.py   # Live CSV graph loader with backward-compatible safe defaults
 │   │   ├── providers/
 │   │   │   ├── base.py               # ReasoningProvider Protocol
-│   │   │   ├── mock_provider.py      # Deterministic constraint-valid provider (Layer 3 parallel track)
-│   │   │   └── live_provider.py      # Plug-in adapter for Bara's Layer 2 engine
+│   │   │   ├── mock_provider.py      # Deterministic mock provider (REASONING_MODE=mock)
+│   │   │   └── live_provider.py      # Live adapter delegating to Layer 2 HybridReasoningEngine
+│   │   ├── reasoning/                # Layer 2 Hybrid Reasoning Engine (Bara)
+│   │   │   ├── engine.py             # HybridReasoningEngine orchestrator
+│   │   │   ├── neo4j_client.py       # Cypher Q1-Q6 & Neo4j GDS client (with DAG fallback)
+│   │   │   ├── prereq_cnf.py         # SymPy boolean prerequisite CNF normalizer
+│   │   │   ├── prolog_engine.py      # SWI-Prolog subprocess JSON bridge (+ FOL fallback)
+│   │   │   ├── rules.pl              # SWI-Prolog FOL rules (has_skill, weak_skill, eligible, gap, recommend, blocked)
+│   │   │   ├── planner_z3.py         # Z3 MaxSMT semester packer + genuine unsat_core() extractor
+│   │   │   └── planner_greedy.py     # Deterministic topological greedy fallback scheduler
 │   │   └── api/v1/routes.py          # 7 REST endpoints
-│   └── tests/test_api.py             # Pytest suite (8 end-to-end tests)
+│   └── tests/                        # Pytest suites (test_api.py & test_reasoning.py)
 ├── frontend/                         # React 18 + Vite + TypeScript + Tailwind + React Flow SPA
 │   └── src/components/
 │       ├── TranscriptForm.tsx        # Screen 1: Presets, transcript checklist, goals, SKS caps, policy
 │       ├── SemesterBoard.tsx         # Screen 2: Sem 1–8 timeline, unsat diagnostics, weak skills
 │       ├── ExplanationDrawer.tsx     # Screen 3: Interactive React Flow graph + KBE Reasoning Trace
-│       ├── ReadinessCompare.tsx      # Screen 4: 3-profession readiness + E2 diff matrix
+│       ├── ReadinessCompare.tsx      # Screen 4: 8-profession readiness + 28-pair E2 diff matrix
 │       ├── WhatIfSimulator.tsx       # Screen 5: Fail/Skip cascade simulator + Before/After diff
 │       └── TopicExplorer.tsx         # Semantic Topic hierarchy explorer (IS_A / PART_OF)
 ├── evaluation/                       # Full E1–E5 evaluation assets & automated runner
@@ -49,9 +57,13 @@ FP-RSBP/
 │   ├── verify_differentiation.py     # E2: Pairwise elective differentiation (>= 3 courses)
 │   ├── evaluate_inference.py         # E3: Skill inference Precision / Recall / F1
 │   ├── verify_provenance.py          # E4: Automated 100% structural provenance check
+│   ├── generate_case_studies.py      # Reproducible live Input -> Processing -> Output evidence
 │   ├── run_all.py                    # Runs E1–E4 and writes evaluation/reports/evaluation_report.md
 │   ├── advisor_path_rubric.md        # E4: 20-path advisor evaluation template
 │   └── student_survey_form.md        # E5: Zero-PII volunteer student Likert survey
+├── docs/
+│   └── FINAL_PROJECT_REPORT.md       # Complete 5-component Final Project Report
+├── v2/                               # Enriched KB (111 courses, 38 ESCO UUIDs, OWL 2 + 7/7 SPARQL)
 └── docker-compose.yml                # Neo4j (+ GDS), FastAPI backend, React Nginx frontend
 ```
 
@@ -106,12 +118,14 @@ Open **http://localhost:5173** (Vite automatically proxies `/api/*` to `http://1
 | `GET / POST /api/v1/topics/{topic_id}/explore` | Semantic `IS_A` / `PART_OF` topic exploration with optional transcript mastery status |
 | `GET /api/v1/courses/{code}/graph` | Interactive justification subgraph (`PREREQUISITE_OF`, `TEACHES_SKILL`, `REQUIRED_FOR`) with provenance |
 
-### Layer 2 Live Engine Integration Guide (for Bara)
+### Layer 2 Live Hybrid Reasoning Engine (`REASONING_MODE=live`)
 
-To plug the live Neo4j + SWI-Prolog + SymPy + Z3 engine into the existing API, UI, and E1–E4 evaluation suite with **zero frontend changes**:
-1. Add `backend/app/reasoning/engine.py` exposing `HybridReasoningEngine(catalog)` implementing the 5 methods in `backend/app/providers/base.py` (`ReasoningProvider`).
-2. Start the backend with `REASONING_MODE=live` (and `NEO4J_ENABLED=true` if using live Neo4j).
-3. Re-run `pytest` and `python evaluation/run_all.py` to validate live results against E1–E4 automatically.
+By default, the backend runs in **`REASONING_MODE=live`** using `backend/app/reasoning/engine.py` (`HybridReasoningEngine`):
+- **Cypher Q1–Q6 & GDS (`cypher/02_core_queries_and_validation.cypher`, `neo4j_client.py`):** Runs live against Neo4j Bolt + GDS when `NEO4J_ENABLED=true`, with automatic in-memory DAG fallback when offline.
+- **SymPy CNF (`prereq_cnf.py`):** Normalizes compound boolean prerequisite expressions (`A & (B | C)`) via `sympy.logic.boolalg.to_cnf`.
+- **SWI-Prolog (`rules.pl`, `prolog_engine.py`):** Runs native `swipl` subprocess JSON inference when SWI-Prolog is installed (bundled automatically in `backend/Dockerfile`), with an exact Horn-clause fallback on hosts without `swipl`.
+- **Z3 MaxSMT + Unsat Core (`planner_z3.py`):** Packs semesters under CNF prerequisites, Ganjil/Genap parity, and SKS caps, extracts genuine minimal `unsat_core()` diagnostics on UNSAT, and falls back to `planner_greedy.py` on timeout (`5000ms`) or when `planner_engine="greedy"`.
+- Set `REASONING_MODE=mock` to switch back to `MockReasoningProvider` for debugging.
 
 ---
 

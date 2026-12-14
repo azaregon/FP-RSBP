@@ -1,8 +1,8 @@
 # Study Path Planner — Automated Evaluation Report (E1–E4)
 
-> **Generated:** 2026-12-13 12:43 UTC
+> **Generated:** 2026-12-14 16:01 UTC
 > **Owner:** Adrian Afzal Zaidana (`5025241151`) — Layer 3: API, UI & Evaluation
-> **Dataset Baseline:** `azaregon/FP-RSBP/import/*.csv` (61 ITS Informatics courses, 21 ESCO skills, 3 professions)
+> **Dataset Baseline:** `azaregon/FP-RSBP/import/*.csv` (61 ITS Informatics courses, 38 ESCO skills, 8 professions)
 
 ## 1. Executive Summary
 
@@ -43,11 +43,11 @@
 | `GOLD_03_SARI_WD` | `PROF_CS` | `skip_ef234613` | `extended` | 0 | +0 sem | 0 |
 | `GOLD_03_SARI_WD` | `PROF_WD` | `fail_ef234302` | `extended` | 7 | +0 sem | 0 |
 | `GOLD_03_SARI_WD` | `PROF_WD` | `skip_ef234613` | `extended` | 0 | +0 sem | 0 |
-| `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_DS` | `fail_ef234103` | `extended` | 6 | +1 sem | 0 |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_DS` | `fail_ef234103` | `extended` | 6 | +0 sem | 0 |
 | `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_DS` | `fail_ef234404` | `extended` | 5 | +0 sem | 0 |
-| `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_CS` | `fail_ef234103` | `extended` | 6 | +1 sem | 0 |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_CS` | `fail_ef234103` | `extended` | 6 | +0 sem | 0 |
 | `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_CS` | `fail_ef234404` | `extended` | 5 | +0 sem | 0 |
-| `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_WD` | `fail_ef234103` | `extended` | 6 | +1 sem | 0 |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_WD` | `fail_ef234103` | `extended` | 6 | +0 sem | 0 |
 | `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_WD` | `fail_ef234404` | `extended` | 5 | +0 sem | 0 |
 | `GOLD_05_NADIA_ADV_SEM5` | `PROF_DS` | `fail_ef234615` | `extended` | 2 | +1 sem | 0 |
 | `GOLD_05_NADIA_ADV_SEM5` | `PROF_DS` | `skip_ef234611` | `extended` | 0 | +0 sem | 0 |
@@ -62,18 +62,118 @@
 
 | Transcript | Pair | Unique to Track A | Unique to Track B | Symmetric Diff | Target (`>= 3`) |
 | :--- | :--- | :--- | :--- | :---: | :---: |
+| `GOLD_01_RANI_DS_FAIL` | AI & Computer Vision Engineer vs Cybersecurity Analyst | `EF234510, EF234612, EF234702, EF234703` | `EF234604, EF234605, EF234701` | **7** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | AI & Computer Vision Engineer vs Data Scientist | `EF234510, EF234612, EF234702, EF234703` | `EF234511, EF234611, EF234706` | **7** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | AI & Computer Vision Engineer vs IT Governance & Systems Auditor | `EF234510, EF234612, EF234702, EF234703` | `EF234509, EF234609, EF234705` | **7** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | AI & Computer Vision Engineer vs Mobile Application Developer | `EF234510, EF234612, EF234702, EF234703` | `EF234601, EF234603, EF234707` | **7** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | AI & Computer Vision Engineer vs Network & Distributed Systems Engineer | `EF234510, EF234612, EF234702, EF234703` | `EF234506, EF234507, EF234610` | **7** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | AI & Computer Vision Engineer vs Simulation & Modeling Engineer | `EF234510, EF234612, EF234702, EF234703` | `EF234607, EF234608, EF234704` | **7** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | AI & Computer Vision Engineer vs Web Developer | `EF234510, EF234612, EF234702, EF234703` | `EF234606, EF234613, EF234614` | **7** | PASS |
 | `GOLD_01_RANI_DS_FAIL` | Cybersecurity Analyst vs Data Scientist | `EF234604, EF234605, EF234701` | `EF234511, EF234611, EF234706` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Cybersecurity Analyst vs IT Governance & Systems Auditor | `EF234604, EF234605, EF234701` | `EF234509, EF234609, EF234705` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Cybersecurity Analyst vs Mobile Application Developer | `EF234604, EF234605, EF234701` | `EF234601, EF234603, EF234707` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Cybersecurity Analyst vs Network & Distributed Systems Engineer | `EF234604, EF234605, EF234701` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Cybersecurity Analyst vs Simulation & Modeling Engineer | `EF234604, EF234605, EF234701` | `EF234607, EF234608, EF234704` | **6** | PASS |
 | `GOLD_01_RANI_DS_FAIL` | Cybersecurity Analyst vs Web Developer | `EF234604, EF234605, EF234701` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Data Scientist vs IT Governance & Systems Auditor | `EF234511, EF234611, EF234706` | `EF234509, EF234609, EF234705` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Data Scientist vs Mobile Application Developer | `EF234511, EF234611, EF234706` | `EF234601, EF234603, EF234707` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Data Scientist vs Network & Distributed Systems Engineer | `EF234511, EF234611, EF234706` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Data Scientist vs Simulation & Modeling Engineer | `EF234511, EF234611, EF234706` | `EF234607, EF234608, EF234704` | **6** | PASS |
 | `GOLD_01_RANI_DS_FAIL` | Data Scientist vs Web Developer | `EF234511, EF234611, EF234706` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | IT Governance & Systems Auditor vs Mobile Application Developer | `EF234509, EF234609, EF234705` | `EF234601, EF234603, EF234707` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | IT Governance & Systems Auditor vs Network & Distributed Systems Engineer | `EF234509, EF234609, EF234705` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | IT Governance & Systems Auditor vs Simulation & Modeling Engineer | `EF234509, EF234609, EF234705` | `EF234607, EF234608, EF234704` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | IT Governance & Systems Auditor vs Web Developer | `EF234509, EF234609, EF234705` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Mobile Application Developer vs Network & Distributed Systems Engineer | `EF234601, EF234603, EF234707` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Mobile Application Developer vs Simulation & Modeling Engineer | `EF234601, EF234603, EF234707` | `EF234607, EF234608, EF234704` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Mobile Application Developer vs Web Developer | `EF234601, EF234603, EF234707` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Network & Distributed Systems Engineer vs Simulation & Modeling Engineer | `EF234506, EF234507, EF234610` | `EF234607, EF234608, EF234704` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Network & Distributed Systems Engineer vs Web Developer | `EF234506, EF234507, EF234610` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_01_RANI_DS_FAIL` | Simulation & Modeling Engineer vs Web Developer | `EF234607, EF234608, EF234704` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | AI & Computer Vision Engineer vs Cybersecurity Analyst | `EF234510, EF234612, EF234702, EF234703` | `EF234604, EF234605, EF234701` | **7** | PASS |
+| `GOLD_02_BUDI_CS` | AI & Computer Vision Engineer vs Data Scientist | `EF234510, EF234612, EF234702, EF234703` | `EF234511, EF234611, EF234706` | **7** | PASS |
+| `GOLD_02_BUDI_CS` | AI & Computer Vision Engineer vs IT Governance & Systems Auditor | `EF234510, EF234612, EF234702, EF234703` | `EF234509, EF234609, EF234705` | **7** | PASS |
+| `GOLD_02_BUDI_CS` | AI & Computer Vision Engineer vs Mobile Application Developer | `EF234510, EF234612, EF234702, EF234703` | `EF234601, EF234603, EF234707` | **7** | PASS |
+| `GOLD_02_BUDI_CS` | AI & Computer Vision Engineer vs Network & Distributed Systems Engineer | `EF234510, EF234612, EF234702, EF234703` | `EF234506, EF234507, EF234610` | **7** | PASS |
+| `GOLD_02_BUDI_CS` | AI & Computer Vision Engineer vs Simulation & Modeling Engineer | `EF234510, EF234612, EF234702, EF234703` | `EF234607, EF234608, EF234704` | **7** | PASS |
+| `GOLD_02_BUDI_CS` | AI & Computer Vision Engineer vs Web Developer | `EF234510, EF234612, EF234702, EF234703` | `EF234606, EF234613, EF234614` | **7** | PASS |
 | `GOLD_02_BUDI_CS` | Cybersecurity Analyst vs Data Scientist | `EF234604, EF234605, EF234701` | `EF234511, EF234611, EF234706` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Cybersecurity Analyst vs IT Governance & Systems Auditor | `EF234604, EF234605, EF234701` | `EF234509, EF234609, EF234705` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Cybersecurity Analyst vs Mobile Application Developer | `EF234604, EF234605, EF234701` | `EF234601, EF234603, EF234707` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Cybersecurity Analyst vs Network & Distributed Systems Engineer | `EF234604, EF234605, EF234701` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Cybersecurity Analyst vs Simulation & Modeling Engineer | `EF234604, EF234605, EF234701` | `EF234607, EF234608, EF234704` | **6** | PASS |
 | `GOLD_02_BUDI_CS` | Cybersecurity Analyst vs Web Developer | `EF234604, EF234605, EF234701` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Data Scientist vs IT Governance & Systems Auditor | `EF234511, EF234611, EF234706` | `EF234509, EF234609, EF234705` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Data Scientist vs Mobile Application Developer | `EF234511, EF234611, EF234706` | `EF234601, EF234603, EF234707` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Data Scientist vs Network & Distributed Systems Engineer | `EF234511, EF234611, EF234706` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Data Scientist vs Simulation & Modeling Engineer | `EF234511, EF234611, EF234706` | `EF234607, EF234608, EF234704` | **6** | PASS |
 | `GOLD_02_BUDI_CS` | Data Scientist vs Web Developer | `EF234511, EF234611, EF234706` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | IT Governance & Systems Auditor vs Mobile Application Developer | `EF234509, EF234609, EF234705` | `EF234601, EF234603, EF234707` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | IT Governance & Systems Auditor vs Network & Distributed Systems Engineer | `EF234509, EF234609, EF234705` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | IT Governance & Systems Auditor vs Simulation & Modeling Engineer | `EF234509, EF234609, EF234705` | `EF234607, EF234608, EF234704` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | IT Governance & Systems Auditor vs Web Developer | `EF234509, EF234609, EF234705` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Mobile Application Developer vs Network & Distributed Systems Engineer | `EF234601, EF234603, EF234707` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Mobile Application Developer vs Simulation & Modeling Engineer | `EF234601, EF234603, EF234707` | `EF234607, EF234608, EF234704` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Mobile Application Developer vs Web Developer | `EF234601, EF234603, EF234707` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Network & Distributed Systems Engineer vs Simulation & Modeling Engineer | `EF234506, EF234507, EF234610` | `EF234607, EF234608, EF234704` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Network & Distributed Systems Engineer vs Web Developer | `EF234506, EF234507, EF234610` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_02_BUDI_CS` | Simulation & Modeling Engineer vs Web Developer | `EF234607, EF234608, EF234704` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_03_SARI_WD` | AI & Computer Vision Engineer vs Cybersecurity Analyst | `EF234510, EF234612, EF234702, EF234703` | `EF234604, EF234605, EF234701` | **7** | PASS |
+| `GOLD_03_SARI_WD` | AI & Computer Vision Engineer vs Data Scientist | `EF234510, EF234612, EF234702, EF234703` | `EF234511, EF234611, EF234706` | **7** | PASS |
+| `GOLD_03_SARI_WD` | AI & Computer Vision Engineer vs IT Governance & Systems Auditor | `EF234510, EF234612, EF234702, EF234703` | `EF234509, EF234609, EF234705` | **7** | PASS |
+| `GOLD_03_SARI_WD` | AI & Computer Vision Engineer vs Mobile Application Developer | `EF234510, EF234612, EF234702, EF234703` | `EF234601, EF234603, EF234707` | **7** | PASS |
+| `GOLD_03_SARI_WD` | AI & Computer Vision Engineer vs Network & Distributed Systems Engineer | `EF234510, EF234612, EF234702, EF234703` | `EF234506, EF234507, EF234610` | **7** | PASS |
+| `GOLD_03_SARI_WD` | AI & Computer Vision Engineer vs Simulation & Modeling Engineer | `EF234510, EF234612, EF234702, EF234703` | `EF234607, EF234608, EF234704` | **7** | PASS |
+| `GOLD_03_SARI_WD` | AI & Computer Vision Engineer vs Web Developer | `EF234510, EF234612, EF234702, EF234703` | `EF234606, EF234613, EF234614` | **7** | PASS |
 | `GOLD_03_SARI_WD` | Cybersecurity Analyst vs Data Scientist | `EF234604, EF234605, EF234701` | `EF234511, EF234611, EF234706` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Cybersecurity Analyst vs IT Governance & Systems Auditor | `EF234604, EF234605, EF234701` | `EF234509, EF234609, EF234705` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Cybersecurity Analyst vs Mobile Application Developer | `EF234604, EF234605, EF234701` | `EF234601, EF234603, EF234707` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Cybersecurity Analyst vs Network & Distributed Systems Engineer | `EF234604, EF234605, EF234701` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Cybersecurity Analyst vs Simulation & Modeling Engineer | `EF234604, EF234605, EF234701` | `EF234607, EF234608, EF234704` | **6** | PASS |
 | `GOLD_03_SARI_WD` | Cybersecurity Analyst vs Web Developer | `EF234604, EF234605, EF234701` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Data Scientist vs IT Governance & Systems Auditor | `EF234511, EF234611, EF234706` | `EF234509, EF234609, EF234705` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Data Scientist vs Mobile Application Developer | `EF234511, EF234611, EF234706` | `EF234601, EF234603, EF234707` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Data Scientist vs Network & Distributed Systems Engineer | `EF234511, EF234611, EF234706` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Data Scientist vs Simulation & Modeling Engineer | `EF234511, EF234611, EF234706` | `EF234607, EF234608, EF234704` | **6** | PASS |
 | `GOLD_03_SARI_WD` | Data Scientist vs Web Developer | `EF234511, EF234611, EF234706` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_03_SARI_WD` | IT Governance & Systems Auditor vs Mobile Application Developer | `EF234509, EF234609, EF234705` | `EF234601, EF234603, EF234707` | **6** | PASS |
+| `GOLD_03_SARI_WD` | IT Governance & Systems Auditor vs Network & Distributed Systems Engineer | `EF234509, EF234609, EF234705` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_03_SARI_WD` | IT Governance & Systems Auditor vs Simulation & Modeling Engineer | `EF234509, EF234609, EF234705` | `EF234607, EF234608, EF234704` | **6** | PASS |
+| `GOLD_03_SARI_WD` | IT Governance & Systems Auditor vs Web Developer | `EF234509, EF234609, EF234705` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Mobile Application Developer vs Network & Distributed Systems Engineer | `EF234601, EF234603, EF234707` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Mobile Application Developer vs Simulation & Modeling Engineer | `EF234601, EF234603, EF234707` | `EF234607, EF234608, EF234704` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Mobile Application Developer vs Web Developer | `EF234601, EF234603, EF234707` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Network & Distributed Systems Engineer vs Simulation & Modeling Engineer | `EF234506, EF234507, EF234610` | `EF234607, EF234608, EF234704` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Network & Distributed Systems Engineer vs Web Developer | `EF234506, EF234507, EF234610` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_03_SARI_WD` | Simulation & Modeling Engineer vs Web Developer | `EF234607, EF234608, EF234704` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | AI & Computer Vision Engineer vs Cybersecurity Analyst | `EF234510, EF234612, EF234702, EF234703` | `EF234604, EF234605, EF234701` | **7** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | AI & Computer Vision Engineer vs Data Scientist | `EF234510, EF234612, EF234702, EF234703` | `EF234511, EF234611, EF234706` | **7** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | AI & Computer Vision Engineer vs IT Governance & Systems Auditor | `EF234510, EF234612, EF234702, EF234703` | `EF234509, EF234609, EF234705` | **7** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | AI & Computer Vision Engineer vs Mobile Application Developer | `EF234510, EF234612, EF234702, EF234703` | `EF234601, EF234603, EF234707` | **7** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | AI & Computer Vision Engineer vs Network & Distributed Systems Engineer | `EF234510, EF234612, EF234702, EF234703` | `EF234506, EF234507, EF234610` | **7** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | AI & Computer Vision Engineer vs Simulation & Modeling Engineer | `EF234510, EF234612, EF234702, EF234703` | `EF234607, EF234608, EF234704` | **7** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | AI & Computer Vision Engineer vs Web Developer | `EF234510, EF234612, EF234702, EF234703` | `EF234606, EF234613, EF234614` | **7** | PASS |
 | `GOLD_04_DIMAS_WEAK_BOUNDARY` | Cybersecurity Analyst vs Data Scientist | `EF234604, EF234605, EF234701` | `EF234511, EF234611, EF234706` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Cybersecurity Analyst vs IT Governance & Systems Auditor | `EF234604, EF234605, EF234701` | `EF234509, EF234609, EF234705` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Cybersecurity Analyst vs Mobile Application Developer | `EF234604, EF234605, EF234701` | `EF234601, EF234603, EF234707` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Cybersecurity Analyst vs Network & Distributed Systems Engineer | `EF234604, EF234605, EF234701` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Cybersecurity Analyst vs Simulation & Modeling Engineer | `EF234604, EF234605, EF234701` | `EF234607, EF234608, EF234704` | **6** | PASS |
 | `GOLD_04_DIMAS_WEAK_BOUNDARY` | Cybersecurity Analyst vs Web Developer | `EF234604, EF234605, EF234701` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Data Scientist vs IT Governance & Systems Auditor | `EF234511, EF234611, EF234706` | `EF234509, EF234609, EF234705` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Data Scientist vs Mobile Application Developer | `EF234511, EF234611, EF234706` | `EF234601, EF234603, EF234707` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Data Scientist vs Network & Distributed Systems Engineer | `EF234511, EF234611, EF234706` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Data Scientist vs Simulation & Modeling Engineer | `EF234511, EF234611, EF234706` | `EF234607, EF234608, EF234704` | **6** | PASS |
 | `GOLD_04_DIMAS_WEAK_BOUNDARY` | Data Scientist vs Web Developer | `EF234511, EF234611, EF234706` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | IT Governance & Systems Auditor vs Mobile Application Developer | `EF234509, EF234609, EF234705` | `EF234601, EF234603, EF234707` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | IT Governance & Systems Auditor vs Network & Distributed Systems Engineer | `EF234509, EF234609, EF234705` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | IT Governance & Systems Auditor vs Simulation & Modeling Engineer | `EF234509, EF234609, EF234705` | `EF234607, EF234608, EF234704` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | IT Governance & Systems Auditor vs Web Developer | `EF234509, EF234609, EF234705` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Mobile Application Developer vs Network & Distributed Systems Engineer | `EF234601, EF234603, EF234707` | `EF234506, EF234507, EF234610` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Mobile Application Developer vs Simulation & Modeling Engineer | `EF234601, EF234603, EF234707` | `EF234607, EF234608, EF234704` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Mobile Application Developer vs Web Developer | `EF234601, EF234603, EF234707` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Network & Distributed Systems Engineer vs Simulation & Modeling Engineer | `EF234506, EF234507, EF234610` | `EF234607, EF234608, EF234704` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Network & Distributed Systems Engineer vs Web Developer | `EF234506, EF234507, EF234610` | `EF234606, EF234613, EF234614` | **6** | PASS |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | Simulation & Modeling Engineer vs Web Developer | `EF234607, EF234608, EF234704` | `EF234606, EF234613, EF234614` | **6** | PASS |
 
 ---
 
