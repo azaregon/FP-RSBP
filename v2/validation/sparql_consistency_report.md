@@ -1,6 +1,6 @@
 # Laporan Validasi Konsistensi SPARQL (v2)
 
-- **Total Triples RDF**: 1644
+- **Total Triples RDF**: 1604
 - **CoreCourse**: 49, **Elective**: 60, **Skill**: 38, **Topic**: 9, **Profession**: 3
 
 | Check ID | Deskripsi Pemeriksaan | Jumlah Pelanggaran | Status |

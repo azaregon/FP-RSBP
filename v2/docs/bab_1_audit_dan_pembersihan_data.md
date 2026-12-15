@@ -11,8 +11,8 @@ Audit dan pembersihan yang dilakukan:
 2. **Aturan Administratif Khusus**:
    - Kolom `min_semester` dan `min_credits` pada `courses.csv` dipertahankan pada kedua dataset: `EF234603` (*Kerja Praktik*) memiliki `min_semester = 4`, dan `EF234702` (*Proposal Tugas Akhir*) memiliki `min_credits = 120`.
 3. **Prasyarat (`prerequisites.csv`)**:
-   - Memuat **69 relasi prasyarat** (`min_grade = D`, `logic_group = AND`): **41 relasi** dari *mandatory prerequisites* *Module Handbook* dan **28 relasi** hasil inferensi logis untuk mata kuliah yang tidak memiliki deskripsi prasyarat di handbook.
-   - Koreksi relasi `ER234402` dan `ER234503` yang berprasyarat `ER234301`; relasi lama yang salah atau bertentangan dengan *Module Handbook* dihapus.
+   - Memuat **49 relasi prasyarat** resmi (`min_grade = D`, `logic_group = AND`): **48 relasi** langsung dari Peta Studi IF ITS (*Bara Peta Studi*) ditambah **1 relasi** `EF234702 Proposal Tugas Akhir -> EF234801 Tugas Akhir`.
+   - Seluruh prasyarat tambahan/inferensi yang tidak ada pada Peta Studi (mis. untuk matkul pilihan tanpa prasyarat dan Topik Khusus) telah dibersihkan, serta relasi yang keliru (`EF234102 -> EF234202`, `EF234103 -> EF234204`, `EF234305 -> EF234402`, `EF234307 -> ER234301`, `EF234302 -> EF234501/504/601/602`, `EF234303 -> EF234401`, `SM234201 -> EF234403`) telah diperbaiki.
    - Seluruh graf prasyarat telah diverifikasi secara algoritmik (*Kahn's topological sort*) dengan hasil **0 siklus (DAG valid)**.
 4. **Topik Penjurusan (`topics.csv` & `course_topics.csv`)**:
    - `topics.csv` memuat **9 topik**: 8 penjurusan resmi Excel + `GENERAL`:
@@ -57,8 +57,8 @@ Lowongan kerja ini bersifat pelengkap knowledge base (tidak mengubah logika reko
 
 ## 1.4 Evaluasi dan Regenerasi Skrip Cypher Dataset Akar (`cypher/`)
 Skrip Cypher dataset akar telah diregenerasi dari `import/*.csv` agar sinkron dengan data final:
-1. `cypher/00_standalone_seed.cypher` (**635 baris**) dan `cypher/00_standalone_seed_commented.cypher` (**927 baris**) kini memuat 109 mata kuliah, 69 prasyarat, 38 skill ESCO v1.2.1, 9 topik, 8 profesi, 121 relasi `TEACHES_SKILL`, dan 22 transkrip; seluruh kode dan topik lama sudah tidak digunakan lagi.
+1. `cypher/00_standalone_seed.cypher` dan `cypher/00_standalone_seed_commented.cypher` kini memuat 109 mata kuliah, 49 prasyarat, 38 skill ESCO v1.2.1, 9 topik, 8 profesi, 121 relasi `TEACHES_SKILL`, dan 22 transkrip; seluruh kode dan topik lama sudah tidak digunakan lagi.
 2. `cypher/01_schema_and_import.cypher` diperbarui untuk memuat kolom `min_semester`/`min_credits` serta `pref_label`/`alt_labels`; `cypher/02_core_queries_and_validation.cypher` menggunakan topik default `ICV`.
-3. `cypher/03_prerequisites_commented.cypher` (**140 baris**) memuat 69 relasi prasyarat sesuai data final.
+3. `cypher/03_prerequisites_commented.cypher` memuat 49 relasi prasyarat sesuai Peta Studi final.
 4. `cypher/04_covers_ef234602_604.cypher` (5 baris) berisi patch pemetaan topik `GIGA`/`GENERAL`/`NCC`, sementara pada `v2/` seluruh relasi `COVERS` sudah tercakup otomatis melalui `v2/import/course_topics.csv` pada `LOAD CSV` di `v2/cypher/01_schema_and_import.cypher`.
 5. Perbedaan dataset akar dan v2: dataset akar memuat 8 profesi dan 78 relasi `REQUIRED_FOR`, sedangkan v2 berfokus pada 3 profesi (`32` relasi `REQUIRED_FOR`) dan menambahkan 30 `:JobPosting` beserta 180 `REQUIRES_SKILL` dan 30 `FOR_PROFESSION`.

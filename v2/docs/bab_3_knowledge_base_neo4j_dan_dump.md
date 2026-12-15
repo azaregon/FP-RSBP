@@ -4,7 +4,7 @@
 Knowledge base pada Neo4j `2026.10.1` memodelkan entitas kurikulum dan data transaksional/pasar kerja secara terpadu:
 - **Node**: `:Course` (109), `:Topic` (9), `:Skill` (38), `:Profession` (3), `:Student` (3), `:JobPosting` (30, seluruhnya bertanda `is_actual = false` dan `(NOT ACTUAL)`).
 - **Relasi**:
-  - `(:Course)-[:PREREQUISITE_OF {min_grade, logic_group}]->(:Course)` (69 relasi, bebas siklus)
+  - `(:Course)-[:PREREQUISITE_OF {min_grade, logic_group}]->(:Course)` (49 relasi, bebas siklus)
   - `(:Course)-[:COVERS]->(:Topic)` (109 relasi)
   - `(:Course)-[:TEACHES_SKILL]->(:Skill)` (121 relasi)
   - `(:Skill)-[:PART_OF]->(:Topic)` (38 relasi)

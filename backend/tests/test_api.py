@@ -72,16 +72,18 @@ def test_plan_generate_rani_failed_linear_algebra(client: TestClient) -> None:
     assert data["status"] in {"optimal", "extended"}
     assert data["target_profession"]["id"] == "PROF_DS"
 
-    # Rani failed EF234103 (Aljabar Linier, odd term): must block EF234713 (Komputasi Kuantum)
+    # Rani failed EF234103 (Aljabar Linier, odd term): must block EF234204 (Komputasi Numerik)
     blocked_codes = {b["blocked_course_code"] for b in data["blocked_courses"]}
-    assert "EF234713" in blocked_codes
+    assert "EF234204" in blocked_codes
+    assert "EF234713" not in blocked_codes
     assert "EF234406" not in blocked_codes
 
-    # Verify EF234103 retake is scheduled on an odd term and the blocked course is not scheduled
+    # Verify EF234103 retake is scheduled on an odd term strictly before EF234204
     active_plan = data["extended_plan"] or data["semesters"]
     sem_of = {c["code"]: s["semester"] for s in active_plan for c in s["courses"]}
     assert "EF234103" in sem_of
-    assert "EF234713" not in sem_of
+    assert "EF234204" in sem_of
+    assert sem_of["EF234103"] < sem_of["EF234204"]
     assert sem_of["EF234103"] % 2 == 1  # Odd term parity preserved
 
     # Every planned course must have non-empty explanation and provenance sources
@@ -264,21 +266,18 @@ def test_what_if_failure_cascade_and_diff(client: TestClient) -> None:
     )
     assert resp.status_code == 200
     data = resp.json()
-    # Failing Jaringan Komputer (EF234303) must block its dependent electives
+    # Failing Jaringan Komputer (EF234303) must block its exact 8 downstream courses (per Peta Studi)
     blocked_codes = {b["blocked_course_code"] for b in data["blocked_courses"]}
-    assert {
+    assert blocked_codes == {
+        "EF234401",
         "EF234502",
         "EF234506",
         "EF234507",
-        "EF234508",
         "EF234604",
         "EF234606",
         "EF234625",
-        "EF234703",
-        "EF234704",
-        "EF234715",
-        "EF234717",
-    }.issubset(blocked_codes)
+        "EF234705",
+    }
     assert len(data["baseline_vs_revised_diff"]) >= 1
 
 
