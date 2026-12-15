@@ -19,6 +19,9 @@ import logging
 
 import z3
 
+z3.set_param("sat.random_seed", 42)
+z3.set_param("smt.random_seed", 42)
+
 from app.models.schemas import PlannedSemester
 from app.reasoning.planner_greedy import (
     PlanningConstraints,
@@ -116,7 +119,7 @@ def _extract_z3_unsat_core(
     solver = z3.Solver()
     solver.set("timeout", Z3_TIMEOUT_MS)
     solver.set("unsat_core", True)
-    solver.set("random_seed", 42)
+    # solver.set("random_seed", 42)
 
     all_sems = list(range(start_sem, max_semester + 1))
     if not all_sems:
@@ -446,7 +449,7 @@ def schedule_z3(
     # Phase 1: Ultra-fast Z3 SAT feasibility check
     feas = z3.Solver()
     feas.set("timeout", Z3_TIMEOUT_MS)
-    feas.set("random_seed", 42)
+    # feas.set("random_seed", 42)
     x_feas, _ = _add_hard_pb_constraints(
         z3_ctx=feas,
         catalog=catalog,
@@ -515,7 +518,7 @@ def schedule_z3(
         # Phase 3: WMaxSAT polish tailored to `workload_strategy` + elective utility
         opt = z3.Optimize()
         opt.set("timeout", Z3_OPT_POLISH_MS)
-        opt.set("random_seed", 42)
+        # opt.set("random_seed", 42)
         tight_sems = list(range(start_sem, best_horizon + 1))
         tight_valid = {c: [t for t in valid_sems[c] if t <= best_horizon] for c in candidates}
         x_opt, take_opt = _add_hard_pb_constraints(
