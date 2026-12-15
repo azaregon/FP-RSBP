@@ -1,0 +1,80 @@
+# ============================================================================
+# Study Path Planner v2 - SPARQL Consistency Checks (Checks a-g)
+# Base IRI: https://informatika.its.ac.id/ontology/study-path#
+# ============================================================================
+
+# [CHECK_A] Classes without rdfs:label
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?cls WHERE {
+  ?cls a owl:Class .
+  FILTER(!isBlank(?cls))
+  FILTER NOT EXISTS { ?cls rdfs:label ?lbl }
+}
+
+# [CHECK_B] Domain/Range violations on ObjectProperty assertions
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?s ?p ?o ?issue WHERE {
+  ?p a owl:ObjectProperty ;
+     rdfs:domain ?dom ;
+     rdfs:range ?rng .
+  ?s ?p ?o .
+  OPTIONAL { ?s a/rdfs:subClassOf* ?sCls . FILTER(?sCls = ?dom) }
+  OPTIONAL { ?o a/rdfs:subClassOf* ?oCls . FILTER(?oCls = ?rng) }
+  BIND(
+    IF(!BOUND(?sCls), "DOMAIN_VIOLATION",
+      IF(!BOUND(?oCls), "RANGE_VIOLATION", "OK")
+    ) AS ?issue
+  )
+  FILTER(?issue != "OK")
+}
+
+# [CHECK_C] Individuals belonging to two disjoint classes
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?ind ?c1 ?c2 WHERE {
+  ?c1 owl:disjointWith ?c2 .
+  ?ind a/rdfs:subClassOf* ?c1 .
+  ?ind a/rdfs:subClassOf* ?c2 .
+}
+
+# [CHECK_D] Courses without exactly one concrete type (CoreCourse xor Elective)
+PREFIX sp: <https://informatika.its.ac.id/ontology/study-path#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?course (COUNT(DISTINCT ?concrete) AS ?typeCount) WHERE {
+  ?course a/rdfs:subClassOf* sp:Course .
+  OPTIONAL {
+    ?course a ?concrete .
+    FILTER(?concrete IN (sp:CoreCourse, sp:Elective))
+  }
+}
+GROUP BY ?course
+HAVING (COUNT(DISTINCT ?concrete) != 1)
+
+# [CHECK_E] Skills without a Topic (sp:partOf) or without ESCO URI
+PREFIX sp: <https://informatika.its.ac.id/ontology/study-path#>
+SELECT ?skill WHERE {
+  ?skill a sp:Skill .
+  FILTER(
+    !EXISTS { ?skill sp:partOf ?t . ?t a sp:Topic } ||
+    !EXISTS { ?skill sp:escoUri ?uri }
+  )
+}
+
+# [CHECK_F] Cyclic prerequisites in ABox (sp:prerequisiteOf+)
+PREFIX sp: <https://informatika.its.ac.id/ontology/study-path#>
+SELECT ?course WHERE {
+  ?course sp:prerequisiteOf+ ?course .
+}
+
+# [CHECK_G] Courses without >= 1 Skill (sp:teachesSkill) or without >= 1 Topic (sp:covers)
+PREFIX sp: <https://informatika.its.ac.id/ontology/study-path#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?course WHERE {
+  ?course a/rdfs:subClassOf* sp:Course .
+  FILTER(
+    !EXISTS { ?course sp:teachesSkill ?sk } ||
+    !EXISTS { ?course sp:covers ?tp }
+  )
+}

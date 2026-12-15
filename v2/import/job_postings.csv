@@ -1,0 +1,31 @@
+id,title,company,source_url,posted_date,location,is_actual
+JOB_001,Junior Data Scientist (NOT ACTUAL),PT Nusantara Digital (NOT ACTUAL),https://example.invalid/jobs/job_001-not-actual,2026-11-04,"Surabaya, ID",false
+JOB_002,Data Scientist (NOT ACTUAL),PT Teknologi Cerdas Indonesia (NOT ACTUAL),https://example.invalid/jobs/job_002-not-actual,2026-11-07,"Jakarta, ID",false
+JOB_003,Machine Learning Engineer (NOT ACTUAL),PT Siber Aman Sejahtera (NOT ACTUAL),https://example.invalid/jobs/job_003-not-actual,2026-11-10,"Bandung, ID",false
+JOB_004,Applied Data Scientist (NOT ACTUAL),PT Karya Data Nusantara (NOT ACTUAL),https://example.invalid/jobs/job_004-not-actual,2026-11-13,"Yogyakarta, ID",false
+JOB_005,Data & Analytics Specialist (NOT ACTUAL),PT Solusi Awan Mandiri (NOT ACTUAL),https://example.invalid/jobs/job_005-not-actual,2026-11-16,Remote (Indonesia),false
+JOB_006,AI / ML Data Scientist (NOT ACTUAL),PT Inovasi Perangkat Lunak (NOT ACTUAL),https://example.invalid/jobs/job_006-not-actual,2026-11-19,"Surabaya, ID",false
+JOB_007,Associate Data Scientist (NOT ACTUAL),PT Finansial Digital Asia (NOT ACTUAL),https://example.invalid/jobs/job_007-not-actual,2026-11-22,"Jakarta, ID",false
+JOB_008,Business Data Scientist (NOT ACTUAL),PT Telekomunikasi Pintar (NOT ACTUAL),https://example.invalid/jobs/job_008-not-actual,2026-11-25,"Bandung, ID",false
+JOB_009,NLP Data Scientist (NOT ACTUAL),PT E-Commerce Surabaya (NOT ACTUAL),https://example.invalid/jobs/job_009-not-actual,2026-11-28,"Yogyakarta, ID",false
+JOB_010,Senior Data Analyst / DS (NOT ACTUAL),PT Analitika Raya (NOT ACTUAL),https://example.invalid/jobs/job_010-not-actual,2026-11-03,Remote (Indonesia),false
+JOB_011,Junior Cybersecurity Analyst (NOT ACTUAL),PT Nusantara Digital (NOT ACTUAL),https://example.invalid/jobs/job_011-not-actual,2026-11-06,"Surabaya, ID",false
+JOB_012,SOC Analyst L1 (NOT ACTUAL),PT Teknologi Cerdas Indonesia (NOT ACTUAL),https://example.invalid/jobs/job_012-not-actual,2026-11-09,"Jakarta, ID",false
+JOB_013,Information Security Analyst (NOT ACTUAL),PT Siber Aman Sejahtera (NOT ACTUAL),https://example.invalid/jobs/job_013-not-actual,2026-11-12,"Bandung, ID",false
+JOB_014,Network Security Engineer (NOT ACTUAL),PT Karya Data Nusantara (NOT ACTUAL),https://example.invalid/jobs/job_014-not-actual,2026-11-15,"Yogyakarta, ID",false
+JOB_015,Application Security Analyst (NOT ACTUAL),PT Solusi Awan Mandiri (NOT ACTUAL),https://example.invalid/jobs/job_015-not-actual,2026-11-18,Remote (Indonesia),false
+JOB_016,Digital Forensics Investigator (NOT ACTUAL),PT Inovasi Perangkat Lunak (NOT ACTUAL),https://example.invalid/jobs/job_016-not-actual,2026-11-21,"Surabaya, ID",false
+JOB_017,Cybersecurity Operations Analyst (NOT ACTUAL),PT Finansial Digital Asia (NOT ACTUAL),https://example.invalid/jobs/job_017-not-actual,2026-11-24,"Jakarta, ID",false
+JOB_018,IT Security & Risk Analyst (NOT ACTUAL),PT Telekomunikasi Pintar (NOT ACTUAL),https://example.invalid/jobs/job_018-not-actual,2026-11-27,"Bandung, ID",false
+JOB_019,Cloud Security Analyst (NOT ACTUAL),PT E-Commerce Surabaya (NOT ACTUAL),https://example.invalid/jobs/job_019-not-actual,2026-11-02,"Yogyakarta, ID",false
+JOB_020,Threat Intelligence Analyst (NOT ACTUAL),PT Analitika Raya (NOT ACTUAL),https://example.invalid/jobs/job_020-not-actual,2026-11-05,Remote (Indonesia),false
+JOB_021,Full Stack Web Developer (NOT ACTUAL),PT Nusantara Digital (NOT ACTUAL),https://example.invalid/jobs/job_021-not-actual,2026-11-08,"Surabaya, ID",false
+JOB_022,Frontend Web Developer (NOT ACTUAL),PT Teknologi Cerdas Indonesia (NOT ACTUAL),https://example.invalid/jobs/job_022-not-actual,2026-11-11,"Jakarta, ID",false
+JOB_023,Backend Web Developer (NOT ACTUAL),PT Siber Aman Sejahtera (NOT ACTUAL),https://example.invalid/jobs/job_023-not-actual,2026-11-14,"Bandung, ID",false
+JOB_024,Junior Web Engineer (NOT ACTUAL),PT Karya Data Nusantara (NOT ACTUAL),https://example.invalid/jobs/job_024-not-actual,2026-11-17,"Yogyakarta, ID",false
+JOB_025,Software Engineer (Web) (NOT ACTUAL),PT Solusi Awan Mandiri (NOT ACTUAL),https://example.invalid/jobs/job_025-not-actual,2026-11-20,Remote (Indonesia),false
+JOB_026,React & Node.js Developer (NOT ACTUAL),PT Inovasi Perangkat Lunak (NOT ACTUAL),https://example.invalid/jobs/job_026-not-actual,2026-11-23,"Surabaya, ID",false
+JOB_027,Web Application Developer (NOT ACTUAL),PT Finansial Digital Asia (NOT ACTUAL),https://example.invalid/jobs/job_027-not-actual,2026-11-26,"Jakarta, ID",false
+JOB_028,UI/UX & Frontend Developer (NOT ACTUAL),PT Telekomunikasi Pintar (NOT ACTUAL),https://example.invalid/jobs/job_028-not-actual,2026-11-01,"Bandung, ID",false
+JOB_029,API & Backend Developer (NOT ACTUAL),PT E-Commerce Surabaya (NOT ACTUAL),https://example.invalid/jobs/job_029-not-actual,2026-11-04,"Yogyakarta, ID",false
+JOB_030,Cloud Web Developer (NOT ACTUAL),PT Analitika Raya (NOT ACTUAL),https://example.invalid/jobs/job_030-not-actual,2026-11-07,Remote (Indonesia),false

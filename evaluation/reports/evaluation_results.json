@@ -1,0 +1,2686 @@
+{
+  "generated_at": "2026-12-14T16:01:38.172480+00:00",
+  "E1": {
+    "metric": "E1_plan_validity",
+    "total_plans_checked": 30,
+    "valid_plans": 30,
+    "total_violations": 0,
+    "target_violations": 0,
+    "passed": true,
+    "details": [
+      {
+        "transcript_id": "GOLD_01_RANI_DS_FAIL",
+        "profession": "PROF_DS",
+        "scenario": "fail_ef234406",
+        "status": "extended",
+        "graduation_delay": 1,
+        "blocked_count": 4,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_01_RANI_DS_FAIL",
+        "profession": "PROF_DS",
+        "scenario": "skip_ef234511",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 0,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_01_RANI_DS_FAIL",
+        "profession": "PROF_CS",
+        "scenario": "fail_ef234406",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 4,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_01_RANI_DS_FAIL",
+        "profession": "PROF_CS",
+        "scenario": "skip_ef234511",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 0,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_01_RANI_DS_FAIL",
+        "profession": "PROF_WD",
+        "scenario": "fail_ef234406",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 4,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_01_RANI_DS_FAIL",
+        "profession": "PROF_WD",
+        "scenario": "skip_ef234511",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 0,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_02_BUDI_CS",
+        "profession": "PROF_DS",
+        "scenario": "fail_ef234303",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 8,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_02_BUDI_CS",
+        "profession": "PROF_DS",
+        "scenario": "fail_ef234502",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 0,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_02_BUDI_CS",
+        "profession": "PROF_CS",
+        "scenario": "fail_ef234303",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 8,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_02_BUDI_CS",
+        "profession": "PROF_CS",
+        "scenario": "fail_ef234502",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 0,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_02_BUDI_CS",
+        "profession": "PROF_WD",
+        "scenario": "fail_ef234303",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 8,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_02_BUDI_CS",
+        "profession": "PROF_WD",
+        "scenario": "fail_ef234502",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 0,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_03_SARI_WD",
+        "profession": "PROF_DS",
+        "scenario": "fail_ef234302",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 7,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_03_SARI_WD",
+        "profession": "PROF_DS",
+        "scenario": "skip_ef234613",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 0,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_03_SARI_WD",
+        "profession": "PROF_CS",
+        "scenario": "fail_ef234302",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 7,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_03_SARI_WD",
+        "profession": "PROF_CS",
+        "scenario": "skip_ef234613",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 0,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_03_SARI_WD",
+        "profession": "PROF_WD",
+        "scenario": "fail_ef234302",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 7,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_03_SARI_WD",
+        "profession": "PROF_WD",
+        "scenario": "skip_ef234613",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 0,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_04_DIMAS_WEAK_BOUNDARY",
+        "profession": "PROF_DS",
+        "scenario": "fail_ef234103",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 6,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_04_DIMAS_WEAK_BOUNDARY",
+        "profession": "PROF_DS",
+        "scenario": "fail_ef234404",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 5,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_04_DIMAS_WEAK_BOUNDARY",
+        "profession": "PROF_CS",
+        "scenario": "fail_ef234103",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 6,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_04_DIMAS_WEAK_BOUNDARY",
+        "profession": "PROF_CS",
+        "scenario": "fail_ef234404",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 5,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_04_DIMAS_WEAK_BOUNDARY",
+        "profession": "PROF_WD",
+        "scenario": "fail_ef234103",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 6,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_04_DIMAS_WEAK_BOUNDARY",
+        "profession": "PROF_WD",
+        "scenario": "fail_ef234404",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 5,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_05_NADIA_ADV_SEM5",
+        "profession": "PROF_DS",
+        "scenario": "fail_ef234615",
+        "status": "extended",
+        "graduation_delay": 1,
+        "blocked_count": 2,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_05_NADIA_ADV_SEM5",
+        "profession": "PROF_DS",
+        "scenario": "skip_ef234611",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 0,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_05_NADIA_ADV_SEM5",
+        "profession": "PROF_CS",
+        "scenario": "fail_ef234615",
+        "status": "extended",
+        "graduation_delay": 1,
+        "blocked_count": 2,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_05_NADIA_ADV_SEM5",
+        "profession": "PROF_CS",
+        "scenario": "skip_ef234611",
+        "status": "extended",
+        "graduation_delay": 0,
+        "blocked_count": 0,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_05_NADIA_ADV_SEM5",
+        "profession": "PROF_WD",
+        "scenario": "fail_ef234615",
+        "status": "extended",
+        "graduation_delay": 2,
+        "blocked_count": 2,
+        "violations": [],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_05_NADIA_ADV_SEM5",
+        "profession": "PROF_WD",
+        "scenario": "skip_ef234611",
+        "status": "optimal",
+        "graduation_delay": 0,
+        "blocked_count": 0,
+        "violations": [],
+        "passed": true
+      }
+    ]
+  },
+  "E2": {
+    "metric": "E2_profession_differentiation",
+    "transcripts_tested": 4,
+    "min_pairwise_diff": 6,
+    "target_min_diff": 3,
+    "passed": true,
+    "details": [
+      {
+        "transcript_id": "GOLD_01_RANI_DS_FAIL",
+        "current_semester": 3,
+        "pairwise_diffs": [
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_CS",
+            "profession_b_name": "Cybersecurity Analyst",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_DS",
+            "profession_b_name": "Data Scientist",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_IT",
+            "profession_b_name": "IT Governance & Systems Auditor",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_DS",
+            "profession_b_name": "Data Scientist",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_IT",
+            "profession_b_name": "IT Governance & Systems Auditor",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_IT",
+            "profession_b_name": "IT Governance & Systems Auditor",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_ME",
+            "profession_a_name": "Mobile Application Developer",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_ME",
+            "profession_a_name": "Mobile Application Developer",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_ME",
+            "profession_a_name": "Mobile Application Developer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_NC",
+            "profession_a_name": "Network & Distributed Systems Engineer",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_NC",
+            "profession_a_name": "Network & Distributed Systems Engineer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_SM",
+            "profession_a_name": "Simulation & Modeling Engineer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_02_BUDI_CS",
+        "current_semester": 4,
+        "pairwise_diffs": [
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_CS",
+            "profession_b_name": "Cybersecurity Analyst",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_DS",
+            "profession_b_name": "Data Scientist",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_IT",
+            "profession_b_name": "IT Governance & Systems Auditor",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_DS",
+            "profession_b_name": "Data Scientist",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_IT",
+            "profession_b_name": "IT Governance & Systems Auditor",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_IT",
+            "profession_b_name": "IT Governance & Systems Auditor",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_ME",
+            "profession_a_name": "Mobile Application Developer",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_ME",
+            "profession_a_name": "Mobile Application Developer",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_ME",
+            "profession_a_name": "Mobile Application Developer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_NC",
+            "profession_a_name": "Network & Distributed Systems Engineer",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_NC",
+            "profession_a_name": "Network & Distributed Systems Engineer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_SM",
+            "profession_a_name": "Simulation & Modeling Engineer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_03_SARI_WD",
+        "current_semester": 4,
+        "pairwise_diffs": [
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_CS",
+            "profession_b_name": "Cybersecurity Analyst",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_DS",
+            "profession_b_name": "Data Scientist",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_IT",
+            "profession_b_name": "IT Governance & Systems Auditor",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_DS",
+            "profession_b_name": "Data Scientist",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_IT",
+            "profession_b_name": "IT Governance & Systems Auditor",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_IT",
+            "profession_b_name": "IT Governance & Systems Auditor",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_ME",
+            "profession_a_name": "Mobile Application Developer",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_ME",
+            "profession_a_name": "Mobile Application Developer",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_ME",
+            "profession_a_name": "Mobile Application Developer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_NC",
+            "profession_a_name": "Network & Distributed Systems Engineer",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_NC",
+            "profession_a_name": "Network & Distributed Systems Engineer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_SM",
+            "profession_a_name": "Simulation & Modeling Engineer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          }
+        ],
+        "passed": true
+      },
+      {
+        "transcript_id": "GOLD_04_DIMAS_WEAK_BOUNDARY",
+        "current_semester": 3,
+        "pairwise_diffs": [
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_CS",
+            "profession_b_name": "Cybersecurity Analyst",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_DS",
+            "profession_b_name": "Data Scientist",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_IT",
+            "profession_b_name": "IT Governance & Systems Auditor",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_AI",
+            "profession_a_name": "AI & Computer Vision Engineer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234510",
+              "EF234612",
+              "EF234702",
+              "EF234703"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 7,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_DS",
+            "profession_b_name": "Data Scientist",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_IT",
+            "profession_b_name": "IT Governance & Systems Auditor",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_CS",
+            "profession_a_name": "Cybersecurity Analyst",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234604",
+              "EF234605",
+              "EF234701"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_IT",
+            "profession_b_name": "IT Governance & Systems Auditor",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_DS",
+            "profession_a_name": "Data Scientist",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234511",
+              "EF234611",
+              "EF234706"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_ME",
+            "profession_b_name": "Mobile Application Developer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_IT",
+            "profession_a_name": "IT Governance & Systems Auditor",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234509",
+              "EF234609",
+              "EF234705"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_ME",
+            "profession_a_name": "Mobile Application Developer",
+            "profession_b_id": "PROF_NC",
+            "profession_b_name": "Network & Distributed Systems Engineer",
+            "only_in_a": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_ME",
+            "profession_a_name": "Mobile Application Developer",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_ME",
+            "profession_a_name": "Mobile Application Developer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234601",
+              "EF234603",
+              "EF234707"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_NC",
+            "profession_a_name": "Network & Distributed Systems Engineer",
+            "profession_b_id": "PROF_SM",
+            "profession_b_name": "Simulation & Modeling Engineer",
+            "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "only_in_b": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_NC",
+            "profession_a_name": "Network & Distributed Systems Engineer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234610"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          },
+          {
+            "profession_a_id": "PROF_SM",
+            "profession_a_name": "Simulation & Modeling Engineer",
+            "profession_b_id": "PROF_WD",
+            "profession_b_name": "Web Developer",
+            "only_in_a": [
+              "EF234607",
+              "EF234608",
+              "EF234704"
+            ],
+            "only_in_b": [
+              "EF234606",
+              "EF234613",
+              "EF234614"
+            ],
+            "symmetric_diff_count": 6,
+            "meets_target": true
+          }
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "E3": {
+    "metric": "E3_skill_inference_accuracy",
+    "transcripts_evaluated": 5,
+    "micro_precision": 1.0,
+    "micro_recall": 1.0,
+    "micro_f1": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "target_threshold": 0.85,
+    "passed": true,
+    "details": [
+      {
+        "transcript_id": "GOLD_01_RANI_DS_FAIL",
+        "name": "Rani (Sem 3 \u2014 DS Track w/ Failed Linear Algebra)",
+        "expected_mastered": [
+          "SK01",
+          "SK02",
+          "SK04",
+          "SK05"
+        ],
+        "predicted_mastered": [
+          "SK01",
+          "SK02",
+          "SK04",
+          "SK05"
+        ],
+        "expected_weak": [],
+        "predicted_weak": [],
+        "weak_exact_match": true,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "transcript_id": "GOLD_02_BUDI_CS",
+        "name": "Budi (Sem 4 \u2014 Cybersecurity Foundation)",
+        "expected_mastered": [
+          "SK01",
+          "SK02",
+          "SK11",
+          "SK12"
+        ],
+        "predicted_mastered": [
+          "SK01",
+          "SK02",
+          "SK11",
+          "SK12"
+        ],
+        "expected_weak": [],
+        "predicted_weak": [],
+        "weak_exact_match": true,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "transcript_id": "GOLD_03_SARI_WD",
+        "name": "Sari (Sem 4 \u2014 Web Developer Foundation)",
+        "expected_mastered": [
+          "SK01",
+          "SK02",
+          "SK05",
+          "SK17",
+          "SK19"
+        ],
+        "predicted_mastered": [
+          "SK01",
+          "SK02",
+          "SK05",
+          "SK17",
+          "SK19"
+        ],
+        "expected_weak": [],
+        "predicted_weak": [],
+        "weak_exact_match": true,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "transcript_id": "GOLD_04_DIMAS_WEAK_BOUNDARY",
+        "name": "Dimas (Sem 3 \u2014 Dual Grade Boundary C/BC vs B vs D)",
+        "expected_mastered": [
+          "SK03",
+          "SK17"
+        ],
+        "predicted_mastered": [
+          "SK03",
+          "SK17"
+        ],
+        "expected_weak": [
+          "SK01",
+          "SK02",
+          "SK12"
+        ],
+        "predicted_weak": [
+          "SK01",
+          "SK02",
+          "SK12"
+        ],
+        "weak_exact_match": true,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "transcript_id": "GOLD_05_NADIA_ADV_SEM5",
+        "name": "Nadia (Sem 5 \u2014 Multi-Domain Advanced Student)",
+        "expected_mastered": [
+          "SK01",
+          "SK02",
+          "SK03",
+          "SK04",
+          "SK05",
+          "SK06",
+          "SK11",
+          "SK12",
+          "SK13",
+          "SK17",
+          "SK18"
+        ],
+        "predicted_mastered": [
+          "SK01",
+          "SK02",
+          "SK03",
+          "SK04",
+          "SK05",
+          "SK06",
+          "SK11",
+          "SK12",
+          "SK13",
+          "SK17",
+          "SK18"
+        ],
+        "expected_weak": [
+          "SK19"
+        ],
+        "predicted_weak": [
+          "SK19"
+        ],
+        "weak_exact_match": true,
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    ]
+  },
+  "E4_automated": {
+    "metric": "E4_structural_provenance",
+    "total_recommended_electives_checked": 45,
+    "complete_provenance_count": 45,
+    "provenance_completeness_pct": 100.0,
+    "target_pct": 100.0,
+    "passed": true,
+    "failures": [],
+    "sample_paths_for_advisor_review": [
+      {
+        "course_code": "EF234511",
+        "course_name": "Ilmu Data",
+        "profession": "Data Scientist",
+        "utility_score": 0.7125,
+        "summary": "Recommended elective for Data Scientist (utility 0.71): teaches Data Mining & Analytics with direct ESCO & Indonesian job-posting provenance. Waits until Semester 7 because prerequisite EF234103 (Aljabar Linear), retaken in Semester 5 was previously failed.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234511 \u2014 Ilmu Data (Informatics ITS)",
+          "ESCO v1.2.1 (2511.1) & ID Job Postings (9/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234706",
+        "course_name": "Big Data",
+        "profession": "Data Scientist",
+        "utility_score": 0.5625,
+        "summary": "Recommended elective for Data Scientist (utility 0.56): teaches Big Data Processing with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234706 \u2014 Big Data (Informatics ITS)",
+          "ESCO v1.2.1 (2511.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234611",
+        "course_name": "Deep Learning",
+        "profession": "Data Scientist",
+        "utility_score": 0.6,
+        "summary": "Recommended elective for Data Scientist (utility 0.60): teaches Deep Learning with direct ESCO & Indonesian job-posting provenance. Waits until Semester 8 because prerequisite EF234103 (Aljabar Linear), retaken in Semester 5 was previously failed.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234611 \u2014 Deep Learning (Informatics ITS)",
+          "ESCO v1.2.1 (2511.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234604",
+        "course_name": "Keamanan Jaringan",
+        "profession": "Cybersecurity Analyst",
+        "utility_score": 0.7125,
+        "summary": "Recommended elective for Cybersecurity Analyst (utility 0.71): teaches Network Security with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234604 \u2014 Keamanan Jaringan (Informatics ITS)",
+          "ESCO v1.2.1 (2529.1) & ID Job Postings (9/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234605",
+        "course_name": "Keamanan Aplikasi",
+        "profession": "Cybersecurity Analyst",
+        "utility_score": 0.675,
+        "summary": "Recommended elective for Cybersecurity Analyst (utility 0.68): teaches Application Security with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234605 \u2014 Keamanan Aplikasi (Informatics ITS)",
+          "ESCO v1.2.1 (2529.1) & ID Job Postings (8/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234701",
+        "course_name": "Forensik Digital",
+        "profession": "Cybersecurity Analyst",
+        "utility_score": 0.6375,
+        "summary": "Recommended elective for Cybersecurity Analyst (utility 0.64): teaches Digital Forensics with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234701 \u2014 Forensik Digital (Informatics ITS)",
+          "ESCO v1.2.1 (2529.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234606",
+        "course_name": "Pemrograman Khusus Antarmuka",
+        "profession": "Web Developer",
+        "utility_score": 0.75,
+        "summary": "Recommended elective for Web Developer (utility 0.75): teaches Web Frontend Development with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234606 \u2014 Pemrograman Khusus Antarmuka (Informatics ITS)",
+          "ESCO v1.2.1 (2513.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234613",
+        "course_name": "Arsitektur Perangkat Lunak",
+        "profession": "Web Developer",
+        "utility_score": 0.6375,
+        "summary": "Recommended elective for Web Developer (utility 0.64): teaches Software Architecture & Testing with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234613 \u2014 Arsitektur Perangkat Lunak (Informatics ITS)",
+          "ESCO v1.2.1 (2513.1) & ID Job Postings (6/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234614",
+        "course_name": "Kualitas Perangkat Lunak",
+        "profession": "Web Developer",
+        "utility_score": 0.6375,
+        "summary": "Recommended elective for Web Developer (utility 0.64): teaches Software Architecture & Testing with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234614 \u2014 Kualitas Perangkat Lunak (Informatics ITS)",
+          "ESCO v1.2.1 (2513.1) & ID Job Postings (6/10 postings)"
+        ]
+      }
+    ]
+  },
+  "all_automated_passed": true
+}

@@ -1,0 +1,193 @@
+# Final Project Report: Study Path Planner
+## A Hybrid Knowledge-Based Academic Planning System for ITS Informatics
+
+> **Course:** Knowledge-Based Engineering / Rekayasa Sistem Berbasis Pengetahuan (KBE / RSBP) — Class D
+> **Department:** Department of Informatics, Institut Teknologi Sepuluh Nopember (ITS)
+> **Repository:** [`https://github.com/azaregon/FP-RSBP`](https://github.com/azaregon/FP-RSBP)
+> **Team Members:**
+> - **Ananda Aryasatya Z. A.** (`5025241142`) — Layer 1: Knowledge Acquisition, OWL Ontology, SPARQL Validation & Neo4j Knowledge Base
+> - **Bara Semangat R.** (`5025241144`) — Layer 2: Hybrid Reasoning Engine (Cypher/GDS, SymPy CNF, SWI-Prolog FOL, Z3 MaxSMT & Greedy Fallback)
+> - **Adrian Afzal Zaidana** (`5025241151`) — Layer 3: Shared API Contract, FastAPI Backend, Interactive Web UI, Docker Packaging & E1–E5 Evaluation Suite
+
+---
+
+## 1. Introduction to the Case Study / Domain
+
+### 1.1 Problem, Domain, and Background
+Undergraduate students in the **Bachelor of Informatics Program (ITS Kurikulum 2023)** must navigate an eight-semester curriculum spanning core (*wajib*) and elective (*pilihan*) courses governed by strict multi-semester prerequisite chains, odd/even (*Ganjil/Genap*) term offering parity, per-semester credit (SKS) caps (`20–24 SKS`), and administrative milestone gates (such as `min_semester >= 4` for *Kerja Praktik* and `min_credits >= 120` for *Proposal Tugas Akhir*).
+
+In practice, academic planning breaks down in three recurring ways:
+1. **Hidden Prerequisite Chains:** Curriculum handbooks list immediate prerequisites as flat tables. Students rarely see the full multi-hop dependency chain required to unlock a Semester 6–7 elective (e.g., `EF234101 -> EF234201 -> EF234306 -> EF234406 -> EF234611 Deep Learning`).
+2. **No Explicit Career–Curriculum Mapping:** Job postings specify concrete skills while curriculum handbooks list course titles. Without an explicit link between course learning outcomes (RPS) and occupational skill taxonomies, students choose electives by word of mouth rather than verifiable skill gaps.
+3. **Late Failure Surprises:** Failing a single high-centrality bottleneck course (such as *Aljabar Linear* or *Jaringan Komputer*) can cascade across 6–8 downstream courses and push graduation past Semester 8, yet students typically discover the conflict only when semester registration (FRS) rejects them.
+
+### 1.2 Why a Knowledge-Based Approach Is Suitable
+Academic study planning is fundamentally a **symbolic, rule-governed, constraint-satisfaction, and explanation-critical domain** rather than a purely statistical prediction problem:
+- **Hard Constraint Soundness:** A purely statistical recommender or Large Language Model (LLM) can hallucinate prerequisites, violate *Ganjil/Genap* term parity, or exceed SKS credit caps. Symbolic reasoning (Prolog FOL + SymPy CNF + Z3 SMT) mathematically guarantees **zero constraint violations** (`0` invalid schedules) and produces **unsatisfiable cores** (*unsat cores*) explaining *why* a schedule cannot fit within 8 semesters.
+- **Explicit Provenance & Auditability:** Academic advisors and students must verify *why* a course is recommended. A formal OWL ontology and Neo4j Knowledge Graph attach explicit source citations (curriculum handbook, course RPS, ESCO v1.2.1 URIs, and job-posting demand) to every edge, allowing direct graph-path justification.
+- **Counterfactual (*What-If*) Reasoning:** Transitive closure over prerequisite graphs (`PREREQUISITE_OF*1..`) and re-solving under simulated failures enables exact causal delay analysis without requiring historical failure training datasets.
+
+### 1.3 Objectives and Scope
+- **Objectives:**
+  1. **Model (RQ1):** Represent Informatics courses, prerequisites, skills, topics, and professions as a formal OWL 2 ontology + Neo4j Knowledge Graph validated with SPARQL (`0` cycles, `0` schema violations).
+  2. **Plan & Personalize (RQ2):** Derive a personalized, prerequisite-valid, term-valid, SKS-valid semester-by-semester study plan from a student's structured transcript and target profession (or interest topic).
+  3. **Explain & Simulate (RQ3):** Provide explicit graph-path explanations with provenance metadata for every recommendation and interactive *what-if* failure/skip delay simulation.
+- **Scope:**
+  - **In Scope:** ITS Informatics undergraduate curriculum (Semesters 1–8); **8 ESCO target professions** (**Data Scientist**, **Cybersecurity Analyst**, **Web Developer**, **AI & Computer Vision Engineer**, **Network & Distributed Systems Engineer**, **Mobile Application Developer**, **IT Governance & Systems Auditor**, **Simulation & Modeling Engineer**) plus optional **Hybrid 70/30 Secondary Track** & **Multi-Track Pivot Detection**; 2 exploration modes (Career-Targeted Planning & Interest-Topic Exploration); dual grade semantics (`>= C` unlocks prerequisites; `>= B` grants skill mastery; `C–BC` flagged as optional reviewable *weak skills*; `IN_PROGRESS` currently enrolled courses; `D/E` triggers retakes & downstream blocking); rich real-world academic variables enforced in Z3 (`current_semester`, target graduation `max_semester`, per-semester `semester_sks_caps`, **unavailable course offerings per semester**, **IPS credit-cap penalty** in What-If, **final-year co-requisite waiver** with advisor approval warning, `min_total_sks` / `min_elective_sks` graduation quotas, `workload_strategy` (`finish_fast` / `balanced` / `light_final_year`), `pinned` / `excluded` personal elective preferences, `internship_semester` 9-SKS cap preset, and `max_heavy_courses_per_sem` burnout limit); live full-stack web demo & automated evaluation.
+  - **Out of Scope:** Direct institutional SIAKAD integration or persistent storage of real student PII; free-text CV/PDF OCR parsing; salary forecasting; hourly room timetable scheduling; cross-program MBKM courses (stretch goal).
+
+---
+
+## 2. Dataset / Knowledge Sources
+
+### 2.1 Knowledge Acquisition Sources
+Every node and relationship in the Knowledge Base is grounded in verifiable sources:
+
+| Source | Extracted Knowledge | Target Entities / Relations |
+| :--- | :--- | :--- |
+| **ITS Kurikulum 2023 (SIAKAD + BIP Module Handbook)** | Course codes, titles, credits (SKS), default semesters, `core`/`elective` types, prerequisite pairs, administrative gates (`min_semester`, `min_credits`) | `:Course`, `:PREREQUISITE_OF`, `:COVERS` |
+| **ESCO v1.2.1 (European Commission Taxonomy)** | Official skill UUID URIs (`http://data.europa.eu/esco/skill/...`), `pref_label`, `alt_labels`, occupational codes (`2511.1`, `2529.1`, `2513.1`), `essential`/`optional` importance | `:Skill`, `:Profession`, `:REQUIRED_FOR` |
+| **Course Syllabi (RPS / Learning Outcomes)** | Course-to-skill learning outcome mappings (`introduced`/`practised`/`mastered`), advisor review status | `:TEACHES_SKILL` |
+| **Job Postings (10 per Profession = 30 Total)** | Skill demand mentions across Data Scientist, Cybersecurity Analyst, and Web Developer roles (`is_actual=false` synthetic complement in `v2/`) | `:JobPosting`, `:REQUIRES_SKILL`, `:FOR_PROFESSION`, `job_freq_count` |
+| **Fictional Test Personas (`students.csv`, `transcripts.csv`)** | Anonymized test transcripts (**Rani**, **Budi**, **Sari**) plus 5 hand-labelled gold transcripts (`evaluation/gold_transcripts.json`) | Ephemeral `:PASSED` / `:FAILED` facts |
+
+### 2.2 Repository Dataset Baselines (`import/` vs. `v2/import/`)
+To preserve backward compatibility while incorporating full Kurikulum 2023 + ESCO UUID enrichment, the repository maintains two fully supported CSV datasets that the backend (`CatalogRepository`) loads dynamically via `DATA_DIR`:
+
+| Metric | Baseline Dataset (`import/`) | Enriched v2 Dataset (`v2/import/`) |
+| :--- | :---: | :---: |
+| **Courses (`:Course`)** | 61 (`Core` + `Elective`) | 111 (`49 CoreCourse`, `62 Elective`, incl. `min_semester` & `min_credits`) |
+| **Prerequisite Edges (`:PREREQUISITE_OF`)** | 53 (DAG, `0` cycles) | 53 (verified against SIAKAD 2023, DAG, `0` cycles) |
+| **Skills (`:Skill`)** | 38 ESCO skills (`SK01–SK38`) | 38 official ESCO v1.2.1 UUID skills w/ `pref_label` & `alt_labels` |
+| **Topics (`:Topic`)** | 8 lab topics (`SOFT`, `NETSEC`, `AI`, `ARCH`, `GAME`, `ALGO`, `DATA`, `MATH`) | 9 topics (8 original lab topics + `GENERAL`) |
+| **Professions (`:Profession`)** | 8 (`PROF_DS`, `PROF_CS`, `PROF_WD`, `PROF_AI`, `PROF_NC`, `PROF_ME`, `PROF_IT`, `PROF_SM`) | 3 (`PROF_DS`, `PROF_CS`, `PROF_WD`) |
+| **Course–Skill Edges (`:TEACHES_SKILL`)** | 45 | 123 (100% of 111 courses teach `>= 1` skill) |
+| **Job Postings (`:JobPosting`)** | Weight-encoded in `required_for.csv` | 30 job postings (`180 :REQUIRES_SKILL` + `30 :FOR_PROFESSION`) |
+| **OWL 2 Ontology & SPARQL Checks** | — | `v2/ontology/study_path.owl` (1,634 RDF triples, 161 individuals, **7/7 SPARQL checks = 0 violations**) |
+
+### 2.3 Representative Data Samples
+- **`import/courses.csv`:** `EF234406,Pembelajaran Mesin,3,4,core` | `EF234511,Ilmu Data,3,5,elective`
+- **`import/prerequisites.csv`:** `EF234103,EF234406,D,AND,Aljabar Linear -> Pembelajaran Mesin`
+- **`import/teaches_skill.csv`:** `EF234406,SK06` | `EF234511,SK08`
+- **`import/required_for.csv`:** `SK06,PROF_DS,essential,1.0` | `SK08,PROF_DS,essential,0.95`
+- **`v2/import/courses.csv` (admin gates):** `EF234603,Kerja Praktik,4,6,core,4,0` | `EF234702,Proposal Tugas Akhir,2,7,core,0,120`
+
+---
+
+## 3. Method
+
+### 3.1 Knowledge Representations Selected & Rationale
+Each KBE technique in the hybrid architecture has a single, non-overlapping responsibility:
+
+| KR Technique | Artifact(s) | Exact Responsibility & Rationale |
+| :--- | :--- | :--- |
+| **OWL 2 Ontology (Protégé)** | `v2/ontology/study_path.owl`, `study_path.ttl` | Formal TBox schema (`Course`, disjoint `CoreCourse`/`Elective`, `Skill`, `Topic`, `Profession`), `owl:TransitiveProperty` on `prerequisiteOf` & `subTopicOf`, `owl:inverseOf`, domain/range axioms, and ABox individuals (1,634 triples). |
+| **SPARQL Validation Gate** | `v2/sparql/consistency_checks.rq`, `run_sparql_checks.py` | Pre-export automated consistency verification (`CHECK_A`–`CHECK_G`): labels, domain/range conformance, disjointness, unique course subtype, ESCO URI completeness, DAG acyclicity, and non-empty skill/topic links (`0` violations). |
+| **Knowledge Graph (Neo4j + Cypher + GDS)** | `cypher/01_schema_and_import.cypher`, `cypher/02_core_queries_and_validation.cypher`, `backend/app/reasoning/neo4j_client.py` | Property graph ABox powering transitive prerequisite closure (`Q1`), earliest semester via `gds.dag.longestPath` / Cypher `max(length)` (`Q2`), grade-aware skill gaps (`Q3`), provenance paths (`Q4`), bottleneck centrality & failure cascades (`Q5`), and topic traversal (`Q6`). |
+| **Propositional Logic (SymPy CNF)** | `backend/app/reasoning/prereq_cnf.py` | Normalizes compound boolean prerequisite expressions (e.g., `EF234101 & (EF234202 | EF234203)`) into canonical Conjunctive Normal Form (CNF) clauses via `sympy.logic.boolalg.to_cnf` shared identically by Prolog and Z3. |
+| **First-Order Logic (SWI-Prolog)** | `backend/app/reasoning/rules.pl`, `prolog_engine.py` | Deductive student inference rules (`has_skill/3`, `weak_skill/6`, `eligible/3` over CNF clauses, `gap/4`, `recommend/6`, `blocked/3`) enforcing dual grade semantics (`pass_threshold >= C`, `skill_threshold >= B`). |
+| **Constraint Solving (Z3 MaxSMT + Unsat Core)** | `backend/app/reasoning/planner_z3.py`, `planner_greedy.py` | Pseudo-Boolean (`PbLe`/`PbEq`/`PbGe`) + WMaxSAT (`add_soft`) semester packer enforcing CNF prerequisites, odd/even term parity, SKS caps, earliest semester, and `min_credits` gates; extracts genuine minimal `unsat_core()` via `assert_and_track` on UNSAT; automatic greedy topological fallback on `5000ms` timeout. |
+
+### 3.2 Reasoning & Knowledge Processing Pipeline
+
+```mermaid
+flowchart LR
+    IN["Student Input<br/>(Transcript, SKS Caps, Target)"] --> PROLOG["SWI-Prolog FOL (rules.pl)<br/>has_skill, weak_skill, eligible,<br/>gap, recommend, blocked"]
+    KB["OWL + SPARQL Gate<br/>import/*.csv -> Neo4j"] --> GDS["Neo4j Cypher & GDS<br/>Q1-Q6, earliest_sem, bottlenecks"]
+    KB --> CNF["SymPy CNF Parser<br/>Boolean prereqs -> CNF clauses"]
+    CNF --> PROLOG
+    CNF --> Z3["Z3 MaxSMT Packer<br/>PB SKS caps + CNF prereqs<br/>+ Ganjil/Genap + Unsat Core"]
+    GDS --> Z3
+    PROLOG --> Z3
+    Z3 -->|"Timeout / Cut"| FB["Greedy Topological Fallback"]
+    Z3 --> OUT["Explained Study Plan<br/>Sem 1-8 (+Extended), Graph Paths,<br/>Readiness & What-If Diff"]
+    FB --> OUT
+```
+
+### 3.3 Skill Weighting, Elective Utility & Z3 Formulation
+- **Combined Skill Weight:**
+  $$\text{combined\_weight}(K, J) = 0.6 \times W_{\text{esco}}(K, J) + 0.4 \times \left(\frac{\text{job\_freq\_count}(K, J)}{10}\right)$$
+  where $W_{\text{esco}} = 1.0$ (`essential`) or $0.5$ (`optional`).
+- **Elective Utility:**
+  $$\text{utility}(C, J, S) = \sum_{K \in \text{gap}(S, J) \cap \text{teaches}(C)} \left(\text{combined\_weight}(K, J) \times L(C, K)\right)$$
+  with teaching level $L \in \{1.0\text{ (mastered)}, 0.75\text{ (practised)}, 0.5\text{ (introduced)}\}$ plus a $0.25\times$ specialization tie-breaker for career electives reinforcing already-mastered required skills.
+- **Z3 3-Phase Packing Strategy (`planner_z3.py`):**
+  1. **Phase 1 (SAT Feasibility):** Encodes boolean assignment variables $x_{c,t}$ (course $c$ in valid semester $t$ pruned by `earliest_semester`, `min_semester`, and *Ganjil/Genap* parity), CNF prerequisite implications $x_{c,t} \Rightarrow \bigvee_{p \in \text{clause}, s < t} x_{p,s}$, cumulative credit gates (`PbGe`), and per-semester SKS caps (`PbLe`). Solves feasibility in `~10–30ms`.
+  2. **Phase 2 (Minimum-Horizon Push/Pop):** Incrementally tightens the graduation horizon $S^*$ using Z3 `push()`/`pop()` to guarantee the earliest possible graduation semester.
+  3. **Phase 3 (WMaxSAT Placement Polish):** Uses `z3.Optimize()` soft clauses (`add_soft`) to prioritize retakes and high-centrality bottlenecks in earlier semesters.
+  4. **Unsat Core Diagnostics:** When Phase 1 proves `UNSAT` within `max_semester`, a tracked `z3.Solver()` with `assert_and_track` extracts the genuine minimal `unsat_core()` (`cap_sem_*`, `term_*`, `prereq_*`, `req_core_*`, `req_retake_*`), maps IDs to human-readable remediation buttons, and computes an extended-horizon Z3 preview.
+
+---
+
+## 4. Implementation
+
+### 4.1 System Architecture & Technology Stack
+- **Backend (`backend/`):** Python 3.12, **FastAPI**, Pydantic v2 (`app/models/schemas.py`), `ReasoningProvider` protocol (`app/providers/base.py`), live `HybridReasoningEngine` (`app/reasoning/engine.py`), `neo4j` driver, `sympy 1.14`, `z3-solver 5.5`, and SWI-Prolog (`rules.pl`, bundled in `backend/Dockerfile`).
+- **Frontend (`frontend/`):** **React 18 + Vite + TypeScript + Tailwind CSS + React Flow (`@xyflow/react`)**, structured as a desktop sidebar workspace (`256px` sidebar + fluid `1440px` canvas) using IBM Plex Sans & IBM Plex Mono typography:
+  1. **Transcript & Goal Builder (`TranscriptForm.tsx`):** Sample presets (`Rani`, `Budi`, `Sari`), searchable semester-grouped course ledger with dual-grade pills, Target Profession vs. Interest Topic selector, per-semester SKS caps, and collapsible Academic Policy controls.
+  2. **Study Plan Board (`SemesterBoard.tsx`):** Unified 4-column summary strip (`Readiness / Holds`, `Skill gaps / Missing`, `Blocked downstream`, `Graduation horizon`), compact expandable Z3 `Unsat core` bar with 1-click remediation, reviewable `C–BC` skills strip, and ruled semester timeline columns (`Explain | Fail | Skip`).
+  3. **Explanation Drawer (`ExplanationDrawer.tsx`):** Interactive React Flow blueprint subgraph (`Prereq -> Course -> Skill -> Profession`) with clickable edge provenance citations + **Reasoning trace** tab showing live Prolog derivations, SymPy CNF clauses, Cypher queries, and solver runtime.
+  4. **Career Readiness Comparison (`ReadinessCompare.tsx`):** Side-by-side cards for all 8 professions + collapsible 28-pair pairwise elective differentiation matrix (E2).
+  5. **What-If Simulator (`WhatIfSimulator.tsx`):** Fail/Skip cascade simulator showing graduation delay, blocked causal chains, Before vs. After schedule diff, and Revised semester timeline toggle.
+  6. **Topic Explorer (`TopicExplorer.tsx`):** Semantic topic hierarchy browser (`IS_A` / `PART_OF`) with skill mastery status and prerequisite depth.
+- **Deployment (`docker-compose.yml`):** One-command multi-container stack bundling `neo4j:5.25` (with GDS plugin), `backend` (with native `swi-prolog-nox`, `sympy`, `z3-solver`), and `frontend` (Nginx SPA + `/api` reverse proxy).
+
+### 4.2 Concrete Input → Processing → Output Examples (Live Engine)
+All examples below were generated directly by executing `evaluation/generate_case_studies.py` against the live `HybridReasoningEngine` (`REASONING_MODE=live`, full log in [`evaluation/reports/case_study_evidence.md`](../evaluation/reports/case_study_evidence.md)):
+
+#### Example A — Rani (Sem 3 · Data Scientist · Failed `EF234103 Aljabar Linear`)
+- **Input:** `current_semester = 3`, target = `PROF_DS (Data Scientist)`, `default_max_sks = 24`, passed 8 courses (`EF234101 A`, `KM234101 AB`, `KM234201 B`, `EF234201 A`, `EF234305 AB`, `EF234402 A`, `EF234404 AB`, `EF234306 B`), **failed `EF234103 Aljabar Linear (E)`**.
+- **Processing (`322.44 ms`):**
+  - *Prolog `has_skill` (Holds):* Python Programming, Probability & Statistics, Data Structures & Algorithms, SQL & Database Design (`46.1%` readiness).
+  - *Prolog `gap` (Missing):* Machine Learning, Linear Algebra, Data Mining & Analytics, Deep Learning, Big Data Processing.
+  - *Prolog `blocked`:* 6 downstream courses (`EF234204`, `EF234406 Pembelajaran Mesin`, `EF234510`, `EF234511 Ilmu Data`, `EF234611 Deep Learning`, `EF234612`).
+  - *Z3 Genuine `unsat_core()` within Sem 8:* `prereq_EF234202_0`, `prereq_EF234303_0`, `prereq_EF234502_0`, `req_core_EF234502`, `term_EF234303`, `term_EF234502` — mathematically proving that the unpassed chain `Sistem Digital (S5 odd) -> Sistem Operasi (S6 even) -> Jaringan Komputer (S7 odd) -> Keamanan Informasi (odd)` cannot fit inside Sem 8 (even).
+- **Output:** Extended schedule `Sem 4–9` (`93 SKS`, readiness `46.1% -> 100.0%`). `EF234103` is retaken in **Sem 5 (Ganjil)**, unlocking `EF234406 Pembelajaran Mesin` in **Sem 6 (Genap)**, `EF234511 Ilmu Data` in **Sem 7**, and `EF234611 Deep Learning` in **Sem 8**. Clicking `Explain` on `EF234406` explicitly states: *"Waits until Semester 6 because prerequisite EF234103 (Aljabar Linear), retaken in Semester 5 was previously failed."*
+
+#### Example B — Dual-Grade Boundary (`C`/`BC` Weak Skills vs. `>= B` Mastery)
+- **Input:** `current_semester = 2`, `EF234101 (C)`, `EF234201 (BC)`, `EF234103 (B)`.
+- **Processing & Output:** `SK03 Linear Algebra` is inferred as **mastered** (`>= B`), while `SK01 Python Programming (C)` and `SK02 Data Structures & Algorithms (BC)` are flagged as **reviewable weak skills** (`weak_skill`). Neither `EF234101` nor `EF234201` is forced into retake, and downstream courses (`EF234302`, `EF234306`) are cleanly unlocked in **Semester 3**.
+
+#### Example C — What-If Failure Simulation (Budi · Cybersecurity Analyst · Simulated Fail `EF234303`)
+- **Input:** Budi (Sem 4, `PROF_CS`), toggling `EF234303 Jaringan Komputer` to `fail`.
+- **Processing & Output:** Identifies **8 blocked downstream courses** (`EF234401`, `EF234502`, `EF234506`, `EF234507`, `EF234603`, `EF234604`, `EF234605`, `EF234701`) with full causal chains and re-solves the schedule showing exact semester shifts (`EF234502: Sem 5 -> Sem 7`, etc.).
+
+---
+
+## 5. Evaluation
+
+### 5.1 Test Case Design & Domain Coverage
+The evaluation suite (`evaluation/`) maps one quantitative or empirical measure to each research question:
+- **5 Gold Transcripts (`evaluation/gold_transcripts.json`):** Span diverse academic standings — Sem 3 DS student with failed Linear Algebra (`GOLD_01`), Sem 4 Cybersecurity foundation (`GOLD_02`), Sem 4 Web Dev foundation (`GOLD_03`), Sem 3 dual-grade `C/BC` vs `B` vs `D` boundary (`GOLD_04`), and Sem 5 advanced multi-domain student (`GOLD_05`).
+- **30 What-If Scenarios (`5 transcripts × 3 professions × 2 fail/skip events`):** Stress-test prerequisite DAG ordering, odd/even term parity, SKS caps, retake prioritization, and extended-horizon overflow under realistic disruptions.
+- **13 Automated Pytest Unit & Integration Tests (`backend/tests/test_api.py`, `test_reasoning.py`):** Verify all 7 REST endpoints, SymPy compound CNF laws & injection safety, Prolog FOL dual-grade rules, Neo4j Q1–Q6 analytics, Z3 `unsat_core()` extraction, Greedy fallback, and full compatibility with Ananda's enriched **`v2/import/`** (111 courses, 38 ESCO UUID skills, 30 job postings, `min_semester=4`, `min_credits=120`).
+
+### 5.2 Summary of Evaluation Results
+
+| Measure | RQ | Protocol & Evidence Artifact | Verified Result (Live Engine) | Pass Target | Status |
+| :--- | :---: | :--- | :--- | :--- | :---: |
+| **OWL/SPARQL Consistency** | RQ1 | 7 SPARQL checks on `v2/ontology/study_path.owl` (`v2/validation/sparql_consistency_report.md`) | **7/7 checks, `0` violations** (1,634 triples, `0` cycles) | `0` violations | **PASS** |
+| **E1 — Plan Validity** | RQ2 | 30 live Z3 plans (`evaluation/verify_validity.py`) | **`30 / 30` valid, `0` violations** | `0` violations | **PASS** |
+| **E2 — Profession Differentiation** | RQ2 | Pairwise elective symmetric diff on Sem 3–4 transcripts (`evaluation/verify_differentiation.py`) | **Min pairwise diff = `6` courses** across all pairs | `>= 3` courses | **PASS** |
+| **E3 — Skill Inference Accuracy** | RQ1 | 5 hand-labelled gold transcripts (`evaluation/evaluate_inference.py`) | **Micro & Macro P = `1.0000`, R = `1.0000`, F1 = `1.0000`** (5/5 weak-skill exact match) | `>= 0.85` | **PASS** |
+| **E4 — Structural Provenance** | RQ3 | 45 recommended elective placements across 15 plans (`evaluation/verify_provenance.py`) | **`45 / 45` (`100.0%`)** complete paths & sources | `100%` | **PASS** |
+| **E4 — Advisor Path Review** | RQ3 | Domain expert review of 20 paths (`evaluation/advisor_path_rubric.md`) | Rubric instrument prepared with 20 extracted paths | `>= 80%` valid | **Ready for Sign-off** |
+| **E5 — Student Usefulness** | RQ3 | 5–10 volunteer students, 1–5 Likert, zero PII (`evaluation/student_survey_form.md`) | Ephemeral session protocol & 6-item survey prepared | Median `>= 4.0` | **Ready for Study** |
+| **Automated Test Suite** | All | `pytest` (`test_api.py` + `test_reasoning.py`) | **`13 / 13` PASSED** (incl. `v2/import/` 111-course test) | 100% pass | **PASS** |
+
+Full detailed tables are stored in [`evaluation/reports/evaluation_report.md`](../evaluation/reports/evaluation_report.md) and [`evaluation/reports/evaluation_results.json`](../evaluation/reports/evaluation_results.json).
+
+### 5.3 Discussion, Limitations, and Possible Improvements
+- **Strengths Demonstrated:**
+  1. Switching from `MockReasoningProvider` to the live `HybridReasoningEngine` (SymPy + Prolog + Z3) required **zero frontend modifications**, confirming clean architectural separation.
+  2. Z3's `unsat_core()` produced genuinely insightful academic explanations (pinpointing the exact `EF234102 -> EF234202 -> EF234303 -> EF234502` parity chain causing Sem 9 overflow for Rani) in `~260–320 ms`, well below the `2.0 s` latency requirement.
+  3. All 3 professions achieve a minimum pairwise elective differentiation of `6` courses (`>= 3` target), ensuring career plans are meaningfully distinct rather than repeating the default curriculum.
+- **Honest Limitations:**
+  1. **Human Validation Pending Execution:** While automated checks (`SPARQL`, `E1`, `E2`, `E3`, `E4-structural`) all pass at 100%, empirical human sign-off for **E4 Advisor Path Validity** and **E5 Student Usefulness** still requires running live sessions with an ITS academic advisor and 5–10 volunteer students using the prepared instruments.
+  2. **Synthetic Job Postings in `v2/`:** The 30 job postings in `v2/import/job_postings.csv` are explicitly marked `(NOT ACTUAL)` for privacy/reproducibility; integrating scraped or employer-verified live Indonesian postings would further sharpen market weights.
+  3. **Local SWI-Prolog Fallback on Windows:** Native `swipl` executes automatically inside Docker (`backend/Dockerfile` installs `swi-prolog-nox`), whereas developer workstations without `swipl` installed rely on the exact Horn-clause fallback in `prolog_engine.py`.
+  4. **Single-Program Scope & No Room Timetabling:** Current data models ITS Informatics (`EF234xxx`) without class-hour conflict resolution or cross-department MBKM electives.
+- **Future Improvements:**
+  1. Support multi-program / MBKM catalogs via a `program_id` namespace and admin CSV upload UI.
+  2. Add GPA/IPK trajectory forecasting alongside credit-cap rules (since ITS SKS limits dynamically depend on prior semester IPS).
+  3. Integrate live SIAKAD transcript export import (client-side JSON/CSV parse only, preserving zero-PII ephemeral privacy).
