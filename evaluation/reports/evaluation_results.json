@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:23:34.206460+00:00",
+  "generated_at": "2026-12-15T15:05:37.560009+00:00",
   "E1": {
     "metric": "E1_plan_validity",
     "total_plans_checked": 30,
@@ -12,8 +12,8 @@
         "transcript_id": "GOLD_01_RANI_DS_FAIL",
         "profession": "PROF_DS",
         "scenario": "fail_ef234406",
-        "status": "extended",
-        "graduation_delay": 0,
+        "status": "infeasible",
+        "graduation_delay": 1,
         "blocked_count": 6,
         "violations": [],
         "passed": true
@@ -193,7 +193,7 @@
         "profession": "PROF_DS",
         "scenario": "fail_ef234103",
         "status": "extended",
-        "graduation_delay": 1,
+        "graduation_delay": 2,
         "blocked_count": 1,
         "violations": [],
         "passed": true
@@ -243,7 +243,7 @@
         "profession": "PROF_WD",
         "scenario": "fail_ef234404",
         "status": "extended",
-        "graduation_delay": 1,
+        "graduation_delay": 2,
         "blocked_count": 4,
         "violations": [],
         "passed": true
@@ -4268,18 +4268,6 @@
     "failures": [],
     "sample_paths_for_advisor_review": [
       {
-        "course_code": "EF234617",
-        "course_name": "Sistem Informasi Geografis",
-        "profession": "Data Scientist",
-        "utility_score": 0.7125,
-        "summary": "Recommended elective for Data Scientist (utility 0.71): teaches Data mining with direct ESCO & Indonesian job-posting provenance.",
-        "sources": [
-          "ITS Informatics Curriculum Handbook 2023",
-          "RPS EF234617 \u2014 Sistem Informasi Geografis (Informatics ITS)",
-          "ESCO v1.2.1 (2511.1) & ID Job Postings (9/10 postings)"
-        ]
-      },
-      {
         "course_code": "EF234707",
         "course_name": "Pemrograman Data Sains Terapan",
         "profession": "Data Scientist",
@@ -4306,19 +4294,6 @@
         ]
       },
       {
-        "course_code": "EF234518",
-        "course_name": "Penambangan Data",
-        "profession": "Data Scientist",
-        "utility_score": 0.7125,
-        "summary": "Recommended elective for Data Scientist (utility 0.71): teaches Data mining with direct ESCO & Indonesian job-posting provenance.",
-        "sources": [
-          "ITS Informatics Curriculum Handbook 2023",
-          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
-          "RPS EF234518 \u2014 Penambangan Data (Informatics ITS)",
-          "ESCO v1.2.1 (2511.1) & ID Job Postings (9/10 postings)"
-        ]
-      },
-      {
         "course_code": "EF234519",
         "course_name": "Pengantar Sistem Cerdas (Pengayaan)",
         "profession": "Data Scientist",
@@ -4328,6 +4303,18 @@
           "ITS Informatics Curriculum Handbook 2023",
           "RPS EF234519 \u2014 Pengantar Sistem Cerdas (Pengayaan) (Informatics ITS)",
           "ESCO v1.2.1 (2511.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234617",
+        "course_name": "Sistem Informasi Geografis",
+        "profession": "Data Scientist",
+        "utility_score": 0.7125,
+        "summary": "Recommended elective for Data Scientist (utility 0.71): teaches Data mining with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "RPS EF234617 \u2014 Sistem Informasi Geografis (Informatics ITS)",
+          "ESCO v1.2.1 (2511.1) & ID Job Postings (9/10 postings)"
         ]
       },
       {
@@ -4341,6 +4328,19 @@
           "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
           "RPS EF234726 \u2014 Robotika (Informatics ITS)",
           "ESCO v1.2.1 (2511.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234518",
+        "course_name": "Penambangan Data",
+        "profession": "Data Scientist",
+        "utility_score": 0.7125,
+        "summary": "Recommended elective for Data Scientist (utility 0.71): teaches Data mining with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234518 \u2014 Penambangan Data (Informatics ITS)",
+          "ESCO v1.2.1 (2511.1) & ID Job Postings (9/10 postings)"
         ]
       },
       {
@@ -4422,18 +4422,6 @@
         ]
       },
       {
-        "course_code": "EF234614",
-        "course_name": "Desain Pengalaman Pengguna",
-        "profession": "Web Developer",
-        "utility_score": 0.6,
-        "summary": "Recommended elective for Web Developer (utility 0.60): teaches Usability engineering with direct ESCO & Indonesian job-posting provenance.",
-        "sources": [
-          "ITS Informatics Curriculum Handbook 2023",
-          "RPS EF234614 \u2014 Desain Pengalaman Pengguna (Informatics ITS)",
-          "ESCO v1.2.1 (2513.1) & ID Job Postings (10/10 postings)"
-        ]
-      },
-      {
         "course_code": "EF234608",
         "course_name": "Pemrograman Berbasis Antarmuka",
         "profession": "Web Developer",
@@ -4457,6 +4445,18 @@
           "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
           "RPS ER234402 \u2014 Konstruksi Perangkat Lunak (Informatics ITS)",
           "ESCO v1.2.1 (2513.1) & ID Job Postings (6/10 postings)",
+          "ESCO v1.2.1 (2513.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234614",
+        "course_name": "Desain Pengalaman Pengguna",
+        "profession": "Web Developer",
+        "utility_score": 0.6,
+        "summary": "Recommended elective for Web Developer (utility 0.60): teaches Usability engineering with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "RPS EF234614 \u2014 Desain Pengalaman Pengguna (Informatics ITS)",
           "ESCO v1.2.1 (2513.1) & ID Job Postings (10/10 postings)"
         ]
       },

@@ -12,6 +12,8 @@ from collections import defaultdict
 
 from app.models.schemas import (
     GRADE_RANK,
+    RELIGION_COURSE_BY_KEY,
+    RELIGION_COURSES,
     SKILL_LEVEL_WEIGHT,
     BlockedCourseInfo,
     CourseCatalogItem,
@@ -746,13 +748,23 @@ class MockReasoningProvider:
             for code in excluded_electives:
                 elective_utilities.pop(code, None)
 
-        # Required set: all unpassed core courses + failed courses + top career/topic electives
+        # Mutually-exclusive MK Agama: schedule only the selected religion unless
+        # any religion course is already passed/in progress.
+        selected_religion = RELIGION_COURSE_BY_KEY[req.religion]
+        religion_satisfied = any(code in passed_all for code in RELIGION_COURSES)
+
+        # Required set: all unpassed non-religion core courses + failed courses
+        # + the selected MK Agama + top career/topic electives
         required_codes: set[str] = {
             c.code
             for c in self.catalog.courses.values()
-            if c.category == "core" and c.code not in passed_all
+            if c.category == "core"
+            and c.code not in passed_all
+            and c.code not in RELIGION_COURSES
         }
-        required_codes |= failed_courses
+        required_codes |= {c for c in failed_courses if c not in RELIGION_COURSES}
+        if not religion_satisfied:
+            required_codes.add(selected_religion)
         # Select career/topic electives (top 6 by utility so plans remain realistic yet differentiated)
         top_electives = [
             code
@@ -874,6 +886,11 @@ class MockReasoningProvider:
                 f"Evaluated {len(self.catalog.courses)} ITS Informatics courses and {len(self.catalog.skills)} ESCO skills from import/*.csv.",
                 f"Dual grade policy active: pass >= {req.options.pass_threshold}, skill mastery >= {req.options.skill_threshold}.",
                 f"Term parity (Ganjil/Genap): {'ENFORCED' if req.options.enforce_term_parity else 'RELAXED'}.",
+                (
+                    "Religion requirement already satisfied by a passed religion course; no additional MK Agama scheduled."
+                    if religion_satisfied
+                    else f"Religion requirement: {selected_religion} ({req.religion}) is the only MK Agama scheduled."
+                ),
             ],
         )
 
@@ -904,6 +921,7 @@ class MockReasoningProvider:
             transcript=list(req.transcript),
             target_profession=req.target_profession,
             target_topic=req.target_topic,
+            religion=req.religion,
             semester_sks_caps=dict(req.semester_sks_caps),
             default_max_sks=req.default_max_sks,
             options=req.options,
@@ -961,6 +979,7 @@ class MockReasoningProvider:
             transcript=modified_transcript,
             target_profession=req.target_profession,
             target_topic=req.target_topic,
+            religion=req.religion,
             semester_sks_caps=dict(req.semester_sks_caps),
             default_max_sks=req.default_max_sks,
             options=req.options,

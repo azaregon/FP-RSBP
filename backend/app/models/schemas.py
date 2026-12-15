@@ -15,6 +15,20 @@ OfferedTerm = Literal["odd", "even", "both"]
 CourseCategory = Literal["core", "elective"]
 SkillLevel = Literal["introduced", "practised", "mastered"]
 Importance = Literal["essential", "optional"]
+Religion = Literal["islam", "kristen", "katolik", "hindu", "buddha", "khonghucu"]
+
+# Six mutually-exclusive Religion (MK Agama) courses kept in the catalog; the
+# planner schedules only the student's selected religion (or none if another
+# religion course was already passed/in progress).
+RELIGION_COURSE_BY_KEY: dict[str, str] = {
+    "islam": "UG234901",
+    "kristen": "UG234902",
+    "katolik": "UG234903",
+    "hindu": "UG234904",
+    "buddha": "UG234905",
+    "khonghucu": "UG234906",
+}
+RELIGION_COURSES: frozenset[str] = frozenset(RELIGION_COURSE_BY_KEY.values())
 
 GRADE_RANK: dict[str, int] = {
     "A": 40,
@@ -168,6 +182,7 @@ class PlanGenerateRequest(BaseModel):
     transcript: list[TranscriptEntry] = Field(default_factory=list)
     target_profession: str | None = "PROF_DS"
     target_topic: str | None = None
+    religion: Religion = "islam"
     semester_sks_caps: dict[int, int] = Field(default_factory=dict)
     default_max_sks: int = Field(default=24, ge=6, le=30)
     options: PlanOptions = Field(default_factory=PlanOptions)

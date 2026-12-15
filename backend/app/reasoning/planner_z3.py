@@ -67,7 +67,9 @@ def _collect_candidate_pool(
     ]
 
     effective_mandatory = set(mandatory_codes) | {
-        c for c in cfg.pinned_courses if c in catalog.courses and c not in passed_all
+        c
+        for c in cfg.pinned_courses
+        if c in catalog.courses and c not in passed_all and c not in cfg.excluded_courses
     }
     mandatory_closure = expand_required_closure(catalog, cnf_map, effective_mandatory, passed_all)
 

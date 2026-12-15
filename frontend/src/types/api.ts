@@ -4,6 +4,7 @@ export type OfferedTerm = 'odd' | 'even' | 'both';
 export type CourseCategory = 'core' | 'elective';
 export type PlannerEngine = 'z3' | 'greedy' | 'mock';
 export type WorkloadStrategy = 'finish_fast' | 'balanced' | 'light_final_year';
+export type Religion = 'islam' | 'kristen' | 'katolik' | 'hindu' | 'buddha' | 'khonghucu';
 
 export const GRADES: Grade[] = ['A', 'AB', 'B', 'BC', 'C', 'D', 'E'];
 
@@ -128,6 +129,7 @@ export interface PlanGenerateRequest {
   transcript: TranscriptEntry[];
   target_profession: string | null;
   target_topic: string | null;
+  religion: Religion;
   semester_sks_caps: Record<number, number>;
   default_max_sks: number;
   options: PlanOptions;

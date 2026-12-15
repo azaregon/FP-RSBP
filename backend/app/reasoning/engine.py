@@ -15,6 +15,8 @@ import time
 from collections import defaultdict
 
 from app.models.schemas import (
+    RELIGION_COURSE_BY_KEY,
+    RELIGION_COURSES,
     SKILL_LEVEL_WEIGHT,
     BlockedCourseInfo,
     CareerPivotCost,
@@ -667,16 +669,32 @@ class HybridReasoningEngine:
             passed_all=fol.passed_courses,
             secondary_profession_id=sec_prof.id if sec_prof else None,
         )
-        all_excluded = set(req.options.excluded_courses) | set(excluded_electives or set())
+        # Mutually-exclusive MK Agama: schedule only the student's selected religion,
+        # unless any religion course is already passed/in-progress.
+        selected_religion = RELIGION_COURSE_BY_KEY[req.religion]
+        religion_satisfied = any(code in fol.passed_courses for code in RELIGION_COURSES)
+        religion_excluded = set(RELIGION_COURSES)
+        if not religion_satisfied:
+            religion_excluded.discard(selected_religion)
+
+        all_excluded = (
+            set(req.options.excluded_courses)
+            | set(excluded_electives or set())
+            | religion_excluded
+        )
         for code in all_excluded:
             elective_utilities.pop(code, None)
 
         mandatory_codes: set[str] = {
             c.code
             for c in self.catalog.courses.values()
-            if c.category == "core" and c.code not in fol.passed_courses
+            if c.category == "core"
+            and c.code not in fol.passed_courses
+            and c.code not in RELIGION_COURSES
         }
-        mandatory_codes |= fol.failed_courses
+        mandatory_codes |= {c for c in fol.failed_courses if c not in RELIGION_COURSES}
+        if not religion_satisfied:
+            mandatory_codes.add(selected_religion)
 
         # Apply internship semester SKS cap override cleanly
         effective_caps = dict(req.semester_sks_caps)
@@ -819,6 +837,11 @@ class HybridReasoningEngine:
                 f"Inference backend: {fol.backend}; Graph analytics: {analytics.source}; Strategy: {req.options.workload_strategy}.",
                 f"SymPy normalized {sum(1 for c in self.cnf_map.values() if c.clauses)} prerequisite formulas into CNF.",
                 f"Dual grade policy: pass >= {req.options.pass_threshold}, skill mastery >= {req.options.skill_threshold}.",
+                (
+                    "Religion requirement already satisfied by a passed religion course; no additional MK Agama scheduled."
+                    if religion_satisfied
+                    else f"Religion requirement: {selected_religion} ({req.religion}) is the only MK Agama scheduled; the other 5 are mutually exclusive."
+                ),
             ]
         )
         if coreq_warnings:
@@ -867,6 +890,7 @@ class HybridReasoningEngine:
             transcript=list(req.transcript),
             target_profession=req.target_profession,
             target_topic=req.target_topic,
+            religion=req.religion,
             semester_sks_caps=dict(req.semester_sks_caps),
             default_max_sks=req.default_max_sks,
             options=req.options,
@@ -944,6 +968,7 @@ class HybridReasoningEngine:
             transcript=modified_transcript,
             target_profession=req.target_profession,
             target_topic=req.target_topic,
+            religion=req.religion,
             semester_sks_caps=revised_caps,
             default_max_sks=req.default_max_sks,
             options=req.options,

@@ -112,8 +112,8 @@ Open **http://localhost:5173** (Vite automatically proxies `/api/*` to `http://1
 | :--- | :--- |
 | `GET /api/v1/health` | Reasoning mode (`mock`\|`live`), component readiness (`neo4j`, `gds`, `prolog`, `sympy`, `z3`), and graph stats |
 | `GET /api/v1/catalog` | Full ITS Informatics catalog (`courses`, `skills`, `professions`, `topics`, fictional `presets`) |
-| `POST /api/v1/plan/generate` | Generates a constraint-valid Sem 1–8 study plan + explanations, unsat diagnostics, extended plan, and KBE trace |
-| `POST /api/v1/plan/what-if` | Simulates failing/skipping courses -> blocked causal chains, graduation delay, and Before/After diff |
+| `POST /api/v1/plan/generate` | Generates a constraint-valid Sem 1-8 study plan + explanations, unsat diagnostics, extended plan, and KBE trace. Accepts `religion` (`islam` default, `kristen`, `katolik`, `hindu`, `buddha`, `khonghucu`) to schedule exactly one of the six MK Agama (`UG234901`-`UG234906`) |
+| `POST /api/v1/plan/what-if` | Simulates failing/skipping courses -> blocked causal chains, graduation delay, and Before/After diff (inherits `religion`) |
 | `POST /api/v1/readiness/compare` | Side-by-side readiness across Data Scientist, Cybersecurity Analyst, Web Developer + E2 diff matrix |
 | `GET / POST /api/v1/topics/{topic_id}/explore` | Semantic `IS_A` / `PART_OF` topic exploration with optional transcript mastery status |
 | `GET /api/v1/courses/{code}/graph` | Interactive justification subgraph (`PREREQUISITE_OF`, `TEACHES_SKILL`, `REQUIRED_FOR`) with provenance |
@@ -125,6 +125,7 @@ By default, the backend runs in **`REASONING_MODE=live`** using `backend/app/rea
 - **SymPy CNF (`prereq_cnf.py`):** Normalizes compound boolean prerequisite expressions (`A & (B | C)`) via `sympy.logic.boolalg.to_cnf`.
 - **SWI-Prolog (`rules.pl`, `prolog_engine.py`):** Runs native `swipl` subprocess JSON inference when SWI-Prolog is installed (bundled automatically in `backend/Dockerfile`), with an exact Horn-clause fallback on hosts without `swipl`.
 - **Z3 MaxSMT + Unsat Core (`planner_z3.py`):** Packs semesters under CNF prerequisites, Ganjil/Genap parity, and SKS caps, extracts genuine minimal `unsat_core()` diagnostics on UNSAT, and falls back to `planner_greedy.py` on timeout (`5000ms`) or when `planner_engine="greedy"`.
+- **Mutually-Exclusive MK Agama:** All six religion courses remain in the 109-course catalog, but the planner schedules only the student's selected `religion` (default Agama Islam / `UG234901`). The other five are excluded, and if the transcript already passed/in-progress any religion course, no additional MK Agama is scheduled.
 - Set `REASONING_MODE=mock` to switch back to `MockReasoningProvider` for debugging.
 
 ---

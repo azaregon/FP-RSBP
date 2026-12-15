@@ -169,7 +169,9 @@ def schedule_greedy(
     ]
 
     effective_mandatory = set(mandatory_codes) | {
-        c for c in cfg.pinned_courses if c in catalog.courses and c not in passed_all
+        c
+        for c in cfg.pinned_courses
+        if c in catalog.courses and c not in passed_all and c not in cfg.excluded_courses
     }
     target_set = set(effective_mandatory) | set(top_electives)
     to_schedule = expand_required_closure(catalog, cnf_map, target_set, passed_all)

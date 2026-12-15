@@ -1,6 +1,6 @@
 # Study Path Planner — Automated Evaluation Report (E1–E4)
 
-> **Generated:** 2026-12-15 14:23 UTC
+> **Generated:** 2026-12-15 15:05 UTC
 > **Owner:** Adrian Afzal Zaidana (`5025241151`) — Layer 3: API, UI & Evaluation
 > **Dataset Baseline:** `azaregon/FP-RSBP/import/*.csv` (109 ITS Informatics courses, 9 topics, 38 ESCO skills, 8 professions)
 
@@ -25,7 +25,7 @@
 
 | Transcript | Profession | What-If Scenario | Revised Status | Blocked Courses | Grad Delay | Violations |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
-| `GOLD_01_RANI_DS_FAIL` | `PROF_DS` | `fail_ef234406` | `extended` | 6 | +0 sem | 0 |
+| `GOLD_01_RANI_DS_FAIL` | `PROF_DS` | `fail_ef234406` | `infeasible` | 6 | +1 sem | 0 |
 | `GOLD_01_RANI_DS_FAIL` | `PROF_DS` | `skip_ef234511` | `extended` | 0 | +0 sem | 0 |
 | `GOLD_01_RANI_DS_FAIL` | `PROF_CS` | `fail_ef234406` | `extended` | 6 | +0 sem | 0 |
 | `GOLD_01_RANI_DS_FAIL` | `PROF_CS` | `skip_ef234511` | `extended` | 0 | +0 sem | 0 |
@@ -43,12 +43,12 @@
 | `GOLD_03_SARI_WD` | `PROF_CS` | `skip_ef234613` | `extended` | 0 | +0 sem | 0 |
 | `GOLD_03_SARI_WD` | `PROF_WD` | `fail_ef234302` | `extended` | 8 | +0 sem | 0 |
 | `GOLD_03_SARI_WD` | `PROF_WD` | `skip_ef234613` | `extended` | 0 | +0 sem | 0 |
-| `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_DS` | `fail_ef234103` | `extended` | 1 | +1 sem | 0 |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_DS` | `fail_ef234103` | `extended` | 1 | +2 sem | 0 |
 | `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_DS` | `fail_ef234404` | `extended` | 4 | +0 sem | 0 |
 | `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_CS` | `fail_ef234103` | `extended` | 1 | +0 sem | 0 |
 | `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_CS` | `fail_ef234404` | `extended` | 4 | +0 sem | 0 |
 | `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_WD` | `fail_ef234103` | `extended` | 1 | +0 sem | 0 |
-| `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_WD` | `fail_ef234404` | `extended` | 4 | +1 sem | 0 |
+| `GOLD_04_DIMAS_WEAK_BOUNDARY` | `PROF_WD` | `fail_ef234404` | `extended` | 4 | +2 sem | 0 |
 | `GOLD_05_NADIA_ADV_SEM5` | `PROF_DS` | `fail_ef234615` | `extended` | 0 | +0 sem | 0 |
 | `GOLD_05_NADIA_ADV_SEM5` | `PROF_DS` | `skip_ef234611` | `extended` | 0 | +0 sem | 0 |
 | `GOLD_05_NADIA_ADV_SEM5` | `PROF_CS` | `fail_ef234615` | `extended` | 0 | +0 sem | 0 |
@@ -201,21 +201,21 @@
 
 | Course | Profession | Utility | Summary | Sources |
 | :--- | :--- | :---: | :--- | :--- |
-| `EF234617` Sistem Informasi Geografis | Data Scientist | 0.71 | Recommended elective for Data Scientist (utility 0.71): teaches Data mining with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; RPS EF234617 — Sistem Informasi Geografis (Informatics ITS); ESCO v1.2.1 (2511.1) & ID Job Postings (9/10 postings) |
 | `EF234707` Pemrograman Data Sains Terapan | Data Scientist | 0.90 | Recommended elective for Data Scientist (utility 0.90): teaches Python (computer programming), Data mining with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS EF234707 — Pemrograman Data Sains Terapan (Informatics ITS) |
 | `EF234710` Gim Cerdas | Data Scientist | 0.75 | Recommended elective for Data Scientist (utility 0.75): teaches Machine learning with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; RPS EF234710 — Gim Cerdas (Informatics ITS); ESCO v1.2.1 (2511.1) & ID Job Postings (10/10 postings) |
-| `EF234518` Penambangan Data | Data Scientist | 0.71 | Recommended elective for Data Scientist (utility 0.71): teaches Data mining with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS EF234518 — Penambangan Data (Informatics ITS) |
 | `EF234519` Pengantar Sistem Cerdas (Pengayaan) | Data Scientist | 0.75 | Recommended elective for Data Scientist (utility 0.75): teaches Machine learning with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; RPS EF234519 — Pengantar Sistem Cerdas (Pengayaan) (Informatics ITS); ESCO v1.2.1 (2511.1) & ID Job Postings (10/10 postings) |
+| `EF234617` Sistem Informasi Geografis | Data Scientist | 0.71 | Recommended elective for Data Scientist (utility 0.71): teaches Data mining with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; RPS EF234617 — Sistem Informasi Geografis (Informatics ITS); ESCO v1.2.1 (2511.1) & ID Job Postings (9/10 postings) |
 | `EF234726` Robotika | Data Scientist | 0.75 | Recommended elective for Data Scientist (utility 0.75): teaches Machine learning with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS EF234726 — Robotika (Informatics ITS) |
+| `EF234518` Penambangan Data | Data Scientist | 0.71 | Recommended elective for Data Scientist (utility 0.71): teaches Data mining with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS EF234518 — Penambangan Data (Informatics ITS) |
 | `EF234604` Komputasi Bergerak | Cybersecurity Analyst | 0.75 | Recommended elective for Cybersecurity Analyst (utility 0.75): teaches Design computer network with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS EF234604 — Komputasi Bergerak (Informatics ITS) |
 | `EF234606` Keamanan Jaringan | Cybersecurity Analyst | 0.71 | Recommended elective for Cybersecurity Analyst (utility 0.71): teaches Ict network security risks with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS EF234606 — Keamanan Jaringan (Informatics ITS) |
 | `EF234607` Keamanan Aplikasi | Cybersecurity Analyst | 0.68 | Recommended elective for Cybersecurity Analyst (utility 0.68): teaches Web application security threats with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS EF234607 — Keamanan Aplikasi (Informatics ITS) |
 | `EF234506` Teknologi Antar Jaringan | Cybersecurity Analyst | 0.75 | Recommended elective for Cybersecurity Analyst (utility 0.75): teaches Design computer network with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS EF234506 — Teknologi Antar Jaringan (Informatics ITS) |
 | `EF234507` Jaringan Nirkabel | Cybersecurity Analyst | 0.75 | Recommended elective for Cybersecurity Analyst (utility 0.75): teaches Design computer network with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS EF234507 — Jaringan Nirkabel (Informatics ITS) |
 | `EF234715` T.K. Teknologi Jaringan dan Keamanan Siber Cerdas | Cybersecurity Analyst | 0.75 | Recommended elective for Cybersecurity Analyst (utility 0.75): teaches Design computer network with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS EF234715 — T.K. Teknologi Jaringan dan Keamanan Siber Cerdas (Informatics ITS) |
-| `EF234614` Desain Pengalaman Pengguna | Web Developer | 0.60 | Recommended elective for Web Developer (utility 0.60): teaches Usability engineering with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; RPS EF234614 — Desain Pengalaman Pengguna (Informatics ITS); ESCO v1.2.1 (2513.1) & ID Job Postings (10/10 postings) |
 | `EF234608` Pemrograman Berbasis Antarmuka | Web Developer | 1.50 | Recommended elective for Web Developer (utility 1.50): teaches Use markup languages, Web programming with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS EF234608 — Pemrograman Berbasis Antarmuka (Informatics ITS) |
 | `ER234402` Konstruksi Perangkat Lunak | Web Developer | 1.24 | Recommended elective for Web Developer (utility 1.24): teaches Software architecture models, Devops with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS ER234402 — Konstruksi Perangkat Lunak (Informatics ITS) |
+| `EF234614` Desain Pengalaman Pengguna | Web Developer | 0.60 | Recommended elective for Web Developer (utility 0.60): teaches Usability engineering with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; RPS EF234614 — Desain Pengalaman Pengguna (Informatics ITS); ESCO v1.2.1 (2513.1) & ID Job Postings (10/10 postings) |
 | `ER234503` Kualitas Perangkat Lunak | Web Developer | 0.60 | Recommended elective for Web Developer (utility 0.60): teaches Provide software testing documentation with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS ER234503 — Kualitas Perangkat Lunak (Informatics ITS) |
 | `EF234721` T.K. Rekayasa Perangkat Lunak | Web Developer | 0.64 | Recommended elective for Web Developer (utility 0.64): teaches Software architecture models with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS EF234721 — T.K. Rekayasa Perangkat Lunak (Informatics ITS) |
 | `ER234403` Arsitektur Perangkat Lunak | Web Developer | 0.64 | Recommended elective for Web Developer (utility 0.64): teaches Software architecture models with direct ESCO & Indonesian job-posting provenance. | ITS Informatics Curriculum Handbook 2023; ITS Informatics Curriculum 2023 (Prerequisite Matrix); RPS ER234403 — Arsitektur Perangkat Lunak (Informatics ITS) |

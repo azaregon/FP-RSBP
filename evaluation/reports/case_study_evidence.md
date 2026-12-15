@@ -1,6 +1,6 @@
 # Study Path Planner — Live Input → Processing → Output Case Study Evidence
 
-> **Generated:** 2026-12-15 14:05 UTC
+> **Generated:** 2026-12-15 15:05 UTC
 > **Engine Mode:** `REASONING_MODE=live` (`HybridReasoningEngine`: SymPy CNF + Prolog FOL + Z3 MaxSMT & Unsat Core)
 
 ## Case Study 1 — Rani (Semester 3 · Target: Data Scientist · Failed `EF234103 Aljabar Linier`)
@@ -11,7 +11,7 @@
 
 ### 2. Symbolic Processing Trace
 - **Provider:** `HybridReasoningEngine (Prolog=python-fol-fallback, SymPy CNF, z3_maxsmt_unsat_core, Graph=in-memory-dag)`
-- **Solve time:** `1905.5 ms`
+- **Solve time:** `1636.49 ms`
 - **Prolog `has_skill` (Holds):** Python (computer programming), Statistics, Algebra, Algorithms, Sql
 - **Prolog `gap` (Missing):** Machine learning, Data mining, Deep learning, Analyse big data, Natural language processing, Cloud technologies, Computer vision
 - **Prolog `blocked` (Downstream of `EF234103`):** EF234713 Komputasi Kuantum
@@ -23,14 +23,14 @@
 
 | Semester | Term | SKS | Key Courses Scheduled |
 | :---: | :---: | :---: | :--- |
-| Sem 4 | Genap | 13/24 | `EF234405` Perancangan dan Analisis Algoritma, `EF234406` Pembelajaran Mesin, `EF234603` Kerja Praktik, `EF234617` Sistem Informasi Geografis *(Rec. Elective)* |
+| Sem 4 | Genap | 5/24 | `EF234406` Pembelajaran Mesin, `UG234901` Agama Islam |
 | Sem 5 | Ganjil | 3/24 | `EF234102` Sistem Digital |
-| Sem 6 | Genap | 11/24 | `EF234203` Organisasi Komputer, `EF234204` Komputasi Numerik, `EF234601` Pemrograman Perangkat Bergerak, `UG234906` Agama Khonghucu |
-| Sem 7 | Ganjil | 17/24 | `EF234103` Aljabar Linier *(Retake)*, `EF234301` Pemrograman Web, `EF234302` Pemrograman Berorientasi Objek, `EF234501` Pemrograman Berbasis Kerangka Kerja, `EF234505` Rekayasa Sistem Berbasis Pengetahuan, `UG234911` Pancasila |
-| Sem 8 | Genap | 18/24 | `EF234202` Sistem Operasi, `EF234801` Tugas Akhir, `ER234301` Perancangan Perangkat Lunak, `UG234901` Agama Islam, `UG234913` Kewarganegaraan, `UG234915` Kewirausahaan Berbasis Teknologi |
-| Sem 9 | Ganjil | 23/24 | `EF234303` Jaringan Komputer, `EF234304` Teori Graf, `EF234307` Konsep Pengembangan Perangkat Lunak, `EF234504` Grafika Komputer, `UG234912` Bahasa Indonesia, `EF234519` Pengantar Sistem Cerdas (Pengayaan) *(Rec. Elective)*, `EF234726` Robotika *(Rec. Elective)*, `EF234518` Penambangan Data *(Rec. Elective)* |
-| Sem 10 | Genap | 23/24 | `EE234101` Pengantar Teknologi Elektro dan Informatika Cerdas, `EF234401` Pemrograman Jaringan, `EF234403` Otomata, `EF234602` Interaksi Manusia dan Komputer, `EF234605` Proyek Puncak, `UG234902` Agama Kristen, `UG234903` Agama Katolik, `UG234904` Agama Hindu, `UG234905` Agama Buddha, `UG234914` Bahasa Inggris |
-| Sem 11 | Ganjil | 19/24 | `EF234502` Keamanan Informasi, `EF234503` Pemodelan dan Simulasi, `EF234701` Etika Profesi, `EF234702` Proposal Tugas Akhir, `UG234916` Aplikasi Teknologi & Transformasi Digital, `EF234707` Pemrograman Data Sains Terapan *(Rec. Elective)*, `EF234710` Gim Cerdas *(Rec. Elective)* |
+| Sem 6 | Genap | 3/24 | `EF234203` Organisasi Komputer |
+| Sem 7 | Ganjil | 22/24 | `EF234103` Aljabar Linier *(Retake)*, `EF234301` Pemrograman Web, `EF234302` Pemrograman Berorientasi Objek, `EF234501` Pemrograman Berbasis Kerangka Kerja, `UG234911` Pancasila, `UG234912` Bahasa Indonesia, `UG234916` Aplikasi Teknologi & Transformasi Digital, `EF234707` Pemrograman Data Sains Terapan *(Rec. Elective)* |
+| Sem 8 | Genap | 24/24 | `EF234202` Sistem Operasi, `EF234401` Pemrograman Jaringan, `EF234605` Proyek Puncak, `EF234801` Tugas Akhir, `ER234301` Perancangan Perangkat Lunak, `UG234913` Kewarganegaraan, `UG234914` Bahasa Inggris, `UG234915` Kewirausahaan Berbasis Teknologi |
+| Sem 9 | Ganjil | 13/24 | `EF234303` Jaringan Komputer, `EF234304` Teori Graf, `EF234710` Gim Cerdas *(Rec. Elective)*, `EF234726` Robotika *(Rec. Elective)* |
+| Sem 10 | Genap | 23/24 | `EE234101` Pengantar Teknologi Elektro dan Informatika Cerdas, `EF234204` Komputasi Numerik, `EF234403` Otomata, `EF234405` Perancangan dan Analisis Algoritma, `EF234601` Pemrograman Perangkat Bergerak, `EF234602` Interaksi Manusia dan Komputer, `EF234603` Kerja Praktik, `EF234617` Sistem Informasi Geografis *(Rec. Elective)* |
+| Sem 11 | Ganjil | 24/24 | `EF234307` Konsep Pengembangan Perangkat Lunak, `EF234502` Keamanan Informasi, `EF234503` Pemodelan dan Simulasi, `EF234504` Grafika Komputer, `EF234505` Rekayasa Sistem Berbasis Pengetahuan, `EF234701` Etika Profesi, `EF234702` Proposal Tugas Akhir, `EF234519` Pengantar Sistem Cerdas (Pengayaan) *(Rec. Elective)*, `EF234518` Penambangan Data *(Rec. Elective)* |
 
 - **Explanation (`EF234406 Pembelajaran Mesin`):** Compulsory core course scheduled in Semester 4; also builds Machine learning required for Data Scientist.
 - **Explanation (`EF234518 Penambangan Data`):** Recommended elective for Data Scientist (utility 0.71): teaches Data mining with direct ESCO & Indonesian job-posting provenance.
@@ -46,7 +46,7 @@
 - **Mastered skills (`has_skill`, >= B):** Algebra
 - **Weak/reviewable skills (`weak_skill`, C–BC):** Python (computer programming) (C), Algorithms (BC)
 - **No forced retake:** `EF234101` in schedule = `False`; `EF234201` in schedule = `False`
-- **Downstream unlocked:** `EF234302 Pemrograman Berorientasi Objek` scheduled in `Semester 7` and `EK234201 Konsep Kecerdasan Artifisial` in `Semester 3`.
+- **Downstream unlocked:** `EF234302 Pemrograman Berorientasi Objek` scheduled in `Semester 3` and `EK234201 Konsep Kecerdasan Artifisial` in `Semester 3`.
 
 ---
 
@@ -57,8 +57,8 @@
 - **What-If event:** `EF234303 Jaringan Komputer` toggled to `fail`.
 
 ### 2. Processing & Output
-- **Solve time:** `15142.67 ms` | **Blocked downstream courses:** `11`
-- **Graduation impact:** `Baseline Sem 12 → Revised Sem 12 (+0 sem)`
+- **Solve time:** `14975.88 ms` | **Blocked downstream courses:** `11`
+- **Graduation impact:** `Baseline Sem 11 → Revised Sem 11 (+0 sem)`
 - **Blocked causal chains (top 5):**
   - `EF234303 → EF234502` (Keamanan Informasi, depth 1)
   - `EF234303 → EF234506` (Teknologi Antar Jaringan, depth 1)
@@ -68,13 +68,13 @@
 
 | Course | Baseline | Revised | Change |
 | :--- | :---: | :---: | :---: |
-| `EF234501` Pemrograman Berbasis Kerangka Kerja | Sem 5 | Sem 7 | `delayed` |
-| `UG234912` Bahasa Indonesia | Sem 5 | Sem 7 | `delayed` |
-| `EF234302` Pemrograman Berorientasi Objek | Sem 5 | Sem 9 | `delayed` |
-| `EF234502` Keamanan Informasi | Sem 5 | Sem 9 | `delayed` |
-| `EF234701` Etika Profesi | Sem 5 | Sem 11 | `delayed` |
+| `SM234101` Kalkulus 1 | Sem 5 | Sem 7 | `delayed` |
+| `EF234501` Pemrograman Berbasis Kerangka Kerja | Sem 5 | Sem 11 | `delayed` |
 | `EF234704` Komputasi Awan | Sem 5 | Dropped | `dropped` |
-| `UG234914` Bahasa Inggris | Sem 6 | Sem 8 | `delayed` |
-| `EF234401` Pemrograman Jaringan | Sem 6 | Sem 10 | `delayed` |
-| `UG234905` Agama Buddha | Sem 6 | Sem 12 | `delayed` |
-| `EF234104` Sistem Basis Data | Sem 7 | Sem 5 | `moved_earlier` |
+| `EF234607` Keamanan Aplikasi | Sem 6 | Sem 8 | `delayed` |
+| `SM234201` Kalkulus 2 | Sem 6 | Sem 8 | `delayed` |
+| `UG234901` Agama Islam | Sem 6 | Sem 8 | `delayed` |
+| `EF234606` Keamanan Jaringan | Sem 6 | Sem 10 | `delayed` |
+| `EF234305` Matematika Diskrit | Sem 7 | Sem 9 | `delayed` |
+| `UG234912` Bahasa Indonesia | Sem 7 | Sem 11 | `delayed` |
+| `EF234404` Manajemen Basis Data | Sem 8 | Sem 6 | `moved_earlier` |

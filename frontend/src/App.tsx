@@ -16,6 +16,7 @@ import type {
   PlanGenerateResponse,
   PlanOptions,
   ReadinessCompareResponse,
+  Religion,
   RemediationHint,
   SimulatedFailure,
   StudentPreset,
@@ -65,6 +66,7 @@ export default function App() {
   const [goalMode, setGoalMode] = useState<'profession' | 'topic'>('profession');
   const [targetProfession, setTargetProfession] = useState<string>('PROF_DS');
   const [targetTopic, setTargetTopic] = useState<string>('ICV');
+  const [religion, setReligion] = useState<Religion>('islam');
   const [semesterCaps, setSemesterCaps] = useState<Record<number, number>>({});
   const [defaultMaxSks, setDefaultMaxSks] = useState<number>(24);
   const [options, setOptions] = useState<PlanOptions>(DEFAULT_OPTIONS);
@@ -144,6 +146,7 @@ export default function App() {
           : goalMode === 'topic'
             ? targetTopic
             : null,
+      religion: overrides?.religion ?? religion,
       semester_sks_caps: overrides?.semester_sks_caps ?? semesterCaps,
       default_max_sks: overrides?.default_max_sks ?? defaultMaxSks,
       options: overrides?.options ?? options,
@@ -154,6 +157,7 @@ export default function App() {
       goalMode,
       targetProfession,
       targetTopic,
+      religion,
       semesterCaps,
       defaultMaxSks,
       options,
@@ -243,6 +247,7 @@ export default function App() {
     setSemesterCaps({});
     setGoalMode('profession');
     setTargetProfession(preset.suggested_profession);
+    setReligion('islam');
     setOptions({ ...DEFAULT_OPTIONS });
     setWhatIfResult(null);
     if (plan) setPlanDirty(true);
@@ -253,6 +258,7 @@ export default function App() {
           transcript: preset.transcript,
           target_profession: preset.suggested_profession,
           target_topic: null,
+          religion: 'islam',
           semester_sks_caps: {},
           default_max_sks: preset.max_credits,
           options: DEFAULT_OPTIONS,
@@ -362,6 +368,7 @@ export default function App() {
                   onClearTranscript={() => {
                     setActivePresetId(null);
                     setTranscriptMap({});
+                    setReligion('islam');
                     setPlan(null);
                     setPlanDirty(false);
                     setWhatIfResult(null);
@@ -379,6 +386,11 @@ export default function App() {
                   targetTopic={targetTopic}
                   onChangeTargetTopic={(id) => {
                     setTargetTopic(id);
+                    if (plan) setPlanDirty(true);
+                  }}
+                  religion={religion}
+                  onChangeReligion={(r) => {
+                    setReligion(r);
                     if (plan) setPlanDirty(true);
                   }}
                   semesterCaps={semesterCaps}

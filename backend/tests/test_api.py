@@ -90,6 +90,111 @@ def test_plan_generate_rani_failed_linear_algebra(client: TestClient) -> None:
         assert len(data["explanations"][code]["sources"]) >= 1
 
 
+def test_religion_course_mutual_exclusivity(client: TestClient) -> None:
+    religion_codes = {
+        "UG234901",
+        "UG234902",
+        "UG234903",
+        "UG234904",
+        "UG234905",
+        "UG234906",
+    }
+    expected_by_religion = {
+        "islam": "UG234901",
+        "kristen": "UG234902",
+        "katolik": "UG234903",
+        "hindu": "UG234904",
+        "buddha": "UG234905",
+        "khonghucu": "UG234906",
+    }
+
+    # Default religion is Islam: exactly one MK Agama is scheduled.
+    resp = client.post(
+        "/api/v1/plan/generate",
+        json={
+            "current_semester": 3,
+            "transcript": [],
+            "target_profession": "PROF_DS",
+            "default_max_sks": 24,
+        },
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    active = data["extended_plan"] or data["semesters"]
+    scheduled_religion = {
+        pc["code"] for sem in active for pc in sem["courses"] if pc["code"] in religion_codes
+    }
+    assert scheduled_religion == {"UG234901"}
+
+    # Each religion selection schedules only its own MK Agama.
+    for religion_key, expected_code in expected_by_religion.items():
+        resp = client.post(
+            "/api/v1/plan/generate",
+            json={
+                "current_semester": 3,
+                "transcript": [],
+                "target_profession": "PROF_DS",
+                "religion": religion_key,
+                "default_max_sks": 24,
+                "options": {
+                    "planner_engine": "z3",
+                    "max_semester": 8,
+                    # Pinning another religion must not override mutual exclusivity.
+                    "pinned_courses": ["UG234902"],
+                },
+            },
+        )
+        assert resp.status_code == 200
+        data = resp.json()
+        active = data["extended_plan"] or data["semesters"]
+        scheduled_religion = {
+            pc["code"] for sem in active for pc in sem["courses"] if pc["code"] in religion_codes
+        }
+        assert scheduled_religion == {expected_code}, religion_key
+
+    # If the transcript already passed a religion course, no additional MK Agama is scheduled.
+    resp = client.post(
+        "/api/v1/plan/generate",
+        json={
+            "current_semester": 3,
+            "transcript": [{"course_code": "UG234902", "grade": "A", "status": "PASSED"}],
+            "target_profession": "PROF_DS",
+            "religion": "islam",
+            "default_max_sks": 24,
+        },
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    active = data["extended_plan"] or data["semesters"]
+    scheduled_religion = {
+        pc["code"] for sem in active for pc in sem["courses"] if pc["code"] in religion_codes
+    }
+    assert scheduled_religion == set()
+
+    # What-If requests preserve the selected religion in both baseline and revised plans.
+    wi = client.post(
+        "/api/v1/plan/what-if",
+        json={
+            "current_semester": 3,
+            "transcript": [],
+            "target_profession": "PROF_DS",
+            "religion": "hindu",
+            "default_max_sks": 24,
+            "simulated_failures": [{"course_code": "EF234303", "mode": "fail"}],
+        },
+    )
+    assert wi.status_code == 200
+    wi_data = wi.json()
+    for plan_key in ("baseline_plan", "revised_plan"):
+        scheduled_religion = {
+            pc["code"]
+            for sem in wi_data[plan_key]
+            for pc in sem["courses"]
+            if pc["code"] in religion_codes
+        }
+        assert scheduled_religion == {"UG234904"}, plan_key
+
+
 def test_dual_grade_semantics_weak_skill_does_not_block(client: TestClient) -> None:
     # Grade C in EF234101 unlocks EF234201, does not force retake, flags SK01 as weak
     resp = client.post(

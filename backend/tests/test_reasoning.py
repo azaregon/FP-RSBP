@@ -287,3 +287,83 @@ def test_extended_variables_unavailable_coreq_hybrid_and_quotas(catalog: Catalog
     assert rev_sem_of.get("EF234604") != 6
 
 
+def test_religion_course_mutual_exclusivity_live_and_mock(catalog: CatalogRepository) -> None:
+    """Only the selected MK Agama is scheduled; all six remain in the catalog."""
+    from app.models.schemas import (
+        RELIGION_COURSE_BY_KEY,
+        RELIGION_COURSES,
+        WhatIfRequest,
+    )
+    from app.providers.mock_provider import MockReasoningProvider
+
+    assert len(RELIGION_COURSES) == 6
+    assert set(RELIGION_COURSE_BY_KEY.values()) == set(RELIGION_COURSES)
+    assert all(code in catalog.courses for code in RELIGION_COURSES)
+    assert len(catalog.courses) == 109
+
+    for provider in (LiveReasoningProvider(catalog), MockReasoningProvider(catalog)):
+        # Default Islam selection schedules only UG234901.
+        # Pinning another religion must be ignored due to mutual exclusivity.
+        resp = provider.generate_plan(
+            PlanGenerateRequest(
+                current_semester=3,
+                transcript=[],
+                target_profession="PROF_DS",
+                default_max_sks=24,
+                options=PlanOptions(
+                    planner_engine="greedy",
+                    max_semester=8,
+                    pinned_courses=["UG234902"],
+                ),
+            )
+        )
+        active = resp.extended_plan or resp.semesters
+        scheduled = {pc.code for s in active for pc in s.courses}
+        assert scheduled & set(RELIGION_COURSES) == {"UG234901"}
+
+        # Selecting Buddha schedules only UG234905.
+        resp_buddha = provider.generate_plan(
+            PlanGenerateRequest(
+                current_semester=3,
+                transcript=[],
+                target_profession="PROF_DS",
+                religion="buddha",
+                default_max_sks=24,
+                options=PlanOptions(planner_engine="greedy", max_semester=8),
+            )
+        )
+        active_buddha = resp_buddha.extended_plan or resp_buddha.semesters
+        scheduled_buddha = {pc.code for s in active_buddha for pc in s.courses}
+        assert scheduled_buddha & set(RELIGION_COURSES) == {"UG234905"}
+
+        # Passing any other religion course satisfies the requirement; none is scheduled.
+        resp_passed = provider.generate_plan(
+            PlanGenerateRequest(
+                current_semester=3,
+                transcript=[TranscriptEntry(course_code="UG234903", grade="A", status="PASSED")],
+                target_profession="PROF_DS",
+                religion="islam",
+                default_max_sks=24,
+                options=PlanOptions(planner_engine="greedy", max_semester=8),
+            )
+        )
+        active_passed = resp_passed.extended_plan or resp_passed.semesters
+        scheduled_passed = {pc.code for s in active_passed for pc in s.courses}
+        assert scheduled_passed & set(RELIGION_COURSES) == set()
+
+        # What-If preserves religion selection for baseline and revised plans.
+        wi = provider.simulate_what_if(
+            WhatIfRequest(
+                current_semester=3,
+                transcript=[],
+                target_profession="PROF_DS",
+                religion="katolik",
+                default_max_sks=24,
+                simulated_failures=[],
+            )
+        )
+        for active_plan in (wi.baseline_plan, wi.revised_plan):
+            codes = {pc.code for s in active_plan for pc in s.courses}
+            assert codes & set(RELIGION_COURSES) == {"UG234903"}
+
+

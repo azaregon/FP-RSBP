@@ -7,9 +7,19 @@ import {
   type GradeOrIP,
   type PlanOptions,
   type PlannerEngine,
+  type Religion,
   type StudentPreset,
   type WorkloadStrategy,
 } from '../types/api';
+
+const RELIGION_OPTIONS: { value: Religion; label: string; courseCode: string }[] = [
+  { value: 'islam', label: 'Agama Islam', courseCode: 'UG234901' },
+  { value: 'kristen', label: 'Agama Kristen', courseCode: 'UG234902' },
+  { value: 'katolik', label: 'Agama Katolik', courseCode: 'UG234903' },
+  { value: 'hindu', label: 'Agama Hindu', courseCode: 'UG234904' },
+  { value: 'buddha', label: 'Agama Buddha', courseCode: 'UG234905' },
+  { value: 'khonghucu', label: 'Agama Khonghucu', courseCode: 'UG234906' },
+];
 
 interface TranscriptFormProps {
   catalog: CatalogResponse;
@@ -26,6 +36,8 @@ interface TranscriptFormProps {
   onChangeTargetProfession: (id: string) => void;
   targetTopic: string;
   onChangeTargetTopic: (id: string) => void;
+  religion: Religion;
+  onChangeReligion: (religion: Religion) => void;
   semesterCaps: Record<number, number>;
   onChangeSemesterCap: (sem: number, cap: number) => void;
   onSetAllCaps: (cap: number) => void;
@@ -71,6 +83,8 @@ export function TranscriptForm({
   onChangeTargetProfession,
   targetTopic,
   onChangeTargetTopic,
+  religion,
+  onChangeReligion,
   semesterCaps,
   onChangeSemesterCap,
   onSetAllCaps,
@@ -422,6 +436,24 @@ export function TranscriptForm({
                   ))}
                 </div>
               </div>
+            </div>
+
+            <div className="mt-4">
+              <label className="block text-xs text-[#525252]">Religion (MK Agama)</label>
+              <select
+                value={religion}
+                onChange={(e) => onChangeReligion(e.target.value as Religion)}
+                className="hairline mt-1.5 h-9 w-full rounded-lg bg-[#fafafa] px-2.5 text-xs text-[#171717]"
+              >
+                {RELIGION_OPTIONS.map((r) => (
+                  <option key={r.value} value={r.value}>
+                    {r.label} ({r.courseCode})
+                  </option>
+                ))}
+              </select>
+              <p className="mt-1.5 text-[11px] leading-snug text-[#737373]">
+                Only the selected MK Agama is scheduled; the other five are mutually exclusive.
+              </p>
             </div>
 
             <div className="mt-5">
