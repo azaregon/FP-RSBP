@@ -28,7 +28,9 @@ MERGE (c:Course {code: row.code})
 SET c.name = row.name,
     c.credits = toInteger(row.credits),
     c.semester = toInteger(row.semester),
-    c.type = row.type;
+    c.type = row.type,
+    c.min_semester = toInteger(coalesce(row.min_semester, '0')),
+    c.min_credits = toInteger(coalesce(row.min_credits, '0'));
 
 LOAD CSV WITH HEADERS FROM 'file:///topics.csv' AS row
 MERGE (t:Topic {id: row.id})
@@ -37,6 +39,8 @@ SET t.name = row.name;
 LOAD CSV WITH HEADERS FROM 'file:///skills.csv' AS row
 MERGE (k:Skill {id: row.id})
 SET k.name = row.name,
+    k.pref_label = row.pref_label,
+    k.alt_labels = row.alt_labels,
     k.esco_uri = row.esco_uri
 WITH k, row
 MATCH (t:Topic {id: row.topic_id})

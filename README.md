@@ -21,7 +21,7 @@
 
 ```text
 FP-RSBP/
-├── import/                           # ITS Informatics curriculum CSVs (61 courses, 38 skills, 8 professions)
+├── import/                           # ITS Informatics curriculum CSVs (109 courses, 38 skills, 8 professions, 9 topics)
 ├── cypher/                           # Neo4j schema, import, and core validation Cypher scripts
 ├── backend/                          # FastAPI orchestrator & shared ReasoningProvider contract
 │   ├── app/
@@ -63,7 +63,7 @@ FP-RSBP/
 │   └── student_survey_form.md        # E5: Zero-PII volunteer student Likert survey
 ├── docs/
 │   └── FINAL_PROJECT_REPORT.md       # Complete 5-component Final Project Report
-├── v2/                               # Enriched KB (111 courses, 38 ESCO UUIDs, OWL 2 + 7/7 SPARQL)
+├── v2/                               # Enriched KB (109 courses, 38 ESCO UUIDs, 30 synthetic jobs, OWL 2 + 7/7 SPARQL)
 └── docker-compose.yml                # Neo4j (+ GDS), FastAPI backend, React Nginx frontend
 ```
 
@@ -144,7 +144,7 @@ backend\.venv\Scripts\python.exe evaluation\run_all.py
 
 Latest automated baseline results (saved to [`evaluation/reports/evaluation_report.md`](evaluation/reports/evaluation_report.md)):
 - **E1 Plan Validity:** `30 / 30` valid plans, **`0` violations** (Pass)
-- **E2 Profession Differentiation:** minimum pairwise symmetric diff = **`6` courses** (Target `>= 3`, Pass)
+- **E2 Profession Differentiation:** minimum pairwise symmetric diff = **`7` courses** (Target `>= 3`, Pass)
 - **E3 Skill Inference Accuracy:** Micro **Precision = `1.0000`, Recall = `1.0000`, F1 = `1.0000`** across 5 gold transcripts (Target `>= 0.85`, Pass)
-- **E4 Structural Provenance:** **`45 / 45` (`100.0%`)** recommended electives return complete graph paths & provenance sources (Pass)
+- **E4 Structural Provenance:** **`90 / 90` (`100.0%`)** recommended electives return complete graph paths & provenance sources (Pass)
 - **E4 Advisor Path Review & E5 Student Usefulness:** Ready for live collection via [`evaluation/advisor_path_rubric.md`](evaluation/advisor_path_rubric.md) and [`evaluation/student_survey_form.md`](evaluation/student_survey_form.md).

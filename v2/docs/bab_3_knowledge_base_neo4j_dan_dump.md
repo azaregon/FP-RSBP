@@ -2,14 +2,14 @@
 
 ## 3.1 Model Graf Properti di Neo4j
 Knowledge base pada Neo4j `2026.10.1` memodelkan entitas kurikulum dan data transaksional/pasar kerja secara terpadu:
-- **Node**: `:Course` (111), `:Topic` (9), `:Skill` (38), `:Profession` (3), `:Student` (3), `:JobPosting` (30, seluruhnya bertanda `is_actual = false` dan `(NOT ACTUAL)`).
+- **Node**: `:Course` (109), `:Topic` (9), `:Skill` (38), `:Profession` (3), `:Student` (3), `:JobPosting` (30, seluruhnya bertanda `is_actual = false` dan `(NOT ACTUAL)`).
 - **Relasi**:
-  - `(:Course)-[:PREREQUISITE_OF {min_grade, logic_group}]->(:Course)` (53 relasi, bebas siklus)
-  - `(:Course)-[:COVERS]->(:Topic)` (115 relasi)
-  - `(:Course)-[:TEACHES_SKILL]->(:Skill)` (123 relasi)
+  - `(:Course)-[:PREREQUISITE_OF {min_grade, logic_group}]->(:Course)` (69 relasi, bebas siklus)
+  - `(:Course)-[:COVERS]->(:Topic)` (109 relasi)
+  - `(:Course)-[:TEACHES_SKILL]->(:Skill)` (121 relasi)
   - `(:Skill)-[:PART_OF]->(:Topic)` (38 relasi)
   - `(:Skill)-[:REQUIRED_FOR {importance, weight}]->(:Profession)` (32 relasi)
-  - `(:Student)-[:PASSED {grade}]->(:Course)` dan `[:FAILED {grade}]->(:Course)` (19 relasi)
+  - `(:Student)-[:PASSED {grade}]->(:Course)` dan `[:FAILED {grade}]->(:Course)` (22 relasi)
   - `(:JobPosting)-[:REQUIRES_SKILL {weight}]->(:Skill)` (180 relasi) dan `[:FOR_PROFESSION]->(:Profession)` (30 relasi)
 
 ---
@@ -23,7 +23,7 @@ Knowledge base pada Neo4j `2026.10.1` memodelkan entitas kurikulum dan data tran
    - **Q5**: Simulasi dampak kegagalan (*what-if delay*).
    - **Q6**: Analitik permintaan skill dari 30 `:JobPosting` per profesi (pelengkap knowledge base).
    - **Q7**: Pemeriksaan syarat administratif `min_semester >= 4` (*Kerja Praktik*) dan `min_credits >= 120` (*Proposal Tugas Akhir*).
-3. `v2/cypher/00_standalone_seed.cypher`: Skrip seed mandiri (807 baris) yang di-generate langsung dari `v2/import/*.csv` sebagai alternatif impor tanpa akses folder `import/` sekaligus sebagai cadangan *Cypher dump*.
+3. `v2/cypher/00_standalone_seed.cypher`: Skrip seed mandiri (827 baris) yang di-generate langsung dari `v2/import/*.csv` sebagai alternatif impor tanpa akses folder `import/` sekaligus sebagai cadangan *Cypher dump*.
 
 ---
 

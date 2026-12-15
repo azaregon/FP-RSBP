@@ -1,39 +1,39 @@
 id,name,pref_label,alt_labels,esco_uri,topic_id
-SK01,python_programming,Python (computer programming),Python3000; Python prog; Python2; Python 3k; Py3K,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,ALGO
-SK02,data_structures_and_algorithms,algorithms,formulae; formulas; algorithmic; algorithm,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,ALGO
-SK03,linear_algebra,algebra,the study of mathematical symbols; the study of mathematical symbols and their manipulation,http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2,MATH
-SK04,probability_and_statistics,statistics,use of statistics in performance of work; data analysis; data; stats; use of data,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,MATH
-SK05,sql_and_database_design,SQL,Informix 4GL/SQL; SEQUEL; Subquery,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,DATA
-SK06,machine_learning,machine learning,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,AI
-SK07,deep_learning,deep learning,,http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080,AI
-SK08,data_mining_and_analytics,data mining,,http://data.europa.eu/esco/skill/25f0ea33-b4a2-4f31-b7b4-7d20e827b180,DATA
-SK09,big_data_processing,analyse big data,investigate big data; test big data; analysing big data; scrutinise big data; search big data,http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5,DATA
-SK10,knowledge_representation,principles of artificial intelligence,principles of AI,http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2,AI
-SK11,computer_networking,design computer network,,http://data.europa.eu/esco/skill/2164e860-7f20-48bc-b98c-5d9f8a561550,NETSEC
-SK12,operating_systems_security,operating systems,,http://data.europa.eu/esco/skill/f9a6f35b-01a7-40c9-8b61-b6ee46f97272,ARCH
-SK13,information_security_management,cyber security,,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,NETSEC
-SK14,network_security,ICT network security risks,,http://data.europa.eu/esco/skill/2ddb1226-1117-4eb4-ae65-3a2f5a5a3c80,NETSEC
-SK15,application_security,web application security threats,open web application security project; OWASP,http://data.europa.eu/esco/skill/902fb91c-3113-4004-9b4f-79aa86b638b7,NETSEC
-SK16,digital_forensics,computer forensics,,http://data.europa.eu/esco/skill/118a9b27-1c5a-4214-b685-1a4d9e6365ea,NETSEC
-SK17,web_frontend_development,use markup languages,use HTML; use XHTML; use mark-up languages,http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26,SOFT
-SK18,web_backend_frameworks,web programming,markup programming,http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28,SOFT
-SK19,object_oriented_design,use object-oriented programming,,http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d,SOFT
-SK20,software_architecture_and_testing,software architecture models,,http://data.europa.eu/esco/skill/2450c3b3-e78e-435b-b84d-e05d984e71dc,SOFT
-SK21,ui_ux_design,usability engineering,,http://data.europa.eu/esco/skill/95ee5e38-5c1e-4cd2-a21d-6921390025a9,SOFT
-SK22,c_programming,C++,,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,ALGO
-SK23,cloud_computing,cloud technologies,cloud computing,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,ARCH
-SK24,mobile_application_development,mobile device software frameworks,android software frameworks; windows phone software frameworks; mobile phone software frameworks; iOS software frameworks,http://data.europa.eu/esco/skill/b8c01891-e3df-4a4b-948d-95b45e1788f5,SOFT
-SK25,computer_vision,computer vision,,http://data.europa.eu/esco/skill/7b0d5000-00da-4864-b776-6de49a87a669,AI
-SK26,natural_language_processing,natural language processing,NLP,http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a,AI
-SK27,computer_graphics_and_3d,3D modelling,3D rendering; 3D designing; three-dimensional modelling; 3D graphics; 3D representation,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,GAME
-SK28,game_development,digital game creation systems,3D engine; game engine; videogame engine; game middleware; video game engine,http://data.europa.eu/esco/skill/966f2fd3-3de6-42da-b87c-da924c6d7960,GAME
-SK29,internet_of_things,Internet of Things,Pervasive systems; Ubiquitous computing; smart devices; Information appliances; IoT,http://data.europa.eu/esco/skill/f049d050-12da-4e40-813a-2b5eb6df6b51,ARCH
-SK30,software_testing_and_qa,provide software testing documentation,,http://data.europa.eu/esco/skill/78a74fd1-efc6-49dc-adb1-1b0fbe35c22c,SOFT
-SK31,requirements_engineering,analyse software specifications,analyse software or system specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,SOFT
-SK32,simulation_and_modeling,computer simulation,,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,MATH
-SK33,distributed_systems,distributed computing,,http://data.europa.eu/esco/skill/897b393f-e7e0-4248-a40d-d77119694e83,ARCH
-SK34,it_governance_and_audit,control objectives for information and related technology,COBIT,http://data.europa.eu/esco/skill/9bb7a97a-1a16-431e-8ea6-ad0f9f59aa0a,SOFT
-SK35,devops_and_ci_cd,DevOps,,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,SOFT
+SK01,python_programming,Python (computer programming),Python3000; Python prog; Python2; Python 3k; Py3K,http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d,AP
+SK02,data_structures_and_algorithms,algorithms,formulae; formulas; algorithmic; algorithm,http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38,AP
+SK03,linear_algebra,algebra,the study of mathematical symbols; the study of mathematical symbols and their manipulation,http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2,AMC
+SK04,probability_and_statistics,statistics,use of statistics in performance of work; data analysis; data; stats; use of data,http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833,AMC
+SK05,sql_and_database_design,SQL,Informix 4GL/SQL; SEQUEL; Subquery,http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742,IIM
+SK06,machine_learning,machine learning,,http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43,ICV
+SK07,deep_learning,deep learning,,http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080,ICV
+SK08,data_mining_and_analytics,data mining,,http://data.europa.eu/esco/skill/25f0ea33-b4a2-4f31-b7b4-7d20e827b180,ICV
+SK09,big_data_processing,analyse big data,investigate big data; test big data; analysing big data; scrutinise big data; search big data,http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5,IIM
+SK10,knowledge_representation,principles of artificial intelligence,principles of AI,http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2,ICV
+SK11,computer_networking,design computer network,,http://data.europa.eu/esco/skill/2164e860-7f20-48bc-b98c-5d9f8a561550,NETICS
+SK12,operating_systems_security,operating systems,,http://data.europa.eu/esco/skill/f9a6f35b-01a7-40c9-8b61-b6ee46f97272,NETICS
+SK13,information_security_management,cyber security,,http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44,NETICS
+SK14,network_security,ICT network security risks,,http://data.europa.eu/esco/skill/2ddb1226-1117-4eb4-ae65-3a2f5a5a3c80,NETICS
+SK15,application_security,web application security threats,open web application security project; OWASP,http://data.europa.eu/esco/skill/902fb91c-3113-4004-9b4f-79aa86b638b7,NETICS
+SK16,digital_forensics,computer forensics,,http://data.europa.eu/esco/skill/118a9b27-1c5a-4214-b685-1a4d9e6365ea,NCC
+SK17,web_frontend_development,use markup languages,use HTML; use XHTML; use mark-up languages,http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26,AP
+SK18,web_backend_frameworks,web programming,markup programming,http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28,AP
+SK19,object_oriented_design,use object-oriented programming,,http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d,AP
+SK20,software_architecture_and_testing,software architecture models,,http://data.europa.eu/esco/skill/2450c3b3-e78e-435b-b84d-e05d984e71dc,SE
+SK21,ui_ux_design,usability engineering,,http://data.europa.eu/esco/skill/95ee5e38-5c1e-4cd2-a21d-6921390025a9,GIGA
+SK22,c_programming,C++,,http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f,AP
+SK23,cloud_computing,cloud technologies,cloud computing,http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0,NCC
+SK24,mobile_application_development,mobile device software frameworks,android software frameworks; windows phone software frameworks; mobile phone software frameworks; iOS software frameworks,http://data.europa.eu/esco/skill/b8c01891-e3df-4a4b-948d-95b45e1788f5,AP
+SK25,computer_vision,computer vision,,http://data.europa.eu/esco/skill/7b0d5000-00da-4864-b776-6de49a87a669,ICV
+SK26,natural_language_processing,natural language processing,NLP,http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a,ICV
+SK27,computer_graphics_and_3d,3D modelling,3D rendering; 3D designing; three-dimensional modelling; 3D graphics; 3D representation,http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73,GIGA
+SK28,game_development,digital game creation systems,3D engine; game engine; videogame engine; game middleware; video game engine,http://data.europa.eu/esco/skill/966f2fd3-3de6-42da-b87c-da924c6d7960,GIGA
+SK29,internet_of_things,Internet of Things,Pervasive systems; Ubiquitous computing; smart devices; Information appliances; IoT,http://data.europa.eu/esco/skill/f049d050-12da-4e40-813a-2b5eb6df6b51,NETICS
+SK30,software_testing_and_qa,provide software testing documentation,,http://data.europa.eu/esco/skill/78a74fd1-efc6-49dc-adb1-1b0fbe35c22c,SE
+SK31,requirements_engineering,analyse software specifications,analyse software or system specifications,http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998,SE
+SK32,simulation_and_modeling,computer simulation,,http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f,AMC
+SK33,distributed_systems,distributed computing,,http://data.europa.eu/esco/skill/897b393f-e7e0-4248-a40d-d77119694e83,NCC
+SK34,it_governance_and_audit,control objectives for information and related technology,COBIT,http://data.europa.eu/esco/skill/9bb7a97a-1a16-431e-8ea6-ad0f9f59aa0a,IIM
+SK35,devops_and_ci_cd,DevOps,,http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4,SE
 SK36,professional_communication,communication,correspondence; interaction; communicating; conversation,http://data.europa.eu/esco/skill/15d76317-c71a-4fa2-aadc-2ecc34e627b7,GENERAL
 SK37,professional_ethics,adhere to organisational code of ethics,adhere to organizational codes of ethics; comply with organisational code of ethics; adhere to organisational codes of ethics; adhere to national and European professional code of ethics; comply with organizational code of ethics,http://data.europa.eu/esco/skill/d2564da5-c21f-4c02-8887-c78a001bb183,GENERAL
-SK38,project_management,ICT project management,,http://data.europa.eu/esco/skill/94dd823c-148e-4614-a6e8-99249b16357d,SOFT
+SK38,project_management,ICT project management,,http://data.europa.eu/esco/skill/94dd823c-148e-4614-a6e8-99249b16357d,SE

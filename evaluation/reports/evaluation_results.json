@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T16:01:38.172480+00:00",
+  "generated_at": "2026-12-15T14:23:34.206460+00:00",
   "E1": {
     "metric": "E1_plan_validity",
     "total_plans_checked": 30,
@@ -13,8 +13,8 @@
         "profession": "PROF_DS",
         "scenario": "fail_ef234406",
         "status": "extended",
-        "graduation_delay": 1,
-        "blocked_count": 4,
+        "graduation_delay": 0,
+        "blocked_count": 6,
         "violations": [],
         "passed": true
       },
@@ -34,7 +34,7 @@
         "scenario": "fail_ef234406",
         "status": "extended",
         "graduation_delay": 0,
-        "blocked_count": 4,
+        "blocked_count": 6,
         "violations": [],
         "passed": true
       },
@@ -54,7 +54,7 @@
         "scenario": "fail_ef234406",
         "status": "extended",
         "graduation_delay": 0,
-        "blocked_count": 4,
+        "blocked_count": 6,
         "violations": [],
         "passed": true
       },
@@ -74,7 +74,7 @@
         "scenario": "fail_ef234303",
         "status": "extended",
         "graduation_delay": 0,
-        "blocked_count": 8,
+        "blocked_count": 11,
         "violations": [],
         "passed": true
       },
@@ -94,7 +94,7 @@
         "scenario": "fail_ef234303",
         "status": "extended",
         "graduation_delay": 0,
-        "blocked_count": 8,
+        "blocked_count": 11,
         "violations": [],
         "passed": true
       },
@@ -114,7 +114,7 @@
         "scenario": "fail_ef234303",
         "status": "extended",
         "graduation_delay": 0,
-        "blocked_count": 8,
+        "blocked_count": 11,
         "violations": [],
         "passed": true
       },
@@ -134,7 +134,7 @@
         "scenario": "fail_ef234302",
         "status": "extended",
         "graduation_delay": 0,
-        "blocked_count": 7,
+        "blocked_count": 8,
         "violations": [],
         "passed": true
       },
@@ -154,7 +154,7 @@
         "scenario": "fail_ef234302",
         "status": "extended",
         "graduation_delay": 0,
-        "blocked_count": 7,
+        "blocked_count": 8,
         "violations": [],
         "passed": true
       },
@@ -174,7 +174,7 @@
         "scenario": "fail_ef234302",
         "status": "extended",
         "graduation_delay": 0,
-        "blocked_count": 7,
+        "blocked_count": 8,
         "violations": [],
         "passed": true
       },
@@ -193,8 +193,8 @@
         "profession": "PROF_DS",
         "scenario": "fail_ef234103",
         "status": "extended",
-        "graduation_delay": 0,
-        "blocked_count": 6,
+        "graduation_delay": 1,
+        "blocked_count": 1,
         "violations": [],
         "passed": true
       },
@@ -204,7 +204,7 @@
         "scenario": "fail_ef234404",
         "status": "extended",
         "graduation_delay": 0,
-        "blocked_count": 5,
+        "blocked_count": 4,
         "violations": [],
         "passed": true
       },
@@ -214,7 +214,7 @@
         "scenario": "fail_ef234103",
         "status": "extended",
         "graduation_delay": 0,
-        "blocked_count": 6,
+        "blocked_count": 1,
         "violations": [],
         "passed": true
       },
@@ -224,7 +224,7 @@
         "scenario": "fail_ef234404",
         "status": "extended",
         "graduation_delay": 0,
-        "blocked_count": 5,
+        "blocked_count": 4,
         "violations": [],
         "passed": true
       },
@@ -234,7 +234,7 @@
         "scenario": "fail_ef234103",
         "status": "extended",
         "graduation_delay": 0,
-        "blocked_count": 6,
+        "blocked_count": 1,
         "violations": [],
         "passed": true
       },
@@ -243,8 +243,8 @@
         "profession": "PROF_WD",
         "scenario": "fail_ef234404",
         "status": "extended",
-        "graduation_delay": 0,
-        "blocked_count": 5,
+        "graduation_delay": 1,
+        "blocked_count": 4,
         "violations": [],
         "passed": true
       },
@@ -253,8 +253,8 @@
         "profession": "PROF_DS",
         "scenario": "fail_ef234615",
         "status": "extended",
-        "graduation_delay": 1,
-        "blocked_count": 2,
+        "graduation_delay": 0,
+        "blocked_count": 0,
         "violations": [],
         "passed": true
       },
@@ -273,8 +273,8 @@
         "profession": "PROF_CS",
         "scenario": "fail_ef234615",
         "status": "extended",
-        "graduation_delay": 1,
-        "blocked_count": 2,
+        "graduation_delay": 0,
+        "blocked_count": 0,
         "violations": [],
         "passed": true
       },
@@ -293,8 +293,8 @@
         "profession": "PROF_WD",
         "scenario": "fail_ef234615",
         "status": "extended",
-        "graduation_delay": 2,
-        "blocked_count": 2,
+        "graduation_delay": 0,
+        "blocked_count": 0,
         "violations": [],
         "passed": true
       },
@@ -302,7 +302,7 @@
         "transcript_id": "GOLD_05_NADIA_ADV_SEM5",
         "profession": "PROF_WD",
         "scenario": "skip_ef234611",
-        "status": "optimal",
+        "status": "extended",
         "graduation_delay": 0,
         "blocked_count": 0,
         "violations": [],
@@ -313,7 +313,7 @@
   "E2": {
     "metric": "E2_profession_differentiation",
     "transcripts_tested": 4,
-    "min_pairwise_diff": 6,
+    "min_pairwise_diff": 7,
     "target_min_diff": 3,
     "passed": true,
     "details": [
@@ -327,17 +327,27 @@
             "profession_b_id": "PROF_CS",
             "profession_b_name": "Cybersecurity Analyst",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 17,
             "meets_target": true
           },
           {
@@ -345,18 +355,23 @@
             "profession_a_name": "AI & Computer Vision Engineer",
             "profession_b_id": "PROF_DS",
             "profession_b_name": "Data Scientist",
-            "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
-            ],
+            "only_in_a": [],
             "only_in_b": [
-              "EF234511",
+              "EF234509",
+              "EF234518",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234620",
+              "EF234621",
+              "EF234704",
+              "EF234708",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234719"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 13,
             "meets_target": true
           },
           {
@@ -365,17 +380,30 @@
             "profession_b_id": "PROF_IT",
             "profession_b_name": "IT Governance & Systems Auditor",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234706",
+              "EF234707",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 20,
             "meets_target": true
           },
           {
@@ -384,17 +412,31 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -403,17 +445,30 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234715",
+              "EF234717"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 20,
             "meets_target": true
           },
           {
@@ -422,17 +477,34 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234621",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -441,17 +513,30 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234704",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 20,
             "meets_target": true
           },
           {
@@ -460,16 +545,38 @@
             "profession_b_id": "PROF_DS",
             "profession_b_name": "Data Scientist",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234511",
+              "EF234509",
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234621",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 28,
             "meets_target": true
           },
           {
@@ -478,16 +585,29 @@
             "profession_b_id": "PROF_IT",
             "profession_b_name": "IT Governance & Systems Auditor",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234704",
+              "EF234705",
+              "EF234706",
+              "EF234707",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234515",
+              "EF234521",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 19,
             "meets_target": true
           },
           {
@@ -496,16 +616,34 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -514,16 +652,17 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234514",
+              "EF234615"
             ],
             "only_in_b": [
-              "EF234506",
-              "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234717"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 7,
             "meets_target": true
           },
           {
@@ -532,16 +671,37 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234621",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 27,
             "meets_target": true
           },
           {
@@ -550,16 +710,31 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -568,16 +743,41 @@
             "profession_b_id": "PROF_IT",
             "profession_b_name": "IT Governance & Systems Auditor",
             "only_in_a": [
-              "EF234511",
+              "EF234509",
+              "EF234517",
+              "EF234518",
+              "EF234519",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234621",
+              "EF234704",
+              "EF234706",
+              "EF234707",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234615",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 31,
             "meets_target": true
           },
           {
@@ -586,16 +786,36 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
-              "EF234511",
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234704",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234717",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 26,
             "meets_target": true
           },
           {
@@ -604,16 +824,41 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234511",
+              "EF234509",
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234621",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234705",
+              "EF234715",
+              "EF234717"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 31,
             "meets_target": true
           },
           {
@@ -622,16 +867,33 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234511",
-              "EF234611",
-              "EF234706"
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234704",
+              "EF234710",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234616",
+              "EF234709",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 23,
             "meets_target": true
           },
           {
@@ -640,16 +902,31 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234511",
+              "EF234517",
+              "EF234518",
+              "EF234519",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234608",
+              "EF234614",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -658,16 +935,31 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "ER234503",
+              "ER234505"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234621",
+              "EF234706",
+              "EF234707",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234721",
+              "ER234403"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -676,16 +968,36 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234706",
+              "EF234707",
+              "EF234715",
+              "EF234717"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 26,
             "meets_target": true
           },
           {
@@ -694,16 +1006,36 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "ER234402",
+              "ER234503",
+              "ER234505"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234621",
+              "EF234706",
+              "EF234707",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234720"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 26,
             "meets_target": true
           },
           {
@@ -712,16 +1044,28 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234615",
+              "EF234722",
+              "UG234917"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234704",
+              "EF234706",
+              "EF234707",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234403"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 18,
             "meets_target": true
           },
           {
@@ -730,16 +1074,31 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -748,16 +1107,23 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234608",
+              "EF234614",
+              "EF234721",
+              "ER234402",
+              "ER234403"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234720"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 13,
             "meets_target": true
           },
           {
@@ -766,16 +1132,19 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234616",
+              "EF234717",
+              "EF234722",
+              "UG234917"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234521",
+              "EF234704",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 9,
             "meets_target": true
           },
           {
@@ -786,14 +1155,32 @@
             "only_in_a": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234621",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -804,14 +1191,32 @@
             "only_in_a": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234705",
+              "EF234715",
+              "EF234717"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -820,16 +1225,32 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234704",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 22,
             "meets_target": true
           }
         ],
@@ -845,17 +1266,27 @@
             "profession_b_id": "PROF_CS",
             "profession_b_name": "Cybersecurity Analyst",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 17,
             "meets_target": true
           },
           {
@@ -863,18 +1294,23 @@
             "profession_a_name": "AI & Computer Vision Engineer",
             "profession_b_id": "PROF_DS",
             "profession_b_name": "Data Scientist",
-            "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
-            ],
+            "only_in_a": [],
             "only_in_b": [
-              "EF234511",
+              "EF234509",
+              "EF234518",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234620",
+              "EF234621",
+              "EF234704",
+              "EF234708",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234719"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 13,
             "meets_target": true
           },
           {
@@ -883,17 +1319,30 @@
             "profession_b_id": "PROF_IT",
             "profession_b_name": "IT Governance & Systems Auditor",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234706",
+              "EF234707",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 20,
             "meets_target": true
           },
           {
@@ -902,17 +1351,31 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -921,17 +1384,30 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234715",
+              "EF234717"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 20,
             "meets_target": true
           },
           {
@@ -940,17 +1416,34 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234621",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -959,17 +1452,30 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234704",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 20,
             "meets_target": true
           },
           {
@@ -978,16 +1484,38 @@
             "profession_b_id": "PROF_DS",
             "profession_b_name": "Data Scientist",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234511",
+              "EF234509",
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234621",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 28,
             "meets_target": true
           },
           {
@@ -996,16 +1524,29 @@
             "profession_b_id": "PROF_IT",
             "profession_b_name": "IT Governance & Systems Auditor",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234704",
+              "EF234705",
+              "EF234706",
+              "EF234707",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234515",
+              "EF234521",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 19,
             "meets_target": true
           },
           {
@@ -1014,16 +1555,34 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -1032,16 +1591,17 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234514",
+              "EF234615"
             ],
             "only_in_b": [
-              "EF234506",
-              "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234717"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 7,
             "meets_target": true
           },
           {
@@ -1050,16 +1610,37 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234621",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 27,
             "meets_target": true
           },
           {
@@ -1068,16 +1649,31 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -1086,16 +1682,41 @@
             "profession_b_id": "PROF_IT",
             "profession_b_name": "IT Governance & Systems Auditor",
             "only_in_a": [
-              "EF234511",
+              "EF234509",
+              "EF234517",
+              "EF234518",
+              "EF234519",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234621",
+              "EF234704",
+              "EF234706",
+              "EF234707",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234615",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 31,
             "meets_target": true
           },
           {
@@ -1104,16 +1725,36 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
-              "EF234511",
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234704",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234717",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 26,
             "meets_target": true
           },
           {
@@ -1122,16 +1763,41 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234511",
+              "EF234509",
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234621",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234705",
+              "EF234715",
+              "EF234717"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 31,
             "meets_target": true
           },
           {
@@ -1140,16 +1806,33 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234511",
-              "EF234611",
-              "EF234706"
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234704",
+              "EF234710",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234616",
+              "EF234709",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 23,
             "meets_target": true
           },
           {
@@ -1158,16 +1841,31 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234511",
+              "EF234517",
+              "EF234518",
+              "EF234519",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234608",
+              "EF234614",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -1176,16 +1874,31 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "ER234503",
+              "ER234505"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234621",
+              "EF234706",
+              "EF234707",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234721",
+              "ER234403"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -1194,16 +1907,36 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234706",
+              "EF234707",
+              "EF234715",
+              "EF234717"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 26,
             "meets_target": true
           },
           {
@@ -1212,16 +1945,36 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "ER234402",
+              "ER234503",
+              "ER234505"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234621",
+              "EF234706",
+              "EF234707",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234720"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 26,
             "meets_target": true
           },
           {
@@ -1230,16 +1983,28 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234615",
+              "EF234722",
+              "UG234917"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234704",
+              "EF234706",
+              "EF234707",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234403"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 18,
             "meets_target": true
           },
           {
@@ -1248,16 +2013,31 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -1266,16 +2046,23 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234608",
+              "EF234614",
+              "EF234721",
+              "ER234402",
+              "ER234403"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234720"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 13,
             "meets_target": true
           },
           {
@@ -1284,16 +2071,19 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234616",
+              "EF234717",
+              "EF234722",
+              "UG234917"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234521",
+              "EF234704",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 9,
             "meets_target": true
           },
           {
@@ -1304,14 +2094,32 @@
             "only_in_a": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234621",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -1322,14 +2130,32 @@
             "only_in_a": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234705",
+              "EF234715",
+              "EF234717"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -1338,16 +2164,32 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234704",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 22,
             "meets_target": true
           }
         ],
@@ -1363,17 +2205,27 @@
             "profession_b_id": "PROF_CS",
             "profession_b_name": "Cybersecurity Analyst",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 17,
             "meets_target": true
           },
           {
@@ -1381,18 +2233,23 @@
             "profession_a_name": "AI & Computer Vision Engineer",
             "profession_b_id": "PROF_DS",
             "profession_b_name": "Data Scientist",
-            "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
-            ],
+            "only_in_a": [],
             "only_in_b": [
-              "EF234511",
+              "EF234509",
+              "EF234518",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234620",
+              "EF234621",
+              "EF234704",
+              "EF234708",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234719"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 13,
             "meets_target": true
           },
           {
@@ -1401,17 +2258,30 @@
             "profession_b_id": "PROF_IT",
             "profession_b_name": "IT Governance & Systems Auditor",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234706",
+              "EF234707",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 20,
             "meets_target": true
           },
           {
@@ -1420,17 +2290,31 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -1439,17 +2323,30 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234715",
+              "EF234717"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 20,
             "meets_target": true
           },
           {
@@ -1458,17 +2355,34 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234621",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -1477,17 +2391,30 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234704",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 20,
             "meets_target": true
           },
           {
@@ -1496,16 +2423,38 @@
             "profession_b_id": "PROF_DS",
             "profession_b_name": "Data Scientist",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234511",
+              "EF234509",
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234621",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 28,
             "meets_target": true
           },
           {
@@ -1514,16 +2463,29 @@
             "profession_b_id": "PROF_IT",
             "profession_b_name": "IT Governance & Systems Auditor",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234704",
+              "EF234705",
+              "EF234706",
+              "EF234707",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234515",
+              "EF234521",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 19,
             "meets_target": true
           },
           {
@@ -1532,16 +2494,34 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -1550,16 +2530,17 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234514",
+              "EF234615"
             ],
             "only_in_b": [
-              "EF234506",
-              "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234717"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 7,
             "meets_target": true
           },
           {
@@ -1568,16 +2549,37 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234621",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 27,
             "meets_target": true
           },
           {
@@ -1586,16 +2588,31 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -1604,16 +2621,41 @@
             "profession_b_id": "PROF_IT",
             "profession_b_name": "IT Governance & Systems Auditor",
             "only_in_a": [
-              "EF234511",
+              "EF234509",
+              "EF234517",
+              "EF234518",
+              "EF234519",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234621",
+              "EF234704",
+              "EF234706",
+              "EF234707",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234615",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 31,
             "meets_target": true
           },
           {
@@ -1622,16 +2664,36 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
-              "EF234511",
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234704",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234717",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 26,
             "meets_target": true
           },
           {
@@ -1640,16 +2702,41 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234511",
+              "EF234509",
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234621",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234705",
+              "EF234715",
+              "EF234717"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 31,
             "meets_target": true
           },
           {
@@ -1658,16 +2745,33 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234511",
-              "EF234611",
-              "EF234706"
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234704",
+              "EF234710",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234616",
+              "EF234709",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 23,
             "meets_target": true
           },
           {
@@ -1676,16 +2780,31 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234511",
+              "EF234517",
+              "EF234518",
+              "EF234519",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234608",
+              "EF234614",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -1694,16 +2813,31 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "ER234503",
+              "ER234505"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234621",
+              "EF234706",
+              "EF234707",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234721",
+              "ER234403"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -1712,16 +2846,36 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234706",
+              "EF234707",
+              "EF234715",
+              "EF234717"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 26,
             "meets_target": true
           },
           {
@@ -1730,16 +2884,36 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "ER234402",
+              "ER234503",
+              "ER234505"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234621",
+              "EF234706",
+              "EF234707",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234720"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 26,
             "meets_target": true
           },
           {
@@ -1748,16 +2922,28 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234615",
+              "EF234722",
+              "UG234917"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234704",
+              "EF234706",
+              "EF234707",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234403"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 18,
             "meets_target": true
           },
           {
@@ -1766,16 +2952,31 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -1784,16 +2985,23 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234608",
+              "EF234614",
+              "EF234721",
+              "ER234402",
+              "ER234403"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234720"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 13,
             "meets_target": true
           },
           {
@@ -1802,16 +3010,19 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234616",
+              "EF234717",
+              "EF234722",
+              "UG234917"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234521",
+              "EF234704",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 9,
             "meets_target": true
           },
           {
@@ -1822,14 +3033,32 @@
             "only_in_a": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234621",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -1840,14 +3069,32 @@
             "only_in_a": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234705",
+              "EF234715",
+              "EF234717"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -1856,16 +3103,32 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234704",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 22,
             "meets_target": true
           }
         ],
@@ -1881,17 +3144,27 @@
             "profession_b_id": "PROF_CS",
             "profession_b_name": "Cybersecurity Analyst",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 17,
             "meets_target": true
           },
           {
@@ -1899,18 +3172,23 @@
             "profession_a_name": "AI & Computer Vision Engineer",
             "profession_b_id": "PROF_DS",
             "profession_b_name": "Data Scientist",
-            "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
-            ],
+            "only_in_a": [],
             "only_in_b": [
-              "EF234511",
+              "EF234509",
+              "EF234518",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234620",
+              "EF234621",
+              "EF234704",
+              "EF234708",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234719"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 13,
             "meets_target": true
           },
           {
@@ -1919,17 +3197,30 @@
             "profession_b_id": "PROF_IT",
             "profession_b_name": "IT Governance & Systems Auditor",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234706",
+              "EF234707",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 20,
             "meets_target": true
           },
           {
@@ -1938,17 +3229,31 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -1957,17 +3262,30 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234715",
+              "EF234717"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 20,
             "meets_target": true
           },
           {
@@ -1976,17 +3294,34 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234621",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -1995,17 +3330,30 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234510",
-              "EF234612",
-              "EF234702",
-              "EF234703"
+              "EF234517",
+              "EF234519",
+              "EF234619",
+              "EF234710",
+              "EF234718",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234704",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 7,
+            "symmetric_diff_count": 20,
             "meets_target": true
           },
           {
@@ -2014,16 +3362,38 @@
             "profession_b_id": "PROF_DS",
             "profession_b_name": "Data Scientist",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234511",
+              "EF234509",
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234621",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 28,
             "meets_target": true
           },
           {
@@ -2032,16 +3402,29 @@
             "profession_b_id": "PROF_IT",
             "profession_b_name": "IT Governance & Systems Auditor",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234704",
+              "EF234705",
+              "EF234706",
+              "EF234707",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234515",
+              "EF234521",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 19,
             "meets_target": true
           },
           {
@@ -2050,16 +3433,34 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -2068,16 +3469,17 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234514",
+              "EF234615"
             ],
             "only_in_b": [
-              "EF234506",
-              "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234717"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 7,
             "meets_target": true
           },
           {
@@ -2086,16 +3488,37 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234621",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 27,
             "meets_target": true
           },
           {
@@ -2104,16 +3527,31 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
+              "EF234506",
+              "EF234507",
+              "EF234514",
               "EF234604",
-              "EF234605",
-              "EF234701"
+              "EF234606",
+              "EF234607",
+              "EF234615",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -2122,16 +3560,41 @@
             "profession_b_id": "PROF_IT",
             "profession_b_name": "IT Governance & Systems Auditor",
             "only_in_a": [
-              "EF234511",
+              "EF234509",
+              "EF234517",
+              "EF234518",
+              "EF234519",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234621",
+              "EF234704",
+              "EF234706",
+              "EF234707",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234615",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 31,
             "meets_target": true
           },
           {
@@ -2140,16 +3603,36 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
-              "EF234511",
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234704",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234717",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 26,
             "meets_target": true
           },
           {
@@ -2158,16 +3641,41 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234511",
+              "EF234509",
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234621",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234705",
+              "EF234715",
+              "EF234717"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 31,
             "meets_target": true
           },
           {
@@ -2176,16 +3684,33 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234511",
-              "EF234611",
-              "EF234706"
+              "EF234517",
+              "EF234518",
+              "EF234519",
+              "EF234521",
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234704",
+              "EF234710",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234616",
+              "EF234709",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 23,
             "meets_target": true
           },
           {
@@ -2194,16 +3719,31 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234511",
+              "EF234517",
+              "EF234518",
+              "EF234519",
               "EF234611",
-              "EF234706"
+              "EF234617",
+              "EF234619",
+              "EF234620",
+              "EF234708",
+              "EF234710",
+              "EF234712",
+              "EF234718",
+              "EF234719",
+              "EF234726",
+              "EK234501"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234608",
+              "EF234614",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -2212,16 +3752,31 @@
             "profession_b_id": "PROF_ME",
             "profession_b_name": "Mobile Application Developer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "ER234503",
+              "ER234505"
             ],
             "only_in_b": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234616",
+              "EF234621",
+              "EF234706",
+              "EF234707",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234721",
+              "ER234403"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -2230,16 +3785,36 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "EF234722",
+              "ER234402",
+              "ER234503",
+              "ER234505",
+              "UG234917"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234706",
+              "EF234707",
+              "EF234715",
+              "EF234717"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 26,
             "meets_target": true
           },
           {
@@ -2248,16 +3823,36 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234521",
+              "EF234615",
+              "ER234402",
+              "ER234503",
+              "ER234505"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234621",
+              "EF234706",
+              "EF234707",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234717",
+              "EF234720"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 26,
             "meets_target": true
           },
           {
@@ -2266,16 +3861,28 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234509",
-              "EF234609",
-              "EF234705"
+              "EF234512",
+              "EF234513",
+              "EF234514",
+              "EF234515",
+              "EF234615",
+              "EF234722",
+              "UG234917"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234704",
+              "EF234706",
+              "EF234707",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234403"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 18,
             "meets_target": true
           },
           {
@@ -2284,16 +3891,31 @@
             "profession_b_id": "PROF_NC",
             "profession_b_name": "Network & Distributed Systems Engineer",
             "only_in_a": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234509",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "EF234722",
+              "ER234402",
+              "ER234403",
+              "UG234917"
             ],
             "only_in_b": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 21,
             "meets_target": true
           },
           {
@@ -2302,16 +3924,23 @@
             "profession_b_id": "PROF_SM",
             "profession_b_name": "Simulation & Modeling Engineer",
             "only_in_a": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234608",
+              "EF234614",
+              "EF234721",
+              "ER234402",
+              "ER234403"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234720"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 13,
             "meets_target": true
           },
           {
@@ -2320,16 +3949,19 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234601",
-              "EF234603",
-              "EF234707"
+              "EF234508",
+              "EF234616",
+              "EF234717",
+              "EF234722",
+              "UG234917"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234521",
+              "EF234704",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 9,
             "meets_target": true
           },
           {
@@ -2340,14 +3972,32 @@
             "only_in_a": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234625",
+              "EF234703",
+              "EF234704",
+              "EF234705",
+              "EF234715"
             ],
             "only_in_b": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234509",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234621",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234713",
+              "EF234714",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -2358,14 +4008,32 @@
             "only_in_a": [
               "EF234506",
               "EF234507",
-              "EF234610"
+              "EF234508",
+              "EF234604",
+              "EF234606",
+              "EF234607",
+              "EF234616",
+              "EF234625",
+              "EF234703",
+              "EF234705",
+              "EF234715",
+              "EF234717"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234509",
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234621",
+              "EF234713",
+              "EF234714",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 24,
             "meets_target": true
           },
           {
@@ -2374,16 +4042,32 @@
             "profession_b_id": "PROF_WD",
             "profession_b_name": "Web Developer",
             "only_in_a": [
-              "EF234607",
-              "EF234608",
-              "EF234704"
+              "EF234508",
+              "EF234510",
+              "EF234609",
+              "EF234610",
+              "EF234611",
+              "EF234616",
+              "EF234708",
+              "EF234709",
+              "EF234712",
+              "EF234717",
+              "EF234720",
+              "EF234722",
+              "UG234917"
             ],
             "only_in_b": [
-              "EF234606",
-              "EF234613",
-              "EF234614"
+              "EF234521",
+              "EF234608",
+              "EF234614",
+              "EF234704",
+              "EF234721",
+              "ER234402",
+              "ER234403",
+              "ER234503",
+              "ER234505"
             ],
-            "symmetric_diff_count": 6,
+            "symmetric_diff_count": 22,
             "meets_target": true
           }
         ],
@@ -2405,23 +4089,29 @@
     "details": [
       {
         "transcript_id": "GOLD_01_RANI_DS_FAIL",
-        "name": "Rani (Sem 3 \u2014 DS Track w/ Failed Linear Algebra)",
+        "name": "Rani (Sem 3 \u2014 DS Track w/ Failed Aljabar Linier)",
         "expected_mastered": [
           "SK01",
           "SK02",
+          "SK03",
           "SK04",
-          "SK05"
+          "SK05",
+          "SK10",
+          "SK22"
         ],
         "predicted_mastered": [
           "SK01",
           "SK02",
+          "SK03",
           "SK04",
-          "SK05"
+          "SK05",
+          "SK10",
+          "SK22"
         ],
         "expected_weak": [],
         "predicted_weak": [],
         "weak_exact_match": true,
-        "tp": 4,
+        "tp": 7,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -2435,18 +4125,20 @@
           "SK01",
           "SK02",
           "SK11",
-          "SK12"
+          "SK12",
+          "SK22"
         ],
         "predicted_mastered": [
           "SK01",
           "SK02",
           "SK11",
-          "SK12"
+          "SK12",
+          "SK22"
         ],
         "expected_weak": [],
         "predicted_weak": [],
         "weak_exact_match": true,
-        "tp": 4,
+        "tp": 5,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -2461,19 +4153,23 @@
           "SK02",
           "SK05",
           "SK17",
-          "SK19"
+          "SK18",
+          "SK19",
+          "SK22"
         ],
         "predicted_mastered": [
           "SK01",
           "SK02",
           "SK05",
           "SK17",
-          "SK19"
+          "SK18",
+          "SK19",
+          "SK22"
         ],
         "expected_weak": [],
         "predicted_weak": [],
         "weak_exact_match": true,
-        "tp": 5,
+        "tp": 7,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -2485,24 +4181,28 @@
         "name": "Dimas (Sem 3 \u2014 Dual Grade Boundary C/BC vs B vs D)",
         "expected_mastered": [
           "SK03",
-          "SK17"
+          "SK12",
+          "SK17",
+          "SK18"
         ],
         "predicted_mastered": [
           "SK03",
-          "SK17"
+          "SK12",
+          "SK17",
+          "SK18"
         ],
         "expected_weak": [
           "SK01",
           "SK02",
-          "SK12"
+          "SK22"
         ],
         "predicted_weak": [
           "SK01",
           "SK02",
-          "SK12"
+          "SK22"
         ],
         "weak_exact_match": true,
-        "tp": 2,
+        "tp": 4,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -2519,11 +4219,13 @@
           "SK04",
           "SK05",
           "SK06",
+          "SK10",
           "SK11",
           "SK12",
           "SK13",
           "SK17",
-          "SK18"
+          "SK18",
+          "SK22"
         ],
         "predicted_mastered": [
           "SK01",
@@ -2532,11 +4234,13 @@
           "SK04",
           "SK05",
           "SK06",
+          "SK10",
           "SK11",
           "SK12",
           "SK13",
           "SK17",
-          "SK18"
+          "SK18",
+          "SK22"
         ],
         "expected_weak": [
           "SK19"
@@ -2545,7 +4249,7 @@
           "SK19"
         ],
         "weak_exact_match": true,
-        "tp": 11,
+        "tp": 13,
         "fp": 0,
         "fn": 0,
         "precision": 1.0,
@@ -2556,128 +4260,268 @@
   },
   "E4_automated": {
     "metric": "E4_structural_provenance",
-    "total_recommended_electives_checked": 45,
-    "complete_provenance_count": 45,
+    "total_recommended_electives_checked": 90,
+    "complete_provenance_count": 90,
     "provenance_completeness_pct": 100.0,
     "target_pct": 100.0,
     "passed": true,
     "failures": [],
     "sample_paths_for_advisor_review": [
       {
-        "course_code": "EF234511",
-        "course_name": "Ilmu Data",
+        "course_code": "EF234617",
+        "course_name": "Sistem Informasi Geografis",
         "profession": "Data Scientist",
         "utility_score": 0.7125,
-        "summary": "Recommended elective for Data Scientist (utility 0.71): teaches Data Mining & Analytics with direct ESCO & Indonesian job-posting provenance. Waits until Semester 7 because prerequisite EF234103 (Aljabar Linear), retaken in Semester 5 was previously failed.",
+        "summary": "Recommended elective for Data Scientist (utility 0.71): teaches Data mining with direct ESCO & Indonesian job-posting provenance.",
         "sources": [
           "ITS Informatics Curriculum Handbook 2023",
-          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
-          "RPS EF234511 \u2014 Ilmu Data (Informatics ITS)",
+          "RPS EF234617 \u2014 Sistem Informasi Geografis (Informatics ITS)",
           "ESCO v1.2.1 (2511.1) & ID Job Postings (9/10 postings)"
         ]
       },
       {
-        "course_code": "EF234706",
-        "course_name": "Big Data",
+        "course_code": "EF234707",
+        "course_name": "Pemrograman Data Sains Terapan",
         "profession": "Data Scientist",
-        "utility_score": 0.5625,
-        "summary": "Recommended elective for Data Scientist (utility 0.56): teaches Big Data Processing with direct ESCO & Indonesian job-posting provenance.",
+        "utility_score": 0.9,
+        "summary": "Recommended elective for Data Scientist (utility 0.90): teaches Python (computer programming), Data mining with direct ESCO & Indonesian job-posting provenance.",
         "sources": [
           "ITS Informatics Curriculum Handbook 2023",
           "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
-          "RPS EF234706 \u2014 Big Data (Informatics ITS)",
+          "RPS EF234707 \u2014 Pemrograman Data Sains Terapan (Informatics ITS)",
+          "ESCO v1.2.1 (2511.1) & ID Job Postings (10/10 postings)",
+          "ESCO v1.2.1 (2511.1) & ID Job Postings (9/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234710",
+        "course_name": "Gim Cerdas",
+        "profession": "Data Scientist",
+        "utility_score": 0.75,
+        "summary": "Recommended elective for Data Scientist (utility 0.75): teaches Machine learning with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "RPS EF234710 \u2014 Gim Cerdas (Informatics ITS)",
           "ESCO v1.2.1 (2511.1) & ID Job Postings (10/10 postings)"
         ]
       },
       {
-        "course_code": "EF234611",
-        "course_name": "Deep Learning",
+        "course_code": "EF234518",
+        "course_name": "Penambangan Data",
         "profession": "Data Scientist",
-        "utility_score": 0.6,
-        "summary": "Recommended elective for Data Scientist (utility 0.60): teaches Deep Learning with direct ESCO & Indonesian job-posting provenance. Waits until Semester 8 because prerequisite EF234103 (Aljabar Linear), retaken in Semester 5 was previously failed.",
+        "utility_score": 0.7125,
+        "summary": "Recommended elective for Data Scientist (utility 0.71): teaches Data mining with direct ESCO & Indonesian job-posting provenance.",
         "sources": [
           "ITS Informatics Curriculum Handbook 2023",
           "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
-          "RPS EF234611 \u2014 Deep Learning (Informatics ITS)",
+          "RPS EF234518 \u2014 Penambangan Data (Informatics ITS)",
+          "ESCO v1.2.1 (2511.1) & ID Job Postings (9/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234519",
+        "course_name": "Pengantar Sistem Cerdas (Pengayaan)",
+        "profession": "Data Scientist",
+        "utility_score": 0.75,
+        "summary": "Recommended elective for Data Scientist (utility 0.75): teaches Machine learning with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "RPS EF234519 \u2014 Pengantar Sistem Cerdas (Pengayaan) (Informatics ITS)",
+          "ESCO v1.2.1 (2511.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234726",
+        "course_name": "Robotika",
+        "profession": "Data Scientist",
+        "utility_score": 0.75,
+        "summary": "Recommended elective for Data Scientist (utility 0.75): teaches Machine learning with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234726 \u2014 Robotika (Informatics ITS)",
           "ESCO v1.2.1 (2511.1) & ID Job Postings (10/10 postings)"
         ]
       },
       {
         "course_code": "EF234604",
-        "course_name": "Keamanan Jaringan",
+        "course_name": "Komputasi Bergerak",
         "profession": "Cybersecurity Analyst",
-        "utility_score": 0.7125,
-        "summary": "Recommended elective for Cybersecurity Analyst (utility 0.71): teaches Network Security with direct ESCO & Indonesian job-posting provenance.",
+        "utility_score": 0.75,
+        "summary": "Recommended elective for Cybersecurity Analyst (utility 0.75): teaches Design computer network with direct ESCO & Indonesian job-posting provenance.",
         "sources": [
           "ITS Informatics Curriculum Handbook 2023",
           "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
-          "RPS EF234604 \u2014 Keamanan Jaringan (Informatics ITS)",
-          "ESCO v1.2.1 (2529.1) & ID Job Postings (9/10 postings)"
-        ]
-      },
-      {
-        "course_code": "EF234605",
-        "course_name": "Keamanan Aplikasi",
-        "profession": "Cybersecurity Analyst",
-        "utility_score": 0.675,
-        "summary": "Recommended elective for Cybersecurity Analyst (utility 0.68): teaches Application Security with direct ESCO & Indonesian job-posting provenance.",
-        "sources": [
-          "ITS Informatics Curriculum Handbook 2023",
-          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
-          "RPS EF234605 \u2014 Keamanan Aplikasi (Informatics ITS)",
-          "ESCO v1.2.1 (2529.1) & ID Job Postings (8/10 postings)"
-        ]
-      },
-      {
-        "course_code": "EF234701",
-        "course_name": "Forensik Digital",
-        "profession": "Cybersecurity Analyst",
-        "utility_score": 0.6375,
-        "summary": "Recommended elective for Cybersecurity Analyst (utility 0.64): teaches Digital Forensics with direct ESCO & Indonesian job-posting provenance.",
-        "sources": [
-          "ITS Informatics Curriculum Handbook 2023",
-          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
-          "RPS EF234701 \u2014 Forensik Digital (Informatics ITS)",
+          "RPS EF234604 \u2014 Komputasi Bergerak (Informatics ITS)",
           "ESCO v1.2.1 (2529.1) & ID Job Postings (10/10 postings)"
         ]
       },
       {
         "course_code": "EF234606",
-        "course_name": "Pemrograman Khusus Antarmuka",
-        "profession": "Web Developer",
-        "utility_score": 0.75,
-        "summary": "Recommended elective for Web Developer (utility 0.75): teaches Web Frontend Development with direct ESCO & Indonesian job-posting provenance.",
+        "course_name": "Keamanan Jaringan",
+        "profession": "Cybersecurity Analyst",
+        "utility_score": 0.7125,
+        "summary": "Recommended elective for Cybersecurity Analyst (utility 0.71): teaches Ict network security risks with direct ESCO & Indonesian job-posting provenance.",
         "sources": [
           "ITS Informatics Curriculum Handbook 2023",
           "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
-          "RPS EF234606 \u2014 Pemrograman Khusus Antarmuka (Informatics ITS)",
-          "ESCO v1.2.1 (2513.1) & ID Job Postings (10/10 postings)"
+          "RPS EF234606 \u2014 Keamanan Jaringan (Informatics ITS)",
+          "ESCO v1.2.1 (2529.1) & ID Job Postings (9/10 postings)"
         ]
       },
       {
-        "course_code": "EF234613",
-        "course_name": "Arsitektur Perangkat Lunak",
-        "profession": "Web Developer",
-        "utility_score": 0.6375,
-        "summary": "Recommended elective for Web Developer (utility 0.64): teaches Software Architecture & Testing with direct ESCO & Indonesian job-posting provenance.",
+        "course_code": "EF234607",
+        "course_name": "Keamanan Aplikasi",
+        "profession": "Cybersecurity Analyst",
+        "utility_score": 0.675,
+        "summary": "Recommended elective for Cybersecurity Analyst (utility 0.68): teaches Web application security threats with direct ESCO & Indonesian job-posting provenance.",
         "sources": [
           "ITS Informatics Curriculum Handbook 2023",
           "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
-          "RPS EF234613 \u2014 Arsitektur Perangkat Lunak (Informatics ITS)",
-          "ESCO v1.2.1 (2513.1) & ID Job Postings (6/10 postings)"
+          "RPS EF234607 \u2014 Keamanan Aplikasi (Informatics ITS)",
+          "ESCO v1.2.1 (2529.1) & ID Job Postings (8/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234506",
+        "course_name": "Teknologi Antar Jaringan",
+        "profession": "Cybersecurity Analyst",
+        "utility_score": 0.75,
+        "summary": "Recommended elective for Cybersecurity Analyst (utility 0.75): teaches Design computer network with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234506 \u2014 Teknologi Antar Jaringan (Informatics ITS)",
+          "ESCO v1.2.1 (2529.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234507",
+        "course_name": "Jaringan Nirkabel",
+        "profession": "Cybersecurity Analyst",
+        "utility_score": 0.75,
+        "summary": "Recommended elective for Cybersecurity Analyst (utility 0.75): teaches Design computer network with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234507 \u2014 Jaringan Nirkabel (Informatics ITS)",
+          "ESCO v1.2.1 (2529.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234715",
+        "course_name": "T.K. Teknologi Jaringan dan Keamanan Siber Cerdas",
+        "profession": "Cybersecurity Analyst",
+        "utility_score": 0.75,
+        "summary": "Recommended elective for Cybersecurity Analyst (utility 0.75): teaches Design computer network with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234715 \u2014 T.K. Teknologi Jaringan dan Keamanan Siber Cerdas (Informatics ITS)",
+          "ESCO v1.2.1 (2529.1) & ID Job Postings (10/10 postings)"
         ]
       },
       {
         "course_code": "EF234614",
-        "course_name": "Kualitas Perangkat Lunak",
+        "course_name": "Desain Pengalaman Pengguna",
         "profession": "Web Developer",
-        "utility_score": 0.6375,
-        "summary": "Recommended elective for Web Developer (utility 0.64): teaches Software Architecture & Testing with direct ESCO & Indonesian job-posting provenance.",
+        "utility_score": 0.6,
+        "summary": "Recommended elective for Web Developer (utility 0.60): teaches Usability engineering with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "RPS EF234614 \u2014 Desain Pengalaman Pengguna (Informatics ITS)",
+          "ESCO v1.2.1 (2513.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234608",
+        "course_name": "Pemrograman Berbasis Antarmuka",
+        "profession": "Web Developer",
+        "utility_score": 1.5,
+        "summary": "Recommended elective for Web Developer (utility 1.50): teaches Use markup languages, Web programming with direct ESCO & Indonesian job-posting provenance.",
         "sources": [
           "ITS Informatics Curriculum Handbook 2023",
           "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
-          "RPS EF234614 \u2014 Kualitas Perangkat Lunak (Informatics ITS)",
+          "RPS EF234608 \u2014 Pemrograman Berbasis Antarmuka (Informatics ITS)",
+          "ESCO v1.2.1 (2513.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "ER234402",
+        "course_name": "Konstruksi Perangkat Lunak",
+        "profession": "Web Developer",
+        "utility_score": 1.2375,
+        "summary": "Recommended elective for Web Developer (utility 1.24): teaches Software architecture models, Devops with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS ER234402 \u2014 Konstruksi Perangkat Lunak (Informatics ITS)",
+          "ESCO v1.2.1 (2513.1) & ID Job Postings (6/10 postings)",
+          "ESCO v1.2.1 (2513.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "ER234503",
+        "course_name": "Kualitas Perangkat Lunak",
+        "profession": "Web Developer",
+        "utility_score": 0.6,
+        "summary": "Recommended elective for Web Developer (utility 0.60): teaches Provide software testing documentation with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS ER234503 \u2014 Kualitas Perangkat Lunak (Informatics ITS)",
+          "ESCO v1.2.1 (2513.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234721",
+        "course_name": "T.K. Rekayasa Perangkat Lunak",
+        "profession": "Web Developer",
+        "utility_score": 0.6375,
+        "summary": "Recommended elective for Web Developer (utility 0.64): teaches Software architecture models with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234721 \u2014 T.K. Rekayasa Perangkat Lunak (Informatics ITS)",
           "ESCO v1.2.1 (2513.1) & ID Job Postings (6/10 postings)"
+        ]
+      },
+      {
+        "course_code": "ER234403",
+        "course_name": "Arsitektur Perangkat Lunak",
+        "profession": "Web Developer",
+        "utility_score": 0.6375,
+        "summary": "Recommended elective for Web Developer (utility 0.64): teaches Software architecture models with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS ER234403 \u2014 Arsitektur Perangkat Lunak (Informatics ITS)",
+          "ESCO v1.2.1 (2513.1) & ID Job Postings (6/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234611",
+        "course_name": "Teknik Peramalan",
+        "profession": "Data Scientist",
+        "utility_score": 0.75,
+        "summary": "Recommended elective for Data Scientist (utility 0.75): teaches Statistics with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "RPS EF234611 \u2014 Teknik Peramalan (Informatics ITS)",
+          "ESCO v1.2.1 (2511.1) & ID Job Postings (10/10 postings)"
+        ]
+      },
+      {
+        "course_code": "EF234708",
+        "course_name": "Analisis Data Multivariat",
+        "profession": "Data Scientist",
+        "utility_score": 0.75,
+        "summary": "Recommended elective for Data Scientist (utility 0.75): teaches Statistics with direct ESCO & Indonesian job-posting provenance.",
+        "sources": [
+          "ITS Informatics Curriculum Handbook 2023",
+          "ITS Informatics Curriculum 2023 (Prerequisite Matrix)",
+          "RPS EF234708 \u2014 Analisis Data Multivariat (Informatics ITS)",
+          "ESCO v1.2.1 (2511.1) & ID Job Postings (10/10 postings)"
         ]
       }
     ]

@@ -37,8 +37,8 @@ def test_sympy_cnf_compound_boolean_expressions() -> None:
     assert dist == [["A", "C"], ["B", "C"]]
 
     # Unicode operators
-    uni = parse_prereq_expr_to_cnf("EF234103 ∧ EF234306")
-    assert uni == [["EF234103"], ["EF234306"]]
+    uni = parse_prereq_expr_to_cnf("EF234103 ∧ EF234713")
+    assert uni == [["EF234103"], ["EF234713"]]
 
     # Rejects arbitrary unsafe characters
     with pytest.raises(ValueError):
@@ -67,7 +67,7 @@ def test_prolog_fol_rules_and_disjunctive_cnf(catalog: CatalogRepository) -> Non
     assert "SK02" in res.weak_skill  # Flagged weak, NOT blocking
     assert "EF234302" in res.eligible_courses  # Unlocked by EF234201 (C >= pass_threshold)
     assert "SK03" in res.skill_gaps  # Failed EF234103
-    assert ("EF234103", "EF234406") in res.blocked_pairs  # Blocked ML
+    assert ("EF234103", "EF234713") in res.blocked_pairs  # Blocked Komputasi Kuantum
 
 
 def test_neo4j_client_analytics_and_q1_closure(catalog: CatalogRepository) -> None:
@@ -78,9 +78,17 @@ def test_neo4j_client_analytics_and_q1_closure(catalog: CatalogRepository) -> No
     assert snap.downstream_counts["EF234101"] >= 20
 
     ds_closure = client.get_profession_closure("PROF_DS")
-    assert {"EF234101", "EF234103", "EF234406", "EF234511", "EF234611", "EF234706"}.issubset(
-        set(ds_closure)
-    )
+    assert {
+        "EF234101",
+        "EF234103",
+        "EF234104",
+        "EF234406",
+        "EF234518",
+        "EF234611",
+        "EF234619",
+        "EF234706",
+    }.issubset(set(ds_closure))
+    assert "EF234511" not in set(ds_closure)
 
 
 def test_z3_live_provider_optimal_and_unsat_core(catalog: CatalogRepository) -> None:
@@ -146,7 +154,7 @@ def test_v2_enriched_knowledge_base_compatibility() -> None:
         pytest.skip("v2/import directory not present")
 
     v2_catalog = CatalogRepository(v2_dir)
-    assert len(v2_catalog.courses) == 111
+    assert len(v2_catalog.courses) == 109
     assert len(v2_catalog.skills) == 38
     assert v2_catalog.has_cycles is False
     # Verify v2 administrative gates loaded
@@ -190,7 +198,7 @@ def test_extended_variables_unavailable_coreq_hybrid_and_quotas(catalog: Catalog
                 # Mark EF234502 as currently IN_PROGRESS this semester
                 TranscriptEntry(course_code="EF234502", grade="B", status="IN_PROGRESS"),
                 # Cross-track elective already taken (Data Scientist elective while targeting Cybersec!)
-                TranscriptEntry(course_code="EF234511", grade="A", status="PASSED"),
+                TranscriptEntry(course_code="EF234518", grade="A", status="PASSED"),
             ],
             target_profession="PROF_CS",
             default_max_sks=24,
@@ -200,7 +208,7 @@ def test_extended_variables_unavailable_coreq_hybrid_and_quotas(catalog: Catalog
                 secondary_profession="PROF_DS",
                 unavailable_offerings=[UnavailableOffering(course_code="EF234604", semester=6)],
                 pinned_courses=["EF234601"],  # Must take Mobile Dev
-                excluded_courses=["EF234701"],  # Avoid Digital Forensics
+                excluded_courses=["EF234705"],  # Avoid Digital Forensics
                 internship_semester=7,
                 internship_sks_cap=9,
                 max_heavy_courses_per_sem=3,
@@ -220,30 +228,30 @@ def test_extended_variables_unavailable_coreq_hybrid_and_quotas(catalog: Catalog
     assert sem_of.get("EF234604") != 6
     # Pinned elective included; excluded elective omitted
     assert "EF234601" in sem_of
-    assert "EF234701" not in sem_of
+    assert "EF234705" not in sem_of
     # Internship semester cap respected (Sem 7 <= 9 SKS)
     assert sks_by_sem.get(7, 0) <= 9
     # Secondary hybrid track echoed
     assert resp.secondary_profession is not None
     assert resp.secondary_profession.id == "PROF_DS"
-    # Multi-track advisory detected cross-track elective EF234511
+    # Multi-track advisory detected cross-track elective EF234518 (Penambangan Data)
     assert resp.multi_track_advisory is not None
     assert resp.multi_track_advisory.detected is True
-    assert "EF234511" in resp.multi_track_advisory.cross_track_electives_taken
+    assert "EF234518" in resp.multi_track_advisory.cross_track_electives_taken
     # Max heavy courses per semester respected
     for s in active:
         heavy_cnt = sum(1 for pc in s.courses if pc.credits >= 4 or pc.is_bottleneck)
         assert heavy_cnt <= 3
 
-    # 2. Final-year co-requisite waiver: student in Sem 6 missing EF234708 & EF234801 -> tight Sem 7-8
-    # Even tighter: Sem 7 with both EF234708 (Sem 7) and EF234801 (Sem 8) and max_semester=8, parity off
+    # 2. Final-year co-requisite waiver: student in Sem 6 missing a 3-course core chain
+    # EF234201 -> EK234201 -> EF234406 packed into Sem 7-8 with max_semester=8, parity off
     coreq_resp = provider.generate_plan(
         PlanGenerateRequest(
             current_semester=6,
             transcript=[
                 TranscriptEntry(course_code=c.code, grade="A", status="PASSED")
                 for c in catalog.courses.values()
-                if c.category == "core" and c.code not in {"EF234615", "EF234708", "EF234801"}
+                if c.category == "core" and c.code not in {"EF234201", "EK234201", "EF234406"}
             ],
             target_profession="PROF_DS",
             default_max_sks=24,
@@ -256,7 +264,7 @@ def test_extended_variables_unavailable_coreq_hybrid_and_quotas(catalog: Catalog
         )
     )
     assert coreq_resp.status == "optimal"
-    # 3-step chain EF234615 -> EF234708 -> EF234801 packed into 2 semesters (7 & 8) requires >= 1 coreq warning!
+    # 3-step chain EF234201 -> EK234201 -> EF234406 packed into 2 semesters (7 & 8) requires >= 1 coreq warning!
     assert len(coreq_resp.coreq_warnings) >= 1
 
     # 3. What-If with IPS credit penalty (-4 SKS on next semester) + unavailable offering mode

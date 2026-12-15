@@ -48,7 +48,7 @@ v2/
 
 ### Opsi B — Standalone Seed (Tanpa folder `import/`)
 1. Buka Neo4j Browser atau jalankan `cypher-shell` pada database kosong.
-2. Eksekusi `v2/cypher/00_standalone_seed.cypher` (807 baris, dihasilkan otomatis dari `v2/import/*.csv`).
+2. Eksekusi `v2/cypher/00_standalone_seed.cypher` (827 baris, dihasilkan otomatis dari `v2/import/*.csv`).
 
 ### Membuat File `.dump` (Neo4j 2026.10.1)
 Hentikan database target terlebih dahulu, lalu jalankan:

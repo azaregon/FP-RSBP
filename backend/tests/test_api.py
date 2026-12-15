@@ -21,7 +21,7 @@ def test_health_endpoint(client: TestClient) -> None:
     data = resp.json()
     assert data["status"] == "ok"
     assert data["reasoning_mode"] in {"mock", "live"}
-    assert data["graph_stats"]["courses"] == 61
+    assert data["graph_stats"]["courses"] == 109
     assert data["graph_stats"]["professions"] == 8
     assert data["graph_stats"]["skills"] == 38
     assert data["graph_stats"]["prerequisite_cycles"] == 0
@@ -33,9 +33,9 @@ def test_catalog_endpoint(client: TestClient) -> None:
     resp = client.get("/api/v1/catalog")
     assert resp.status_code == 200
     data = resp.json()
-    assert len(data["courses"]) == 61
+    assert len(data["courses"]) == 109
     assert len(data["professions"]) == 8
-    assert len(data["topics"]) == 8
+    assert len(data["topics"]) == 9
     assert len(data["presets"]) == 3
 
     preset_ids = {p["id"] for p in data["presets"]}
@@ -72,16 +72,16 @@ def test_plan_generate_rani_failed_linear_algebra(client: TestClient) -> None:
     assert data["status"] in {"optimal", "extended"}
     assert data["target_profession"]["id"] == "PROF_DS"
 
-    # Rani failed EF234103 (Aljabar Linear, odd term): must block EF234406 (Pembelajaran Mesin)
+    # Rani failed EF234103 (Aljabar Linier, odd term): must block EF234713 (Komputasi Kuantum)
     blocked_codes = {b["blocked_course_code"] for b in data["blocked_courses"]}
-    assert "EF234406" in blocked_codes
+    assert "EF234713" in blocked_codes
+    assert "EF234406" not in blocked_codes
 
-    # Verify EF234103 retake is scheduled strictly before EF234406
+    # Verify EF234103 retake is scheduled on an odd term and the blocked course is not scheduled
     active_plan = data["extended_plan"] or data["semesters"]
     sem_of = {c["code"]: s["semester"] for s in active_plan for c in s["courses"]}
     assert "EF234103" in sem_of
-    assert "EF234406" in sem_of
-    assert sem_of["EF234103"] < sem_of["EF234406"]
+    assert "EF234713" not in sem_of
     assert sem_of["EF234103"] % 2 == 1  # Odd term parity preserved
 
     # Every planned course must have non-empty explanation and provenance sources
@@ -159,9 +159,21 @@ def test_what_if_failure_cascade_and_diff(client: TestClient) -> None:
     )
     assert resp.status_code == 200
     data = resp.json()
-    # Failing Jaringan Komputer (EF234303) must block EF234502, EF234604, EF234605, EF234701
+    # Failing Jaringan Komputer (EF234303) must block its dependent electives
     blocked_codes = {b["blocked_course_code"] for b in data["blocked_courses"]}
-    assert {"EF234502", "EF234604", "EF234605", "EF234701"}.issubset(blocked_codes)
+    assert {
+        "EF234502",
+        "EF234506",
+        "EF234507",
+        "EF234508",
+        "EF234604",
+        "EF234606",
+        "EF234625",
+        "EF234703",
+        "EF234704",
+        "EF234715",
+        "EF234717",
+    }.issubset(blocked_codes)
     assert len(data["baseline_vs_revised_diff"]) >= 1
 
 
@@ -187,17 +199,17 @@ def test_readiness_compare_and_differentiation(client: TestClient) -> None:
 
 
 def test_topic_explore_and_course_graph(client: TestClient) -> None:
-    topic_resp = client.get("/api/v1/topics/AI/explore")
+    topic_resp = client.get("/api/v1/topics/ICV/explore")
     assert topic_resp.status_code == 200
     tdata = topic_resp.json()
-    assert tdata["topic"]["id"] == "AI"
+    assert tdata["topic"]["id"] == "ICV"
     assert len(tdata["courses"]) >= 5
     assert len(tdata["skills"]) >= 2
 
-    graph_resp = client.get("/api/v1/courses/EF234611/graph?profession_id=PROF_DS")
+    graph_resp = client.get("/api/v1/courses/EF234619/graph?profession_id=PROF_DS")
     assert graph_resp.status_code == 200
     gdata = graph_resp.json()
-    assert gdata["course_code"] == "EF234611"
+    assert gdata["course_code"] == "EF234619"
     node_types = {n["node_type"] for n in gdata["nodes"]}
     assert {"target_course", "prereq", "skill", "profession"}.issubset(node_types)
     assert all(e["provenance"] for e in gdata["edges"])

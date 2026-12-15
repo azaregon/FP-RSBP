@@ -20,7 +20,7 @@ OVERRIDES = {
 EXTRA = [
     ("SK36", "professional_communication", "communication", "GENERAL"),
     ("SK37", "professional_ethics", "ICT code of ethics", "GENERAL"),
-    ("SK38", "project_management", "ICT project management", "SOFT"),
+    ("SK38", "project_management", "ICT project management", "SE"),
 ]
 
 for item in raw:

@@ -20,10 +20,10 @@ interface WhatIfSimulatorProps {
 }
 
 const QUICK_BOTTLENECKS = [
-  { code: 'EF234103', label: 'Aljabar Linear' },
+  { code: 'EF234103', label: 'Aljabar Linier' },
   { code: 'EF234303', label: 'Jaringan Komputer' },
   { code: 'EF234406', label: 'Pembelajaran Mesin' },
-  { code: 'EF234615', label: 'Kerja Praktik' },
+  { code: 'EF234603', label: 'Kerja Praktik' },
 ];
 
 export function WhatIfSimulator({

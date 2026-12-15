@@ -34,7 +34,7 @@ export function TopicExplorer({
   passThreshold,
   onInspectCourse,
 }: TopicExplorerProps) {
-  const [selectedTopicId, setSelectedTopicId] = useState<string>(catalog.topics[0]?.id ?? 'AI');
+  const [selectedTopicId, setSelectedTopicId] = useState<string>(catalog.topics[0]?.id ?? 'ICV');
   const [data, setData] = useState<TopicExploreResponse | null>(null);
   const [loading, setLoading] = useState(false);
 

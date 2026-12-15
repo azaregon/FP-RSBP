@@ -59,12 +59,24 @@ def main() -> None:
             },
         ).json()
 
+        course_name_by_code = {c["code"]: c["name"] for c in catalog["courses"]}
+        rani_failed = [t for t in rani["transcript"] if t.get("status") == "FAILED"]
+        rani_passed = [t for t in rani["transcript"] if t.get("status") != "FAILED"]
+        rani_passed_txt = ", ".join(
+            f"{t['course_code']} {course_name_by_code.get(t['course_code'], '')} ({t['grade']})"
+            for t in rani_passed
+        )
+        rani_failed_txt = ", ".join(
+            f"{t['course_code']} {course_name_by_code.get(t['course_code'], '')} ({t['grade']})"
+            for t in rani_failed
+        )
+
         lines.extend([
-            "## Case Study 1 — Rani (Semester 3 · Target: Data Scientist · Failed `EF234103 Aljabar Linear`)",
+            "## Case Study 1 — Rani (Semester 3 · Target: Data Scientist · Failed `EF234103 Aljabar Linier`)",
             "",
             "### 1. Input",
             f"- **Current semester:** `3` | **Target:** `Data Scientist (PROF_DS)` | **Max SKS:** `24` | **Term parity:** `Ganjil/Genap enforced`",
-            f"- **Transcript:** `{len(rani['transcript'])}` courses — passed 8 courses (`EF234101 A`, `KM234101 AB`, `KM234201 B`, `EF234201 A`, `EF234305 AB`, `EF234402 A`, `EF234404 AB`, `EF234306 B`) and **failed `EF234103 Aljabar Linear (E)`**.",
+            f"- **Transcript:** `{len(rani['transcript'])}` courses — passed {len(rani_passed)} courses ({rani_passed_txt}) and **failed `{rani_failed_txt}`**.",
             "",
             "### 2. Symbolic Processing Trace",
             f"- **Provider:** `{c1['reasoning_trace']['provider']}`",
@@ -97,11 +109,11 @@ def main() -> None:
             lines.append(f"| Sem {sem['semester']} | {sem['term_label']} | {sem['sks_used']}/{sem['sks_cap']} | {c_list} |")
 
         ml_exp = c1["explanations"].get("EF234406", {})
-        ds_exp = c1["explanations"].get("EF234511", {})
+        ds_exp = c1["explanations"].get("EF234518", {})
         lines.extend([
             "",
             f"- **Explanation (`EF234406 Pembelajaran Mesin`):** {ml_exp.get('summary', '')}",
-            f"- **Explanation (`EF234511 Ilmu Data`):** {ds_exp.get('summary', '')}",
+            f"- **Explanation (`EF234518 Penambangan Data`):** {ds_exp.get('summary', '')}",
             "",
             "---",
             "",
@@ -135,7 +147,7 @@ def main() -> None:
             f"- **Mastered skills (`has_skill`, >= B):** {', '.join(s['display_name'] for s in c2['skill_summary']['mastered'])}",
             f"- **Weak/reviewable skills (`weak_skill`, C–BC):** {', '.join(s['display_name'] + ' (' + s['grade'] + ')' for s in c2['skill_summary']['weak'])}",
             f"- **No forced retake:** `EF234101` in schedule = `{ 'EF234101' in sem_map2 }`; `EF234201` in schedule = `{ 'EF234201' in sem_map2 }`",
-            f"- **Downstream unlocked:** `EF234302 Pemrograman Berorientasi Objek` scheduled in `Semester {sem_map2.get('EF234302')}` and `EF234306 Konsep Kecerdasan Artifisial` in `Semester {sem_map2.get('EF234306')}`.",
+            f"- **Downstream unlocked:** `EF234302 {course_name_by_code.get('EF234302', '')}` scheduled in `Semester {sem_map2.get('EF234302')}` and `EK234201 {course_name_by_code.get('EK234201', '')}` in `Semester {sem_map2.get('EK234201')}`.",
             "",
             "---",
             "",
@@ -154,11 +166,15 @@ def main() -> None:
                 "simulated_failures": [{"course_code": "EF234303", "mode": "fail"}],
             },
         ).json()
+        budi_passed_txt = ", ".join(
+            f"`{t['course_code']} {course_name_by_code.get(t['course_code'], '')}`"
+            for t in budi["transcript"]
+        )
         lines.extend([
             "## Case Study 3 — What-If Failure Cascade (Budi · Cybersecurity Analyst · Simulated Fail `EF234303 Jaringan Komputer`)",
             "",
             "### 1. Input",
-            "- **Baseline persona:** `Budi (Sem 4, PROF_CS)` — passed `EF234101`, `EF234102`, `EF234201`, `EF234202`, `EF234303`.",
+            f"- **Baseline persona:** `Budi (Sem 4, PROF_CS)` — passed {budi_passed_txt}.",
             "- **What-If event:** `EF234303 Jaringan Komputer` toggled to `fail`.",
             "",
             "### 2. Processing & Output",

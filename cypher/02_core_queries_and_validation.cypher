@@ -127,9 +127,9 @@ ORDER BY chain_depth, blocked_code;
 
 // ----------------------------------------------------------------------------
 // Q6. Semantic Topic Hierarchy Traversal (IS_A + PART_OF + COVERS)
-// Params: $topic_id (e.g., 'AI')
+// Params: $topic_id (e.g., 'ICV')
 // ----------------------------------------------------------------------------
-MATCH (root:Topic {id: coalesce($topic_id, 'AI')})
+MATCH (root:Topic {id: coalesce($topic_id, 'ICV')})
 OPTIONAL MATCH (sub:Topic)-[:IS_A*0..]->(root)
 WITH root, collect(DISTINCT sub) + [root] AS topic_group
 UNWIND topic_group AS t

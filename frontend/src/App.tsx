@@ -64,7 +64,7 @@ export default function App() {
   const [transcriptMap, setTranscriptMap] = useState<Record<string, GradeOrIP>>({});
   const [goalMode, setGoalMode] = useState<'profession' | 'topic'>('profession');
   const [targetProfession, setTargetProfession] = useState<string>('PROF_DS');
-  const [targetTopic, setTargetTopic] = useState<string>('AI');
+  const [targetTopic, setTargetTopic] = useState<string>('ICV');
   const [semesterCaps, setSemesterCaps] = useState<Record<number, number>>({});
   const [defaultMaxSks, setDefaultMaxSks] = useState<number>(24);
   const [options, setOptions] = useState<PlanOptions>(DEFAULT_OPTIONS);

@@ -437,7 +437,7 @@ class CatalogRepository:
         preset_meta: dict[str, tuple[str, str]] = {
             "STU_RANI": (
                 "PROF_DS",
-                "Sem 3 student targeting Data Scientist — failed Aljabar Linear (E), blocking Pembelajaran Mesin & DS electives.",
+                "Sem 3 student targeting Data Scientist — failed Aljabar Linier (E), blocking Komputasi Kuantum via its retake chain.",
             ),
             "STU_BUDI": (
                 "PROF_CS",

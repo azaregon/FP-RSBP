@@ -1,7 +1,7 @@
 # Bab 2 — Perancangan Ontologi OWL 2 dan Validasi Konsistensi SPARQL
 
 ## 2.1 Alasan Menggabungkan TBox dan ABox dalam Satu Berkas Ontologi
-Ontologi `v2/ontology/study_path.owl` (RDF/XML untuk Protégé) dan `v2/ontology/study_path.ttl` (Turtle) menggabungkan **TBox** (*Terminological Box*: kelas, properti, domain/range, disjointness, dan restriksi OWL) serta **ABox** (*Assertional Box*: 161 individu konkret dari Kurikulum ITS 2023, ESCO v1.2.1, Topik, dan Profesi) dalam satu berkas. Alasan arsitekturalnya:
+Ontologi `v2/ontology/study_path.owl` (RDF/XML untuk Protégé) dan `v2/ontology/study_path.ttl` (Turtle) menggabungkan **TBox** (*Terminological Box*: kelas, properti, domain/range, disjointness, dan restriksi OWL) serta **ABox** (*Assertional Box*: 159 individu konkret dari Kurikulum ITS 2023, ESCO v1.2.1, Topik, dan Profesi) dalam satu berkas. Alasan arsitekturalnya:
 1. **Validasi End-to-End dalam Satu Siklus**: Reasoner OWL maupun kueri SPARQL dapat langsung memeriksa apakah data faktual (ABox) mematuhi seluruh batasan skema (TBox) tanpa perlu proses *merge* manual di Protégé.
 2. **Pemisahan Jelas antara Pengetahuan Kurikulum Statis dan Data Transaksional**: Sesuai batasan desain, entitas transaksional/input-output (`Student`, `Transcript`, `JobPosting`) **tidak dimasukkan** ke dalam ontologi OWL dan tetap dikelola di Neo4j. Dengan demikian, ABox OWL tetap ringkas, stabil, dan merepresentasikan pengetahuan domain yang bersifat kurikuler-okupasional.
 3. **Kemudahan Pemeriksaan di Protégé**: Dosen/penguji cukup membuka satu berkas `study_path.owl` di Protégé untuk melihat struktur kelas sekaligus contoh individu dan relasi inferensinya.
@@ -19,7 +19,7 @@ Ontologi `v2/ontology/study_path.owl` (RDF/XML untuk Protégé) dan `v2/ontology
 - **Aksioma Restriksi Kelas**:
   - `Course rdfs:subClassOf (covers some Topic)` dan `(teachesSkill some Skill)`.
   - `Skill rdfs:subClassOf (partOf exactly 1 Topic)`.
-- **Statistik ABox**: **1.634 triple RDF**, **161 individu** (111 `Course`, 38 `Skill`, 9 `Topic`, 3 `Profession`).
+- **Statistik ABox**: **1.644 triple RDF**, **159 individu** (109 `Course` yang terdiri dari 49 `CoreCourse` dan 60 `Elective`, 38 `Skill`, 9 `Topic`, 3 `Profession`).
 
 ---
 

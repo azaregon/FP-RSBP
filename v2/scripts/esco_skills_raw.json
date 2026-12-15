@@ -5,7 +5,7 @@
     "pref_label": "Python (computer programming)",
     "alt_labels": "Python3000; Python prog; Python2; Python 3k; Py3K",
     "esco_uri": "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d",
-    "topic_id": "ALGO"
+    "topic_id": "AP"
   },
   {
     "id": "SK02",
@@ -13,7 +13,7 @@
     "pref_label": "algorithms",
     "alt_labels": "formulae; formulas; algorithmic; algorithm",
     "esco_uri": "http://data.europa.eu/esco/skill/54924a2c-daca-40d3-9716-4b38ceb04f38",
-    "topic_id": "ALGO"
+    "topic_id": "AP"
   },
   {
     "id": "SK03",
@@ -21,7 +21,7 @@
     "pref_label": "algebra",
     "alt_labels": "the study of mathematical symbols; the study of mathematical symbols and their manipulation",
     "esco_uri": "http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2",
-    "topic_id": "MATH"
+    "topic_id": "AMC"
   },
   {
     "id": "SK04",
@@ -29,7 +29,7 @@
     "pref_label": "statistics",
     "alt_labels": "use of statistics in performance of work; data analysis; data; stats; use of data",
     "esco_uri": "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833",
-    "topic_id": "MATH"
+    "topic_id": "AMC"
   },
   {
     "id": "SK05",
@@ -37,7 +37,7 @@
     "pref_label": "SQL",
     "alt_labels": "Informix 4GL/SQL; SEQUEL; Subquery",
     "esco_uri": "http://data.europa.eu/esco/skill/598de5b0-5b58-4ea7-8058-a4bc4d18c742",
-    "topic_id": "DATA"
+    "topic_id": "IIM"
   },
   {
     "id": "SK06",
@@ -45,7 +45,7 @@
     "pref_label": "machine learning",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43",
-    "topic_id": "AI"
+    "topic_id": "ICV"
   },
   {
     "id": "SK07",
@@ -53,7 +53,7 @@
     "pref_label": "deep learning",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080",
-    "topic_id": "AI"
+    "topic_id": "ICV"
   },
   {
     "id": "SK08",
@@ -61,7 +61,7 @@
     "pref_label": "data mining",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/25f0ea33-b4a2-4f31-b7b4-7d20e827b180",
-    "topic_id": "DATA"
+    "topic_id": "ICV"
   },
   {
     "id": "SK09",
@@ -69,7 +69,7 @@
     "pref_label": "analyse big data",
     "alt_labels": "investigate big data; test big data; analysing big data; scrutinise big data; search big data",
     "esco_uri": "http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5",
-    "topic_id": "DATA"
+    "topic_id": "IIM"
   },
   {
     "id": "SK10",
@@ -77,7 +77,7 @@
     "pref_label": "mining engineering",
     "alt_labels": "engineering in mining; techniques for mining; mining knowledge; knowledge of mining; mine engineering",
     "esco_uri": "http://data.europa.eu/esco/skill/5eeac647-dc4b-496d-b109-c90b58006021",
-    "topic_id": "AI"
+    "topic_id": "ICV"
   },
   {
     "id": "SK11",
@@ -85,7 +85,7 @@
     "pref_label": "computer technology",
     "alt_labels": "technology in computer networks; technology in computers; information technology; technology in computing; technology of computers",
     "esco_uri": "http://data.europa.eu/esco/skill/ddc3119d-1d6e-4324-9125-a3380d299ac5",
-    "topic_id": "NETSEC"
+    "topic_id": "NETICS"
   },
   {
     "id": "SK12",
@@ -93,7 +93,7 @@
     "pref_label": "operating systems",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/f9a6f35b-01a7-40c9-8b61-b6ee46f97272",
-    "topic_id": "ARCH"
+    "topic_id": "NETICS"
   },
   {
     "id": "SK13",
@@ -101,7 +101,7 @@
     "pref_label": "cyber security",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44",
-    "topic_id": "NETSEC"
+    "topic_id": "NETICS"
   },
   {
     "id": "SK14",
@@ -109,7 +109,7 @@
     "pref_label": "implement a firewall",
     "alt_labels": "install a firewall; installing a network security firewall; installing a firewall; network firewall implementing; firewall implementing",
     "esco_uri": "http://data.europa.eu/esco/skill/e5b5053e-0ef6-4c4e-a3f2-42f955f4322c",
-    "topic_id": "NETSEC"
+    "topic_id": "NETICS"
   },
   {
     "id": "SK15",
@@ -117,7 +117,7 @@
     "pref_label": "web application security threats",
     "alt_labels": "open web application security project; OWASP",
     "esco_uri": "http://data.europa.eu/esco/skill/902fb91c-3113-4004-9b4f-79aa86b638b7",
-    "topic_id": "NETSEC"
+    "topic_id": "NETICS"
   },
   {
     "id": "SK16",
@@ -125,7 +125,7 @@
     "pref_label": "Maltego",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/024037ca-96a9-4cb8-ba86-2cd5a209c90a",
-    "topic_id": "NETSEC"
+    "topic_id": "NCC"
   },
   {
     "id": "SK17",
@@ -133,7 +133,7 @@
     "pref_label": "use markup languages",
     "alt_labels": "use HTML; use XHTML; use mark-up languages",
     "esco_uri": "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26",
-    "topic_id": "SOFT"
+    "topic_id": "AP"
   },
   {
     "id": "SK18",
@@ -141,7 +141,7 @@
     "pref_label": "web programming",
     "alt_labels": "markup programming",
     "esco_uri": "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28",
-    "topic_id": "SOFT"
+    "topic_id": "AP"
   },
   {
     "id": "SK19",
@@ -149,7 +149,7 @@
     "pref_label": "use object-oriented programming",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d",
-    "topic_id": "SOFT"
+    "topic_id": "AP"
   },
   {
     "id": "SK20",
@@ -157,7 +157,7 @@
     "pref_label": "software architecture models",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/2450c3b3-e78e-435b-b84d-e05d984e71dc",
-    "topic_id": "SOFT"
+    "topic_id": "SE"
   },
   {
     "id": "SK21",
@@ -165,7 +165,7 @@
     "pref_label": "usability engineering",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/95ee5e38-5c1e-4cd2-a21d-6921390025a9",
-    "topic_id": "SOFT"
+    "topic_id": "GIGA"
   },
   {
     "id": "SK22",
@@ -173,7 +173,7 @@
     "pref_label": "Smalltalk (computer programming)",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/42ed3bfb-1a01-4c8b-9758-fc6438865734",
-    "topic_id": "ALGO"
+    "topic_id": "AP"
   },
   {
     "id": "SK23",
@@ -181,7 +181,7 @@
     "pref_label": "cloud technologies",
     "alt_labels": "cloud computing",
     "esco_uri": "http://data.europa.eu/esco/skill/bd14968e-e409-45af-b362-3495ed7b10e0",
-    "topic_id": "ARCH"
+    "topic_id": "NCC"
   },
   {
     "id": "SK24",
@@ -189,7 +189,7 @@
     "pref_label": "use e-health and mobile health technologies",
     "alt_labels": "use mobile and e-health; use mobile health applications; use mobile health technologies; promote e-health and mobile health; use electronic health applications and technologies",
     "esco_uri": "http://data.europa.eu/esco/skill/16636767-c215-4cf0-b126-e144fea20926",
-    "topic_id": "SOFT"
+    "topic_id": "AP"
   },
   {
     "id": "SK25",
@@ -197,7 +197,7 @@
     "pref_label": "computer vision",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/7b0d5000-00da-4864-b776-6de49a87a669",
-    "topic_id": "AI"
+    "topic_id": "ICV"
   },
   {
     "id": "SK26",
@@ -205,7 +205,7 @@
     "pref_label": "natural language processing",
     "alt_labels": "NLP",
     "esco_uri": "http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a",
-    "topic_id": "AI"
+    "topic_id": "ICV"
   },
   {
     "id": "SK27",
@@ -213,7 +213,7 @@
     "pref_label": "3D modelling",
     "alt_labels": "3D rendering; 3D designing; three-dimensional modelling; 3D graphics; 3D representation",
     "esco_uri": "http://data.europa.eu/esco/skill/97965983-0da4-4902-9daf-d5cd2693ef73",
-    "topic_id": "GAME"
+    "topic_id": "GIGA"
   },
   {
     "id": "SK28",
@@ -221,7 +221,7 @@
     "pref_label": "develop gambling games",
     "alt_labels": "develop lottery games; develop games to gamble; develop games for gambling; develop betting games",
     "esco_uri": "http://data.europa.eu/esco/skill/0d7826c4-6060-4161-803c-152edf1d9730",
-    "topic_id": "GAME"
+    "topic_id": "GIGA"
   },
   {
     "id": "SK29",
@@ -229,7 +229,7 @@
     "pref_label": "Internet of Things",
     "alt_labels": "Pervasive systems; Ubiquitous computing; smart devices; Information appliances; IoT",
     "esco_uri": "http://data.europa.eu/esco/skill/f049d050-12da-4e40-813a-2b5eb6df6b51",
-    "topic_id": "ARCH"
+    "topic_id": "NETICS"
   },
   {
     "id": "SK30",
@@ -237,7 +237,7 @@
     "pref_label": "provide software testing documentation",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/78a74fd1-efc6-49dc-adb1-1b0fbe35c22c",
-    "topic_id": "SOFT"
+    "topic_id": "SE"
   },
   {
     "id": "SK31",
@@ -245,7 +245,7 @@
     "pref_label": "rail construction engineering",
     "alt_labels": "specialist rail construction engineering; engineering for the construction of railways; railway construction engineering; specialist railroad construction engineering; construction engineering for railways",
     "esco_uri": "http://data.europa.eu/esco/skill/0f040ee7-075c-4986-9a6c-d20f846d69d6",
-    "topic_id": "SOFT"
+    "topic_id": "SE"
   },
   {
     "id": "SK32",
@@ -253,7 +253,7 @@
     "pref_label": "computer simulation",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f",
-    "topic_id": "MATH"
+    "topic_id": "AMC"
   },
   {
     "id": "SK33",
@@ -261,7 +261,7 @@
     "pref_label": "distributed computing",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/897b393f-e7e0-4248-a40d-d77119694e83",
-    "topic_id": "ARCH"
+    "topic_id": "NCC"
   },
   {
     "id": "SK34",
@@ -269,7 +269,7 @@
     "pref_label": "prepare financial auditing reports",
     "alt_labels": "make auditing financial reports ready; prepare reports on financial audits; write up auditing financial reports; preparing financial auditing reports; prepare auditing financial report",
     "esco_uri": "http://data.europa.eu/esco/skill/3e9b580d-811b-48df-a5d1-a7bdd26f901f",
-    "topic_id": "SOFT"
+    "topic_id": "IIM"
   },
   {
     "id": "SK35",
@@ -277,6 +277,6 @@
     "pref_label": "DevOps",
     "alt_labels": "",
     "esco_uri": "http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4",
-    "topic_id": "SOFT"
+    "topic_id": "SE"
   }
 ]
