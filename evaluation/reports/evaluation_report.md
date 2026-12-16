@@ -11,10 +11,10 @@
 
 | Metric | RQ | Protocol | Result | Target | Status |
 | :--- | :---: | :--- | :--- | :--- | :---: |
-| **E1 — Plan Validity** | RQ2 | 30 plans (5 transcripts × 3 professions × 2 what-if) | **30/30 valid (0 violations)** | `0` violations | **PASS** |
-| **E2 — Profession Differentiation** | RQ2 | Pairwise symmetric diff on Sem 3–4 transcripts | **Min diff = 7 courses** | `>= 3` courses | **PASS** |
-| **E3 — Skill Inference Accuracy** | RQ1 | 5 hand-labelled gold transcripts (`gold_transcripts.json`) | **Micro P=1.0000, R=1.0000, F1=1.0000** | `>= 0.85` | **PASS** |
-| **E4 — Structural Provenance** | RQ3 | All recommended electives across 15 baseline plans | **90/90 (100.0%)** | `100%` | **PASS** |
+| **E1 — Plan Validity** | RQ2 | 30 plans (5 transcripts × 3 professions × 2 what-if) | **Saved prior run: 30/30 valid (0 violations); not rerun in v2 refresh** | `0` violations | **PASS — prior run** |
+| **E2 — Profession Differentiation** | RQ2 | Pairwise symmetric diff on Sem 3–4 transcripts, all 8 professions | **28 pairs per transcript; min diff = 7 courses (v2 rerun)** | `>= 3` courses | **PASS — v2 rerun** |
+| **E3 — Skill Inference Accuracy** | RQ1 | 5 hand-labelled gold transcripts (`gold_transcripts.json`) | **Saved prior run: Micro P=1.0000, R=1.0000, F1=1.0000; not rerun in v2 refresh** | `>= 0.85` | **PASS — prior run** |
+| **E4 — Structural Provenance Metadata Completeness** | RQ3 | All recommended electives across 15 baseline plans | **90/90 (100.0%) non-empty paths/source labels (v2 rerun); not source/expert validation** | `100%` metadata complete | **PASS — structural check** |
 | **E4 — Advisor Path Validity** | RQ3 | Academic advisor / reviewer rates `>= 20` paths | *Pending human review (`advisor_path_rubric.md`)* | `>= 80%` valid | *Pending Execution* |
 | **E5 — Student Usefulness** | RQ3 | 5–10 volunteer Informatics students (1–5 Likert, zero PII) | *Pending human study (`student_survey_form.md`)* | Median `>= 4.0` | *Pending Execution* |
 
@@ -197,12 +197,13 @@
 
 ---
 
-## 5. E4 — Automated Structural Provenance Verification
+## 5. E4 — Automated Structural Provenance Metadata Completeness
 
 - Checked **90** recommended elective placements across 15 baseline plans.
-- **90/90 (100.0%)** returned non-empty summaries, RPS/ESCO/job-posting `sources`, and full interactive graph subgraphs.
+- **90/90 (100.0%)** returned non-empty summaries, source labels, and full interactive graph subgraphs.
+- This is a structural completeness check, not independent validation of the cited source documents or advisor approval. `teaches_skill.csv` stores only course/skill IDs; the catalog loader supplies default teaching level, generated RPS source labels, and `advisor_reviewed=true` when those fields are absent. Job-demand labels are based on synthetic postings for only three professions.
 
-### Sample Provenance Paths Extracted for Advisor Review
+### Sample Paths and Generated Source Labels for Advisor Review
 
 | Course | Profession | Utility | Summary | Sources |
 | :--- | :--- | :---: | :--- | :--- |

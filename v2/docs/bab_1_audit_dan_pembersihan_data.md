@@ -41,7 +41,7 @@ Seluruh **38 skill** pada `skills.csv` telah dipetakan ke **URI UUID resmi ESCO 
 - `esco_uri` (URI `http://data.europa.eu/esco/skill/<uuid>`)
 - `topic_id` valid (relasi `PART_OF` ke salah satu dari 9 topik)
 
-Seluruh **109 mata kuliah** memiliki minimal 1 skill pada `teaches_skill.csv` (**121 relasi**) dan tepat 1 topik pada `course_topics.csv` (**109 relasi**). Relasi `required_for.csv` pada dataset akar memuat **78 relasi** untuk **8 profesi** (`PROF_DS`, `PROF_CS`, `PROF_WD`, `PROF_AI`, `PROF_NC`, `PROF_ME`, `PROF_IT`, `PROF_SM`), sedangkan `v2/import/required_for.csv` memuat **32 relasi** untuk **3 profesi** (`PROF_DS`, `PROF_CS`, `PROF_WD`).
+Seluruh **109 mata kuliah** memiliki minimal 1 skill pada `teaches_skill.csv` (**121 relasi**) dan tepat 1 topik pada `course_topics.csv` (**109 relasi**). Dataset akar dan `v2/import/required_for.csv` masing-masing memuat **78 relasi** untuk **8 profesi** (`PROF_DS`, `PROF_CS`, `PROF_WD`, `PROF_AI`, `PROF_NC`, `PROF_ME`, `PROF_IT`, `PROF_SM`). Pada v2, 30 lowongan sintetis tetap hanya mencakup tiga profesi (`PROF_DS`, `PROF_CS`, `PROF_WD`); cakupan lowongan ini berbeda dari cakupan pemetaan skill-profesi.
 
 ---
 
@@ -61,4 +61,4 @@ Skrip Cypher dataset akar telah diregenerasi dari `import/*.csv` agar sinkron de
 2. `cypher/01_schema_and_import.cypher` diperbarui untuk memuat kolom `min_semester`/`min_credits` serta `pref_label`/`alt_labels`; `cypher/02_core_queries_and_validation.cypher` menggunakan topik default `ICV`.
 3. `cypher/03_prerequisites_commented.cypher` memuat 49 relasi prasyarat sesuai Peta Studi final.
 4. `cypher/04_covers_ef234602_604.cypher` (5 baris) berisi patch pemetaan topik `GIGA`/`GENERAL`/`NCC`, sementara pada `v2/` seluruh relasi `COVERS` sudah tercakup otomatis melalui `v2/import/course_topics.csv` pada `LOAD CSV` di `v2/cypher/01_schema_and_import.cypher`.
-5. Perbedaan dataset akar dan v2: dataset akar memuat 8 profesi dan 78 relasi `REQUIRED_FOR`, sedangkan v2 berfokus pada 3 profesi (`32` relasi `REQUIRED_FOR`) dan menambahkan 30 `:JobPosting` beserta 180 `REQUIRES_SKILL` dan 30 `FOR_PROFESSION`.
+5. Perbedaan dataset akar dan v2: kedua dataset memuat 8 profesi dan 78 relasi `REQUIRED_FOR`; v2 menambahkan 30 `:JobPosting` untuk tiga profesi, beserta 180 `REQUIRES_SKILL` dan 30 `FOR_PROFESSION`.
