@@ -84,7 +84,13 @@ docker compose up --build
 - **FastAPI OpenAPI Docs:** http://localhost:8000/docs
 - **Neo4j Browser:** http://localhost:7474 (`neo4j` / `studypath123`)
 
-To seed Neo4j from the latest dataset, copy `v2/import/*.csv` into the Neo4j import directory and run `v2/cypher/01_schema_and_import.cypher` in Neo4j Browser.
+The Compose stack mounts `v2/import/` into Neo4j's import directory and `v2/cypher/` at `/cypher`; no CSV copy is needed. From the repository root, seed the graph with:
+
+```powershell
+docker compose exec neo4j cypher-shell -u neo4j -p studypath123 -f /cypher/01_schema_and_import.cypher
+```
+
+The backend uses its in-memory graph fallback by default; to use the seeded Neo4j graph, set `NEO4J_ENABLED=true` in `.env` and recreate the backend container after seeding.
 
 ### Option B: Local Development (Windows PowerShell / Linux / macOS)
 
@@ -124,7 +130,7 @@ Open **http://localhost:5173** (Vite automatically proxies `/api/*` to `http://1
 ### Layer 2 Live Hybrid Reasoning Engine (`REASONING_MODE=live`)
 
 By default, the backend runs in **`REASONING_MODE=live`** using `backend/app/reasoning/engine.py` (`HybridReasoningEngine`):
-- **Cypher Q1–Q6 & GDS (`cypher/02_core_queries_and_validation.cypher`, `neo4j_client.py`):** Runs live against Neo4j Bolt + GDS when `NEO4J_ENABLED=true`, with automatic in-memory DAG fallback when offline.
+- **Cypher Q1–Q6 & GDS (`v2/cypher/02_core_queries_and_validation.cypher`, `neo4j_client.py`):** Runs against Neo4j Bolt when `NEO4J_ENABLED=true` and the graph is seeded, with automatic in-memory DAG fallback otherwise.
 - **SymPy CNF (`prereq_cnf.py`):** Normalizes compound boolean prerequisite expressions (`A & (B | C)`) via `sympy.logic.boolalg.to_cnf`.
 - **SWI-Prolog (`rules.pl`, `prolog_engine.py`):** Runs native `swipl` subprocess JSON inference when SWI-Prolog is installed (bundled automatically in `backend/Dockerfile`), with an exact Horn-clause fallback on hosts without `swipl`.
 - **Z3 MaxSMT + Unsat Core (`planner_z3.py`):** Packs semesters under CNF prerequisites, Ganjil/Genap parity, and SKS caps, extracts genuine minimal `unsat_core()` diagnostics on UNSAT, and falls back to `planner_greedy.py` on timeout (`5000ms`) or when `planner_engine="greedy"`.

@@ -11,8 +11,8 @@ services:
       NEO4J_dbms_security_procedures_unrestricted: gds.*
       NEO4J_dbms_security_procedures_allowlist: gds.*
     volumes:
-      - ./import:/var/lib/neo4j/import:ro
-      - ./cypher:/cypher:ro
+      - ./v2/import:/var/lib/neo4j/import:ro
+      - ./v2/cypher:/cypher:ro
       - neo4j_data:/data
     healthcheck:
       test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7474 || exit 1"]
