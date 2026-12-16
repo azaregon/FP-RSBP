@@ -11,9 +11,9 @@
 
 | Member | NRP | Layer | Responsibilities |
 | :--- | :--- | :--- | :--- |
-| **Ananda Aryasatya Z.A.** | `5025241142` | **Layer 1: Knowledge Base & Ontology** | Curriculum CSVs (`import/*.csv`), ESCO/RPS/Job provenance, Protégé `.owl`, SPARQL checks, `cypher/00–04` |
-| **Bara Semangat R.** | `5025241144` | **Layer 2: Hybrid Reasoning Engine** | Cypher Q1–Q6 + Neo4j GDS, SWI-Prolog inference rules, SymPy CNF parser, Z3 MaxSMT semester packer + unsat core (`LiveReasoningProvider`) |
-| **Adrian Afzal Zaidana** | `5025241151` | **Layer 3: API, Demo UI & Evaluation** | Shared JSON contract (`schemas.py`), FastAPI backend + `MockReasoningProvider`, 5-screen React + Vite Demo UI, Docker Compose, E1–E5 Evaluation Suite |
+| **Ananda Aryasatya Z.A.** | `5025241142` | **Layer 1 Lead Builder & Knowledge Source Owner** | Develops the knowledge base and ontology, including curriculum/ESCO/RPS data acquisition and cleaning, CSV sources, Protégé `.owl` artifacts, SPARQL validation, and Neo4j import seeds. Collaborates with Adrian on reasoning integration with the knowledge graph. |
+| **Adrian Afzal Zaidana** | `5025241151` | **Layer 2–3 Lead Builder** | Collaborates with Ananda on the Cypher/GDS, SWI-Prolog, SymPy CNF, Z3, and greedy reasoning components. Develops the FastAPI backend, shared JSON contract, web interface, Docker configuration, and evaluation tooling. |
+| **Bara Semangat R.** | `5025241144` | **Project Controller, Validator & Refiner** | Controls scope and cross-layer consistency, validates the reasoning system and results, refines the methodology and implementation, executes the full evaluation suite, and produces the final report, presentation materials, and repository guidance. |
 
 ---
 
@@ -27,13 +27,13 @@ FP-RSBP/
 │   ├── app/
 │   │   ├── main.py                   # FastAPI entrypoint
 │   │   ├── config.py                 # Environment settings (REASONING_MODE=mock|live)
-│   │   ├── models/schemas.py         # Locked Pydantic v2 JSON API contract (Bara <-> Adrian)
+│   │   ├── models/schemas.py         # Locked Pydantic v2 JSON API contract (Ananda <-> Adrian)
 │   │   ├── repositories/catalog.py   # Live CSV graph loader with backward-compatible safe defaults
 │   │   ├── providers/
 │   │   │   ├── base.py               # ReasoningProvider Protocol
 │   │   │   ├── mock_provider.py      # Deterministic mock provider (REASONING_MODE=mock)
 │   │   │   └── live_provider.py      # Live adapter delegating to Layer 2 HybridReasoningEngine
-│   │   ├── reasoning/                # Layer 2 Hybrid Reasoning Engine (Bara)
+│   │   ├── reasoning/                # Layer 2 Hybrid Reasoning Engine (Ananda + Adrian)
 │   │   │   ├── engine.py             # HybridReasoningEngine orchestrator
 │   │   │   ├── neo4j_client.py       # Cypher Q1-Q6 & Neo4j GDS client (with DAG fallback)
 │   │   │   ├── prereq_cnf.py         # SymPy boolean prerequisite CNF normalizer

@@ -5,9 +5,9 @@
 > **Department:** Department of Informatics, Institut Teknologi Sepuluh Nopember (ITS)
 > **Repository:** [`https://github.com/azaregon/FP-RSBP`](https://github.com/azaregon/FP-RSBP)
 > **Team Members:**
-> - **Ananda Aryasatya Z. A.** (`5025241142`) — Layer 1: Knowledge Acquisition, OWL Ontology, SPARQL Validation & Neo4j Knowledge Base
-> - **Bara Semangat R.** (`5025241144`) — Layer 2: Hybrid Reasoning Engine (Cypher/GDS, SymPy CNF, SWI-Prolog FOL, Z3 MaxSMT & Greedy Fallback)
-> - **Adrian Afzal Zaidana** (`5025241151`) — Layer 3: Shared API Contract, FastAPI Backend, Interactive Web UI, Docker Packaging & E1–E5 Evaluation Suite
+> - **Ananda Aryasatya Z. A.** (`5025241142`) — Layer 1 Lead Builder: Knowledge Acquisition, OWL Ontology, SPARQL Validation & Neo4j Knowledge Base
+> - **Adrian Afzal Zaidana** (`5025241151`) — Layer 2–3 Lead Builder: Hybrid Reasoning, Shared API Contract, FastAPI Backend, Interactive Web UI & Docker Packaging
+> - **Bara Semangat R.** (`5025241144`) — Project Controller, Validator & Refiner: Cross-Layer Quality Control, Evaluation Execution, Report, Presentation & Repository Documentation
 
 ---
 

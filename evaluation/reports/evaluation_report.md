@@ -1,7 +1,8 @@
 # Study Path Planner — Automated Evaluation Report (E1–E4)
 
 > **Generated:** 2026-12-15 16:13 UTC
-> **Owner:** Adrian Afzal Zaidana (`5025241151`) — Layer 3: API, UI & Evaluation
+> **Evaluation Owner:** Bara Semangat R. (`5025241144`) — Test Execution, Metric Validation & Result Refinement
+> **Implementation Owner:** Adrian Afzal Zaidana (`5025241151`) — Evaluation Tooling, API & UI
 > **Dataset Baseline:** `azaregon/FP-RSBP/import/*.csv` (109 ITS Informatics courses, 9 topics, 38 ESCO skills, 8 professions)
 
 ## 1. Executive Summary
