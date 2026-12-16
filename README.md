@@ -11,7 +11,7 @@
 
 | Member | NRP | Layer | Responsibilities |
 | :--- | :--- | :--- | :--- |
-| **Ananda Aryasatya Z. A.** | `5025241142` | **Layer 1: Knowledge Base & Ontology** | Curriculum CSVs (`import/*.csv`), ESCO/RPS/Job provenance, Protégé `.owl`, SPARQL checks, `cypher/00–04` |
+| **Ananda Aryasatya Z.A.** | `5025241142` | **Layer 1: Knowledge Base & Ontology** | Curriculum CSVs (`import/*.csv`), ESCO/RPS/Job provenance, Protégé `.owl`, SPARQL checks, `cypher/00–04` |
 | **Bara Semangat R.** | `5025241144` | **Layer 2: Hybrid Reasoning Engine** | Cypher Q1–Q6 + Neo4j GDS, SWI-Prolog inference rules, SymPy CNF parser, Z3 MaxSMT semester packer + unsat core (`LiveReasoningProvider`) |
 | **Adrian Afzal Zaidana** | `5025241151` | **Layer 3: API, Demo UI & Evaluation** | Shared JSON contract (`schemas.py`), FastAPI backend + `MockReasoningProvider`, 5-screen React + Vite Demo UI, Docker Compose, E1–E5 Evaluation Suite |
 
@@ -62,6 +62,7 @@ FP-RSBP/
 │   ├── advisor_path_rubric.md        # E4: 20-path advisor evaluation template
 │   └── student_survey_form.md        # E5: Zero-PII volunteer student Likert survey
 ├── docs/
+│   ├── FINAL_PROJECT_GUIDELINES.md   # Final Project guidelines
 │   └── FINAL_PROJECT_REPORT.md       # Complete 5-component Final Project Report
 ├── v2/                               # Enriched KB (109 courses, 38 ESCO UUIDs, 30 synthetic jobs, OWL 2 + 7/7 SPARQL)
 └── docker-compose.yml                # Neo4j (+ GDS), FastAPI backend, React Nginx frontend
