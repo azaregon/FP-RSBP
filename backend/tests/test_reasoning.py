@@ -67,7 +67,7 @@ def test_prolog_fol_rules_and_disjunctive_cnf(catalog: CatalogRepository) -> Non
     assert "SK02" in res.weak_skill  # Flagged weak, NOT blocking
     assert "EF234302" in res.eligible_courses  # Unlocked by EF234201 (C >= pass_threshold)
     assert "SK03" in res.skill_gaps  # Failed EF234103
-    assert ("EF234103", "EF234713") in res.blocked_pairs  # Blocked Komputasi Kuantum
+    assert ("EF234103", "EF234204") in res.blocked_pairs  # Blocked Komputasi Numerik
 
 
 def test_neo4j_client_analytics_and_q1_closure(catalog: CatalogRepository) -> None:
@@ -75,7 +75,7 @@ def test_neo4j_client_analytics_and_q1_closure(catalog: CatalogRepository) -> No
     snap = client.get_analytics()
     assert snap.earliest_semester["EF234101"] == 1
     assert snap.earliest_semester["EF234201"] >= 2
-    assert snap.downstream_counts["EF234101"] >= 20
+    assert snap.downstream_counts["EF234101"] >= 14
 
     ds_closure = client.get_profession_closure("PROF_DS")
     assert {

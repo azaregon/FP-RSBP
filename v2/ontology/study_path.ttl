@@ -18,25 +18,25 @@
     :semester 2 ;
     :teachesSkill :Skill_SK36 .
 
-:Course_EF234403 a owl:NamedIndividual,
-        :CoreCourse ;
-    rdfs:label "EF234403 - Otomata"@en ;
-    :courseCode "EF234403"^^xsd:string ;
-    :courseName "Otomata"^^xsd:string ;
-    :covers :Topic_AMC ;
-    :credits 2 ;
-    :semester 4 ;
-    :teachesSkill :Skill_SK02 .
+:Course_EF234508 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234508 - Sistem Terdistribusi"@en ;
+    :courseCode "EF234508"^^xsd:string ;
+    :courseName "Sistem Terdistribusi"^^xsd:string ;
+    :covers :Topic_NCC ;
+    :credits 3 ;
+    :semester 5 ;
+    :teachesSkill :Skill_SK33 .
 
-:Course_EF234501 a owl:NamedIndividual,
-        :CoreCourse ;
-    rdfs:label "EF234501 - Pemrograman Berbasis Kerangka Kerja"@en ;
-    :courseCode "EF234501"^^xsd:string ;
-    :courseName "Pemrograman Berbasis Kerangka Kerja"^^xsd:string ;
+:Course_EF234509 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234509 - Pemrograman Kompetitif"@en ;
+    :courseCode "EF234509"^^xsd:string ;
+    :courseName "Pemrograman Kompetitif"^^xsd:string ;
     :covers :Topic_AP ;
     :credits 3 ;
     :semester 5 ;
-    :teachesSkill :Skill_SK18 .
+    :teachesSkill :Skill_SK02 .
 
 :Course_EF234510 a owl:NamedIndividual,
         :Elective ;
@@ -57,6 +57,16 @@
     :credits 3 ;
     :semester 5 ;
     :teachesSkill :Skill_SK28 .
+
+:Course_EF234512 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234512 - Manajemen Proyek Perangkat Lunak"@en ;
+    :courseCode "EF234512"^^xsd:string ;
+    :courseName "Manajemen Proyek Perangkat Lunak"^^xsd:string ;
+    :covers :Topic_SE ;
+    :credits 3 ;
+    :semester 5 ;
+    :teachesSkill :Skill_SK38 .
 
 :Course_EF234513 a owl:NamedIndividual,
         :Elective ;
@@ -117,16 +127,6 @@
     :credits 3 ;
     :semester 5 ;
     :teachesSkill :Skill_SK05 .
-
-:Course_EF234601 a owl:NamedIndividual,
-        :CoreCourse ;
-    rdfs:label "EF234601 - Pemrograman Perangkat Bergerak"@en ;
-    :courseCode "EF234601"^^xsd:string ;
-    :courseName "Pemrograman Perangkat Bergerak"^^xsd:string ;
-    :covers :Topic_AP ;
-    :credits 3 ;
-    :semester 6 ;
-    :teachesSkill :Skill_SK24 .
 
 :Course_EF234603 a owl:NamedIndividual,
         :CoreCourse ;
@@ -251,16 +251,36 @@
     :semester 7 ;
     :teachesSkill :Skill_SK37 .
 
-:Course_EF234702 a owl:NamedIndividual,
-        :CoreCourse ;
-    rdfs:label "EF234702 - Proposal Tugas Akhir"@en ;
-    :courseCode "EF234702"^^xsd:string ;
-    :courseName "Proposal Tugas Akhir"^^xsd:string ;
-    :covers :Topic_GENERAL ;
-    :credits 2 ;
-    :minCredits 120 ;
+:Course_EF234703 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234703 - Teknologi IoT"@en ;
+    :courseCode "EF234703"^^xsd:string ;
+    :courseName "Teknologi IoT"^^xsd:string ;
+    :covers :Topic_NETICS ;
+    :credits 3 ;
     :semester 7 ;
-    :teachesSkill :Skill_SK36 .
+    :teachesSkill :Skill_SK29 .
+
+:Course_EF234704 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234704 - Komputasi Awan"@en ;
+    :courseCode "EF234704"^^xsd:string ;
+    :courseName "Komputasi Awan"^^xsd:string ;
+    :covers :Topic_NCC ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK23 .
+
+:Course_EF234707 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234707 - Pemrograman Data Sains Terapan"@en ;
+    :courseCode "EF234707"^^xsd:string ;
+    :courseName "Pemrograman Data Sains Terapan"^^xsd:string ;
+    :covers :Topic_AP ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK01,
+        :Skill_SK08 .
 
 :Course_EF234710 a owl:NamedIndividual,
         :Elective ;
@@ -273,6 +293,106 @@
     :teachesSkill :Skill_SK06,
         :Skill_SK28 .
 
+:Course_EF234712 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234712 - Data Besar"@en ;
+    :courseCode "EF234712"^^xsd:string ;
+    :courseName "Data Besar"^^xsd:string ;
+    :covers :Topic_IIM ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK09 .
+
+:Course_EF234713 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234713 - Komputasi Kuantum"@en ;
+    :courseCode "EF234713"^^xsd:string ;
+    :courseName "Komputasi Kuantum"^^xsd:string ;
+    :covers :Topic_IIM ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK02 .
+
+:Course_EF234714 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234714 - T.K. Algoritma dan Pemrograman"@en ;
+    :courseCode "EF234714"^^xsd:string ;
+    :courseName "T.K. Algoritma dan Pemrograman"^^xsd:string ;
+    :covers :Topic_AP ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK02 .
+
+:Course_EF234715 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234715 - T.K. Teknologi Jaringan dan Keamanan Siber Cerdas"@en ;
+    :courseCode "EF234715"^^xsd:string ;
+    :courseName "T.K. Teknologi Jaringan dan Keamanan Siber Cerdas"^^xsd:string ;
+    :covers :Topic_NETICS ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK11 .
+
+:Course_EF234716 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234716 - T.K. Grafika, Interaksi, Gim, dan Analitik"@en ;
+    :courseCode "EF234716"^^xsd:string ;
+    :courseName "T.K. Grafika, Interaksi, Gim, dan Analitik"^^xsd:string ;
+    :covers :Topic_GIGA ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK27 .
+
+:Course_EF234717 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234717 - T.K. Komputasi Berbasis Jaringan"@en ;
+    :courseCode "EF234717"^^xsd:string ;
+    :courseName "T.K. Komputasi Berbasis Jaringan"^^xsd:string ;
+    :covers :Topic_NCC ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK33 .
+
+:Course_EF234718 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234718 - T.K. Komputasi Cerdas dan Visi"@en ;
+    :courseCode "EF234718"^^xsd:string ;
+    :courseName "T.K. Komputasi Cerdas dan Visi"^^xsd:string ;
+    :covers :Topic_ICV ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK25 .
+
+:Course_EF234719 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234719 - T.K. Manajemen Cerdas Informasi"@en ;
+    :courseCode "EF234719"^^xsd:string ;
+    :courseName "T.K. Manajemen Cerdas Informasi"^^xsd:string ;
+    :covers :Topic_IIM ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK08 .
+
+:Course_EF234720 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234720 - T.K. Pemodelan dan Komputasi Terapan"@en ;
+    :courseCode "EF234720"^^xsd:string ;
+    :courseName "T.K. Pemodelan dan Komputasi Terapan"^^xsd:string ;
+    :covers :Topic_AMC ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK32 .
+
+:Course_EF234721 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234721 - T.K. Rekayasa Perangkat Lunak"@en ;
+    :courseCode "EF234721"^^xsd:string ;
+    :courseName "T.K. Rekayasa Perangkat Lunak"^^xsd:string ;
+    :covers :Topic_SE ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK20 .
+
 :Course_EF234722 a owl:NamedIndividual,
         :Elective ;
     rdfs:label "EF234722 - Magang"@en ;
@@ -284,16 +404,25 @@
     :teachesSkill :Skill_SK36,
         :Skill_SK38 .
 
-:Course_EF234801 a owl:NamedIndividual,
-        :CoreCourse ;
-    rdfs:label "EF234801 - Tugas Akhir"@en ;
-    :courseCode "EF234801"^^xsd:string ;
-    :courseName "Tugas Akhir"^^xsd:string ;
-    :covers :Topic_GENERAL ;
-    :credits 5 ;
-    :semester 8 ;
-    :teachesSkill :Skill_SK36,
-        :Skill_SK38 .
+:Course_EF234726 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234726 - Robotika"@en ;
+    :courseCode "EF234726"^^xsd:string ;
+    :courseName "Robotika"^^xsd:string ;
+    :covers :Topic_ICV ;
+    :credits 3 ;
+    :semester 7 ;
+    :teachesSkill :Skill_SK06 .
+
+:Course_EK234501 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EK234501 - Penambangan Teks"@en ;
+    :courseCode "EK234501"^^xsd:string ;
+    :courseName "Penambangan Teks"^^xsd:string ;
+    :covers :Topic_ICV ;
+    :credits 3 ;
+    :semester 6 ;
+    :teachesSkill :Skill_SK26 .
 
 :Course_UG234901 a owl:NamedIndividual,
         :CoreCourse ;
@@ -537,7 +666,7 @@
     :courseName "Aljabar Linier"^^xsd:string ;
     :covers :Topic_AMC ;
     :credits 3 ;
-    :prerequisiteOf :Course_EF234713 ;
+    :prerequisiteOf :Course_EF234204 ;
     :semester 1 ;
     :teachesSkill :Skill_SK03 .
 
@@ -548,7 +677,7 @@
     :courseName "Komputasi Numerik"^^xsd:string ;
     :covers :Topic_AMC ;
     :credits 3 ;
-    :hasPrerequisite :Course_EF234102 ;
+    :hasPrerequisite :Course_EF234103 ;
     :semester 2 ;
     :teachesSkill :Skill_SK03 .
 
@@ -570,20 +699,31 @@
     :courseName "Konsep Pengembangan Perangkat Lunak"^^xsd:string ;
     :covers :Topic_SE ;
     :credits 2 ;
-    :prerequisiteOf :Course_EF234512 ;
+    :prerequisiteOf :Course_ER234301 ;
     :semester 3 ;
     :teachesSkill :Skill_SK20 .
 
-:Course_EF234401 a owl:NamedIndividual,
+:Course_EF234403 a owl:NamedIndividual,
         :CoreCourse ;
-    rdfs:label "EF234401 - Pemrograman Jaringan"@en ;
-    :courseCode "EF234401"^^xsd:string ;
-    :courseName "Pemrograman Jaringan"^^xsd:string ;
-    :covers :Topic_NCC ;
-    :credits 3 ;
-    :prerequisiteOf :Course_EF234705 ;
+    rdfs:label "EF234403 - Otomata"@en ;
+    :courseCode "EF234403"^^xsd:string ;
+    :courseName "Otomata"^^xsd:string ;
+    :covers :Topic_AMC ;
+    :credits 2 ;
+    :hasPrerequisite :Course_SM234201 ;
     :semester 4 ;
-    :teachesSkill :Skill_SK11 .
+    :teachesSkill :Skill_SK02 .
+
+:Course_EF234501 a owl:NamedIndividual,
+        :CoreCourse ;
+    rdfs:label "EF234501 - Pemrograman Berbasis Kerangka Kerja"@en ;
+    :courseCode "EF234501"^^xsd:string ;
+    :courseName "Pemrograman Berbasis Kerangka Kerja"^^xsd:string ;
+    :covers :Topic_AP ;
+    :credits 3 ;
+    :hasPrerequisite :Course_EF234302 ;
+    :semester 5 ;
+    :teachesSkill :Skill_SK18 .
 
 :Course_EF234502 a owl:NamedIndividual,
         :CoreCourse ;
@@ -595,6 +735,17 @@
     :hasPrerequisite :Course_EF234303 ;
     :semester 5 ;
     :teachesSkill :Skill_SK13 .
+
+:Course_EF234505 a owl:NamedIndividual,
+        :CoreCourse ;
+    rdfs:label "EF234505 - Rekayasa Sistem Berbasis Pengetahuan"@en ;
+    :courseCode "EF234505"^^xsd:string ;
+    :courseName "Rekayasa Sistem Berbasis Pengetahuan"^^xsd:string ;
+    :covers :Topic_IIM ;
+    :credits 3 ;
+    :hasPrerequisite :Course_EF234404 ;
+    :semester 5 ;
+    :teachesSkill :Skill_SK10 .
 
 :Course_EF234506 a owl:NamedIndividual,
         :Elective ;
@@ -629,6 +780,28 @@
     :semester 5 ;
     :teachesSkill :Skill_SK25 .
 
+:Course_EF234518 a owl:NamedIndividual,
+        :Elective ;
+    rdfs:label "EF234518 - Penambangan Data"@en ;
+    :courseCode "EF234518"^^xsd:string ;
+    :courseName "Penambangan Data"^^xsd:string ;
+    :covers :Topic_ICV ;
+    :credits 3 ;
+    :hasPrerequisite :Course_EF234406 ;
+    :semester 5 ;
+    :teachesSkill :Skill_SK08 .
+
+:Course_EF234601 a owl:NamedIndividual,
+        :CoreCourse ;
+    rdfs:label "EF234601 - Pemrograman Perangkat Bergerak"@en ;
+    :courseCode "EF234601"^^xsd:string ;
+    :courseName "Pemrograman Perangkat Bergerak"^^xsd:string ;
+    :covers :Topic_AP ;
+    :credits 3 ;
+    :hasPrerequisite :Course_EF234302 ;
+    :semester 6 ;
+    :teachesSkill :Skill_SK24 .
+
 :Course_EF234602 a owl:NamedIndividual,
         :CoreCourse ;
     rdfs:label "EF234602 - Interaksi Manusia dan Komputer"@en ;
@@ -636,7 +809,7 @@
     :courseName "Interaksi Manusia dan Komputer"^^xsd:string ;
     :covers :Topic_GIGA ;
     :credits 3 ;
-    :hasPrerequisite :Course_ER234301 ;
+    :hasPrerequisite :Course_EF234302 ;
     :semester 6 ;
     :teachesSkill :Skill_SK21 .
 
@@ -729,16 +902,17 @@
     :semester 6 ;
     :teachesSkill :Skill_SK29 .
 
-:Course_EF234703 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234703 - Teknologi IoT"@en ;
-    :courseCode "EF234703"^^xsd:string ;
-    :courseName "Teknologi IoT"^^xsd:string ;
-    :covers :Topic_NETICS ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234303 ;
+:Course_EF234702 a owl:NamedIndividual,
+        :CoreCourse ;
+    rdfs:label "EF234702 - Proposal Tugas Akhir"@en ;
+    :courseCode "EF234702"^^xsd:string ;
+    :courseName "Proposal Tugas Akhir"^^xsd:string ;
+    :covers :Topic_GENERAL ;
+    :credits 2 ;
+    :minCredits 120 ;
+    :prerequisiteOf :Course_EF234801 ;
     :semester 7 ;
-    :teachesSkill :Skill_SK29 .
+    :teachesSkill :Skill_SK36 .
 
 :Course_EF234705 a owl:NamedIndividual,
         :Elective ;
@@ -795,126 +969,17 @@
     :semester 7 ;
     :teachesSkill :Skill_SK27 .
 
-:Course_EF234712 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234712 - Data Besar"@en ;
-    :courseCode "EF234712"^^xsd:string ;
-    :courseName "Data Besar"^^xsd:string ;
-    :covers :Topic_IIM ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234404 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK09 .
-
-:Course_EF234713 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234713 - Komputasi Kuantum"@en ;
-    :courseCode "EF234713"^^xsd:string ;
-    :courseName "Komputasi Kuantum"^^xsd:string ;
-    :covers :Topic_IIM ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234103 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK02 .
-
-:Course_EF234714 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234714 - T.K. Algoritma dan Pemrograman"@en ;
-    :courseCode "EF234714"^^xsd:string ;
-    :courseName "T.K. Algoritma dan Pemrograman"^^xsd:string ;
-    :covers :Topic_AP ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234405 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK02 .
-
-:Course_EF234715 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234715 - T.K. Teknologi Jaringan dan Keamanan Siber Cerdas"@en ;
-    :courseCode "EF234715"^^xsd:string ;
-    :courseName "T.K. Teknologi Jaringan dan Keamanan Siber Cerdas"^^xsd:string ;
-    :covers :Topic_NETICS ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234303 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK11 .
-
-:Course_EF234716 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234716 - T.K. Grafika, Interaksi, Gim, dan Analitik"@en ;
-    :courseCode "EF234716"^^xsd:string ;
-    :courseName "T.K. Grafika, Interaksi, Gim, dan Analitik"^^xsd:string ;
-    :covers :Topic_GIGA ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234504 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK27 .
-
-:Course_EF234717 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234717 - T.K. Komputasi Berbasis Jaringan"@en ;
-    :courseCode "EF234717"^^xsd:string ;
-    :courseName "T.K. Komputasi Berbasis Jaringan"^^xsd:string ;
-    :covers :Topic_NCC ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234303 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK33 .
-
-:Course_EF234718 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234718 - T.K. Komputasi Cerdas dan Visi"@en ;
-    :courseCode "EF234718"^^xsd:string ;
-    :courseName "T.K. Komputasi Cerdas dan Visi"^^xsd:string ;
-    :covers :Topic_ICV ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234406 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK25 .
-
-:Course_EF234719 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234719 - T.K. Manajemen Cerdas Informasi"@en ;
-    :courseCode "EF234719"^^xsd:string ;
-    :courseName "T.K. Manajemen Cerdas Informasi"^^xsd:string ;
-    :covers :Topic_IIM ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234404 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK08 .
-
-:Course_EF234720 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234720 - T.K. Pemodelan dan Komputasi Terapan"@en ;
-    :courseCode "EF234720"^^xsd:string ;
-    :courseName "T.K. Pemodelan dan Komputasi Terapan"^^xsd:string ;
-    :covers :Topic_AMC ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234503 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK32 .
-
-:Course_EF234721 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234721 - T.K. Rekayasa Perangkat Lunak"@en ;
-    :courseCode "EF234721"^^xsd:string ;
-    :courseName "T.K. Rekayasa Perangkat Lunak"^^xsd:string ;
-    :covers :Topic_SE ;
-    :credits 3 ;
-    :hasPrerequisite :Course_ER234301 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK20 .
-
-:Course_EF234726 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234726 - Robotika"@en ;
-    :courseCode "EF234726"^^xsd:string ;
-    :courseName "Robotika"^^xsd:string ;
-    :covers :Topic_ICV ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EK234201 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK06 .
+:Course_EF234801 a owl:NamedIndividual,
+        :CoreCourse ;
+    rdfs:label "EF234801 - Tugas Akhir"@en ;
+    :courseCode "EF234801"^^xsd:string ;
+    :courseName "Tugas Akhir"^^xsd:string ;
+    :covers :Topic_GENERAL ;
+    :credits 5 ;
+    :hasPrerequisite :Course_EF234702 ;
+    :semester 8 ;
+    :teachesSkill :Skill_SK36,
+        :Skill_SK38 .
 
 :Course_ER234402 a owl:NamedIndividual,
         :Elective ;
@@ -1096,8 +1161,8 @@
     :courseName "Sistem Digital"^^xsd:string ;
     :covers :Topic_NETICS ;
     :credits 3 ;
-    :prerequisiteOf :Course_EF234203,
-        :Course_EF234204 ;
+    :prerequisiteOf :Course_EF234202,
+        :Course_EF234203 ;
     :semester 1 ;
     :teachesSkill :Skill_SK12 .
 
@@ -1113,6 +1178,18 @@
     :semester 1 ;
     :teachesSkill :Skill_SK05 .
 
+:Course_EF234203 a owl:NamedIndividual,
+        :CoreCourse ;
+    rdfs:label "EF234203 - Organisasi Komputer"@en ;
+    :courseCode "EF234203"^^xsd:string ;
+    :courseName "Organisasi Komputer"^^xsd:string ;
+    :covers :Topic_NETICS ;
+    :credits 3 ;
+    :hasPrerequisite :Course_EF234102 ;
+    :prerequisiteOf :Course_EF234607 ;
+    :semester 2 ;
+    :teachesSkill :Skill_SK12 .
+
 :Course_EF234301 a owl:NamedIndividual,
         :CoreCourse ;
     rdfs:label "EF234301 - Pemrograman Web"@en ;
@@ -1126,18 +1203,6 @@
     :teachesSkill :Skill_SK17,
         :Skill_SK18 .
 
-:Course_EF234302 a owl:NamedIndividual,
-        :CoreCourse ;
-    rdfs:label "EF234302 - Pemrograman Berorientasi Objek"@en ;
-    :courseCode "EF234302"^^xsd:string ;
-    :courseName "Pemrograman Berorientasi Objek"^^xsd:string ;
-    :covers :Topic_AP ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234201 ;
-    :prerequisiteOf :Course_ER234301 ;
-    :semester 3 ;
-    :teachesSkill :Skill_SK19 .
-
 :Course_EF234305 a owl:NamedIndividual,
         :CoreCourse ;
     rdfs:label "EF234305 - Matematika Diskrit"@en ;
@@ -1146,8 +1211,32 @@
     :covers :Topic_AMC ;
     :credits 3 ;
     :hasPrerequisite :Course_SM234201 ;
-    :prerequisiteOf :Course_EF234405 ;
+    :prerequisiteOf :Course_EF234402 ;
     :semester 3 ;
+    :teachesSkill :Skill_SK02 .
+
+:Course_EF234401 a owl:NamedIndividual,
+        :CoreCourse ;
+    rdfs:label "EF234401 - Pemrograman Jaringan"@en ;
+    :courseCode "EF234401"^^xsd:string ;
+    :courseName "Pemrograman Jaringan"^^xsd:string ;
+    :covers :Topic_NCC ;
+    :credits 3 ;
+    :hasPrerequisite :Course_EF234303 ;
+    :prerequisiteOf :Course_EF234705 ;
+    :semester 4 ;
+    :teachesSkill :Skill_SK11 .
+
+:Course_EF234405 a owl:NamedIndividual,
+        :CoreCourse ;
+    rdfs:label "EF234405 - Perancangan dan Analisis Algoritma"@en ;
+    :courseCode "EF234405"^^xsd:string ;
+    :courseName "Perancangan dan Analisis Algoritma"^^xsd:string ;
+    :covers :Topic_AP ;
+    :credits 3 ;
+    :hasPrerequisite :Course_EF234201 ;
+    :prerequisiteOf :Course_EF234706 ;
+    :semester 4 ;
     :teachesSkill :Skill_SK02 .
 
 :Course_EF234504 a owl:NamedIndividual,
@@ -1157,70 +1246,10 @@
     :courseName "Grafika Komputer"^^xsd:string ;
     :covers :Topic_GIGA ;
     :credits 3 ;
-    :prerequisiteOf :Course_EF234711,
-        :Course_EF234716 ;
+    :hasPrerequisite :Course_EF234302 ;
+    :prerequisiteOf :Course_EF234711 ;
     :semester 5 ;
     :teachesSkill :Skill_SK27 .
-
-:Course_EF234505 a owl:NamedIndividual,
-        :CoreCourse ;
-    rdfs:label "EF234505 - Rekayasa Sistem Berbasis Pengetahuan"@en ;
-    :courseCode "EF234505"^^xsd:string ;
-    :courseName "Rekayasa Sistem Berbasis Pengetahuan"^^xsd:string ;
-    :covers :Topic_IIM ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234404,
-        :Course_EK234201 ;
-    :semester 5 ;
-    :teachesSkill :Skill_SK10 .
-
-:Course_EF234508 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234508 - Sistem Terdistribusi"@en ;
-    :courseCode "EF234508"^^xsd:string ;
-    :courseName "Sistem Terdistribusi"^^xsd:string ;
-    :covers :Topic_NCC ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234202,
-        :Course_EF234303 ;
-    :semester 5 ;
-    :teachesSkill :Skill_SK33 .
-
-:Course_EF234509 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234509 - Pemrograman Kompetitif"@en ;
-    :courseCode "EF234509"^^xsd:string ;
-    :courseName "Pemrograman Kompetitif"^^xsd:string ;
-    :covers :Topic_AP ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234201,
-        :Course_EF234405 ;
-    :semester 5 ;
-    :teachesSkill :Skill_SK02 .
-
-:Course_EF234512 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234512 - Manajemen Proyek Perangkat Lunak"@en ;
-    :courseCode "EF234512"^^xsd:string ;
-    :courseName "Manajemen Proyek Perangkat Lunak"^^xsd:string ;
-    :covers :Topic_SE ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234307,
-        :Course_ER234301 ;
-    :semester 5 ;
-    :teachesSkill :Skill_SK38 .
-
-:Course_EF234518 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234518 - Penambangan Data"@en ;
-    :courseCode "EF234518"^^xsd:string ;
-    :courseName "Penambangan Data"^^xsd:string ;
-    :covers :Topic_ICV ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234406 ;
-    :prerequisiteOf :Course_EK234501 ;
-    :semester 5 ;
-    :teachesSkill :Skill_SK08 .
 
 :Course_EF234607 a owl:NamedIndividual,
         :Elective ;
@@ -1234,42 +1263,17 @@
     :semester 6 ;
     :teachesSkill :Skill_SK15 .
 
-:Course_EF234704 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234704 - Komputasi Awan"@en ;
-    :courseCode "EF234704"^^xsd:string ;
-    :courseName "Komputasi Awan"^^xsd:string ;
-    :covers :Topic_NCC ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234202,
-        :Course_EF234303 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK23 .
-
-:Course_EF234707 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EF234707 - Pemrograman Data Sains Terapan"@en ;
-    :courseCode "EF234707"^^xsd:string ;
-    :courseName "Pemrograman Data Sains Terapan"^^xsd:string ;
-    :covers :Topic_AP ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234201,
-        :Course_EF234406 ;
-    :semester 7 ;
-    :teachesSkill :Skill_SK01,
-        :Skill_SK08 .
-
-:Course_EK234501 a owl:NamedIndividual,
-        :Elective ;
-    rdfs:label "EK234501 - Penambangan Teks"@en ;
-    :courseCode "EK234501"^^xsd:string ;
-    :courseName "Penambangan Teks"^^xsd:string ;
+:Course_EK234201 a owl:NamedIndividual,
+        :CoreCourse ;
+    rdfs:label "EK234201 - Konsep Kecerdasan Artifisial"@en ;
+    :courseCode "EK234201"^^xsd:string ;
+    :courseName "Konsep Kecerdasan Artifisial"^^xsd:string ;
     :covers :Topic_ICV ;
     :credits 3 ;
-    :hasPrerequisite :Course_EF234406,
-        :Course_EF234518 ;
-    :semester 6 ;
-    :teachesSkill :Skill_SK26 .
+    :hasPrerequisite :Course_EF234201 ;
+    :prerequisiteOf :Course_EF234406 ;
+    :semester 3 ;
+    :teachesSkill :Skill_SK10 .
 
 :Skill_SK10 a owl:NamedIndividual,
         :Skill ;
@@ -1362,15 +1366,15 @@
     :requiredFor :Profession_PROF_CS ;
     :skillId "SK34"^^xsd:string .
 
-:Course_EF234203 a owl:NamedIndividual,
+:Course_EF234202 a owl:NamedIndividual,
         :CoreCourse ;
-    rdfs:label "EF234203 - Organisasi Komputer"@en ;
-    :courseCode "EF234203"^^xsd:string ;
-    :courseName "Organisasi Komputer"^^xsd:string ;
+    rdfs:label "EF234202 - Sistem Operasi"@en ;
+    :courseCode "EF234202"^^xsd:string ;
+    :courseName "Sistem Operasi"^^xsd:string ;
     :covers :Topic_NETICS ;
-    :credits 3 ;
+    :credits 4 ;
     :hasPrerequisite :Course_EF234102 ;
-    :prerequisiteOf :Course_EF234202,
+    :prerequisiteOf :Course_EF234303,
         :Course_EF234607 ;
     :semester 2 ;
     :teachesSkill :Skill_SK12 .
@@ -1382,11 +1386,24 @@
     :courseName "Probabilitas dan Statistik"^^xsd:string ;
     :covers :Topic_AMC ;
     :credits 3 ;
-    :hasPrerequisite :Course_SM234201 ;
+    :hasPrerequisite :Course_EF234305 ;
     :prerequisiteOf :Course_EF234503,
         :Course_EF234708 ;
     :semester 4 ;
     :teachesSkill :Skill_SK04 .
+
+:Course_EF234404 a owl:NamedIndividual,
+        :CoreCourse ;
+    rdfs:label "EF234404 - Manajemen Basis Data"@en ;
+    :courseCode "EF234404"^^xsd:string ;
+    :courseName "Manajemen Basis Data"^^xsd:string ;
+    :covers :Topic_IIM ;
+    :credits 3 ;
+    :hasPrerequisite :Course_EF234104 ;
+    :prerequisiteOf :Course_EF234505,
+        :Course_EF234615 ;
+    :semester 4 ;
+    :teachesSkill :Skill_SK05 .
 
 :Skill_SK01 a owl:NamedIndividual,
         :Skill ;
@@ -1448,19 +1465,48 @@
     :prefLabel "distributed computing"^^xsd:string ;
     :skillId "SK33"^^xsd:string .
 
-:Course_EK234201 a owl:NamedIndividual,
+:Course_EF234201 a owl:NamedIndividual,
         :CoreCourse ;
-    rdfs:label "EK234201 - Konsep Kecerdasan Artifisial"@en ;
-    :courseCode "EK234201"^^xsd:string ;
-    :courseName "Konsep Kecerdasan Artifisial"^^xsd:string ;
+    rdfs:label "EF234201 - Struktur Data"@en ;
+    :courseCode "EF234201"^^xsd:string ;
+    :courseName "Struktur Data"^^xsd:string ;
+    :covers :Topic_AP ;
+    :credits 4 ;
+    :hasPrerequisite :Course_EF234101 ;
+    :prerequisiteOf :Course_EF234302,
+        :Course_EF234405,
+        :Course_EK234201 ;
+    :semester 2 ;
+    :teachesSkill :Skill_SK02,
+        :Skill_SK22 .
+
+:Course_EF234406 a owl:NamedIndividual,
+        :CoreCourse ;
+    rdfs:label "EF234406 - Pembelajaran Mesin"@en ;
+    :courseCode "EF234406"^^xsd:string ;
+    :courseName "Pembelajaran Mesin"^^xsd:string ;
     :covers :Topic_ICV ;
     :credits 3 ;
-    :hasPrerequisite :Course_EF234201 ;
-    :prerequisiteOf :Course_EF234406,
-        :Course_EF234505,
-        :Course_EF234726 ;
-    :semester 3 ;
-    :teachesSkill :Skill_SK10 .
+    :hasPrerequisite :Course_EK234201 ;
+    :prerequisiteOf :Course_EF234517,
+        :Course_EF234518,
+        :Course_EF234619 ;
+    :semester 4 ;
+    :teachesSkill :Skill_SK06 .
+
+:Course_EF234503 a owl:NamedIndividual,
+        :CoreCourse ;
+    rdfs:label "EF234503 - Pemodelan dan Simulasi"@en ;
+    :courseCode "EF234503"^^xsd:string ;
+    :courseName "Pemodelan dan Simulasi"^^xsd:string ;
+    :covers :Topic_AMC ;
+    :credits 3 ;
+    :hasPrerequisite :Course_EF234402 ;
+    :prerequisiteOf :Course_EF234609,
+        :Course_EF234610,
+        :Course_EF234709 ;
+    :semester 5 ;
+    :teachesSkill :Skill_SK32 .
 
 :Course_SM234201 a owl:NamedIndividual,
         :CoreCourse ;
@@ -1472,7 +1518,7 @@
     :hasPrerequisite :Course_SM234101 ;
     :prerequisiteOf :Course_EF234304,
         :Course_EF234305,
-        :Course_EF234402 ;
+        :Course_EF234403 ;
     :semester 2 ;
     :teachesSkill :Skill_SK03 .
 
@@ -1504,65 +1550,36 @@
     :prefLabel "3D modelling"^^xsd:string ;
     :skillId "SK27"^^xsd:string .
 
-:Course_EF234202 a owl:NamedIndividual,
+:Course_EF234302 a owl:NamedIndividual,
         :CoreCourse ;
-    rdfs:label "EF234202 - Sistem Operasi"@en ;
-    :courseCode "EF234202"^^xsd:string ;
-    :courseName "Sistem Operasi"^^xsd:string ;
-    :covers :Topic_NETICS ;
-    :credits 4 ;
-    :hasPrerequisite :Course_EF234203 ;
-    :prerequisiteOf :Course_EF234303,
-        :Course_EF234508,
-        :Course_EF234607,
-        :Course_EF234704 ;
-    :semester 2 ;
-    :teachesSkill :Skill_SK12 .
-
-:Course_EF234404 a owl:NamedIndividual,
-        :CoreCourse ;
-    rdfs:label "EF234404 - Manajemen Basis Data"@en ;
-    :courseCode "EF234404"^^xsd:string ;
-    :courseName "Manajemen Basis Data"^^xsd:string ;
-    :covers :Topic_IIM ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234104 ;
-    :prerequisiteOf :Course_EF234505,
-        :Course_EF234615,
-        :Course_EF234712,
-        :Course_EF234719 ;
-    :semester 4 ;
-    :teachesSkill :Skill_SK05 .
-
-:Course_EF234405 a owl:NamedIndividual,
-        :CoreCourse ;
-    rdfs:label "EF234405 - Perancangan dan Analisis Algoritma"@en ;
-    :courseCode "EF234405"^^xsd:string ;
-    :courseName "Perancangan dan Analisis Algoritma"^^xsd:string ;
+    rdfs:label "EF234302 - Pemrograman Berorientasi Objek"@en ;
+    :courseCode "EF234302"^^xsd:string ;
+    :courseName "Pemrograman Berorientasi Objek"^^xsd:string ;
     :covers :Topic_AP ;
     :credits 3 ;
-    :hasPrerequisite :Course_EF234201,
-        :Course_EF234305 ;
-    :prerequisiteOf :Course_EF234509,
-        :Course_EF234706,
-        :Course_EF234714 ;
-    :semester 4 ;
-    :teachesSkill :Skill_SK02 .
+    :hasPrerequisite :Course_EF234201 ;
+    :prerequisiteOf :Course_EF234501,
+        :Course_EF234504,
+        :Course_EF234601,
+        :Course_EF234602 ;
+    :semester 3 ;
+    :teachesSkill :Skill_SK19 .
 
-:Course_EF234503 a owl:NamedIndividual,
+:Course_ER234301 a owl:NamedIndividual,
         :CoreCourse ;
-    rdfs:label "EF234503 - Pemodelan dan Simulasi"@en ;
-    :courseCode "EF234503"^^xsd:string ;
-    :courseName "Pemodelan dan Simulasi"^^xsd:string ;
-    :covers :Topic_AMC ;
+    rdfs:label "ER234301 - Perancangan Perangkat Lunak"@en ;
+    :courseCode "ER234301"^^xsd:string ;
+    :courseName "Perancangan Perangkat Lunak"^^xsd:string ;
+    :covers :Topic_SE ;
     :credits 3 ;
-    :hasPrerequisite :Course_EF234402 ;
-    :prerequisiteOf :Course_EF234609,
-        :Course_EF234610,
-        :Course_EF234709,
-        :Course_EF234720 ;
-    :semester 5 ;
-    :teachesSkill :Skill_SK32 .
+    :hasPrerequisite :Course_EF234307 ;
+    :prerequisiteOf :Course_ER234402,
+        :Course_ER234403,
+        :Course_ER234503,
+        :Course_ER234505 ;
+    :semester 4 ;
+    :teachesSkill :Skill_SK19,
+        :Skill_SK20 .
 
 :Skill_SK08 a owl:NamedIndividual,
         :Skill ;
@@ -1581,23 +1598,6 @@
     :partOf :Topic_GIGA ;
     :prefLabel "digital game creation systems"^^xsd:string ;
     :skillId "SK28"^^xsd:string .
-
-:Course_EF234201 a owl:NamedIndividual,
-        :CoreCourse ;
-    rdfs:label "EF234201 - Struktur Data"@en ;
-    :courseCode "EF234201"^^xsd:string ;
-    :courseName "Struktur Data"^^xsd:string ;
-    :covers :Topic_AP ;
-    :credits 4 ;
-    :hasPrerequisite :Course_EF234101 ;
-    :prerequisiteOf :Course_EF234302,
-        :Course_EF234405,
-        :Course_EF234509,
-        :Course_EF234707,
-        :Course_EK234201 ;
-    :semester 2 ;
-    :teachesSkill :Skill_SK02,
-        :Skill_SK22 .
 
 :Skill_SK11 a owl:NamedIndividual,
         :Skill ;
@@ -1633,41 +1633,23 @@
     :prefLabel "ICT project management"^^xsd:string ;
     :skillId "SK38"^^xsd:string .
 
-:Course_EF234406 a owl:NamedIndividual,
+:Course_EF234303 a owl:NamedIndividual,
         :CoreCourse ;
-    rdfs:label "EF234406 - Pembelajaran Mesin"@en ;
-    :courseCode "EF234406"^^xsd:string ;
-    :courseName "Pembelajaran Mesin"^^xsd:string ;
-    :covers :Topic_ICV ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EK234201 ;
-    :prerequisiteOf :Course_EF234517,
-        :Course_EF234518,
-        :Course_EF234619,
-        :Course_EF234707,
-        :Course_EF234718,
-        :Course_EK234501 ;
-    :semester 4 ;
-    :teachesSkill :Skill_SK06 .
-
-:Course_ER234301 a owl:NamedIndividual,
-        :CoreCourse ;
-    rdfs:label "ER234301 - Perancangan Perangkat Lunak"@en ;
-    :courseCode "ER234301"^^xsd:string ;
-    :courseName "Perancangan Perangkat Lunak"^^xsd:string ;
-    :covers :Topic_SE ;
-    :credits 3 ;
-    :hasPrerequisite :Course_EF234302 ;
-    :prerequisiteOf :Course_EF234512,
-        :Course_EF234602,
-        :Course_EF234721,
-        :Course_ER234402,
-        :Course_ER234403,
-        :Course_ER234503,
-        :Course_ER234505 ;
-    :semester 4 ;
-    :teachesSkill :Skill_SK19,
-        :Skill_SK20 .
+    rdfs:label "EF234303 - Jaringan Komputer"@en ;
+    :courseCode "EF234303"^^xsd:string ;
+    :courseName "Jaringan Komputer"^^xsd:string ;
+    :covers :Topic_NETICS ;
+    :credits 4 ;
+    :hasPrerequisite :Course_EF234202 ;
+    :prerequisiteOf :Course_EF234401,
+        :Course_EF234502,
+        :Course_EF234506,
+        :Course_EF234507,
+        :Course_EF234604,
+        :Course_EF234606,
+        :Course_EF234625 ;
+    :semester 3 ;
+    :teachesSkill :Skill_SK11 .
 
 :Profession_PROF_CS a owl:NamedIndividual,
         :Profession ;
@@ -1714,28 +1696,6 @@
     :escoCode "2513.1"^^xsd:string ;
     :professionId "PROF_WD"^^xsd:string ;
     :professionName "Web Developer"^^xsd:string .
-
-:Course_EF234303 a owl:NamedIndividual,
-        :CoreCourse ;
-    rdfs:label "EF234303 - Jaringan Komputer"@en ;
-    :courseCode "EF234303"^^xsd:string ;
-    :courseName "Jaringan Komputer"^^xsd:string ;
-    :covers :Topic_NETICS ;
-    :credits 4 ;
-    :hasPrerequisite :Course_EF234202 ;
-    :prerequisiteOf :Course_EF234502,
-        :Course_EF234506,
-        :Course_EF234507,
-        :Course_EF234508,
-        :Course_EF234604,
-        :Course_EF234606,
-        :Course_EF234625,
-        :Course_EF234703,
-        :Course_EF234704,
-        :Course_EF234715,
-        :Course_EF234717 ;
-    :semester 3 ;
-    :teachesSkill :Skill_SK11 .
 
 :Profession_PROF_DS a owl:NamedIndividual,
         :Profession ;

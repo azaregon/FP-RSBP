@@ -57,7 +57,7 @@ To preserve backward compatibility while incorporating full Kurikulum 2023 + ESC
 | Metric | Baseline Dataset (`import/`) | Enriched v2 Dataset (`v2/import/`) |
 | :--- | :---: | :---: |
 | **Courses (`:Course`)** | 109 (`49 Core`, `60 Elective`, incl. `min_semester` & `min_credits`) | 109 (`49 Core`, `60 Elective`, incl. `min_semester` & `min_credits`) |
-| **Prerequisite Edges (`:PREREQUISITE_OF`)** | 69 (41 handbook + 28 inference, DAG, `0` cycles) | 69 (41 handbook + 28 inference, DAG, `0` cycles) |
+| **Prerequisite Edges (`:PREREQUISITE_OF`)** | 49 (48 Peta Studi Bara tree edges + `EF234702 -> EF234801`, DAG, `0` cycles) | 49 (48 Peta Studi Bara tree edges + `EF234702 -> EF234801`, DAG, `0` cycles) |
 | **Skills (`:Skill`)** | 38 ESCO v1.2.1 UUID skills (`SK01–SK38`) w/ `pref_label` & `alt_labels` | 38 official ESCO v1.2.1 UUID skills w/ `pref_label` & `alt_labels` |
 | **Topics (`:Topic`)** | 9 penjurusan topics (`NETICS`, `NCC`, `AP`, `IIM`, `SE`, `ICV`, `AMC`, `GIGA`, `GENERAL`) | 9 penjurusan topics (`NETICS`, `NCC`, `AP`, `IIM`, `SE`, `ICV`, `AMC`, `GIGA`, `GENERAL`) |
 | **Professions (`:Profession`)** | 8 (`PROF_DS`, `PROF_CS`, `PROF_WD`, `PROF_AI`, `PROF_NC`, `PROF_ME`, `PROF_IT`, `PROF_SM`) | 3 (`PROF_DS`, `PROF_CS`, `PROF_WD`) |
@@ -65,7 +65,7 @@ To preserve backward compatibility while incorporating full Kurikulum 2023 + ESC
 | **Course–Skill Edges (`:TEACHES_SKILL`)** | 121 (100% of 109 courses teach `>= 1` skill) | 121 (100% of 109 courses teach `>= 1` skill) |
 | **Course–Topic Edges (`:COVERS`)** | 109 (exactly 1 topic per course) | 109 (exactly 1 topic per course) |
 | **Job Postings (`:JobPosting`)** | — | 30 job postings (`180 :REQUIRES_SKILL` + `30 :FOR_PROFESSION`) |
-| **OWL 2 Ontology & SPARQL Checks** | — | `v2/ontology/study_path.owl` (1,644 RDF triples, 159 individuals, **7/7 SPARQL checks = 0 violations**) |
+| **OWL 2 Ontology & SPARQL Checks** | — | `v2/ontology/study_path.owl` (1,604 RDF triples, 159 individuals, **7/7 SPARQL checks = 0 violations**) |
 
 ### 2.3 Representative Data Samples
 - **`import/courses.csv`:** `EF234406,Pembelajaran Mesin,3,4,core,0,0` | `EF234518,Penambangan Data,3,5,elective,0,0`
@@ -83,7 +83,7 @@ Each KBE technique in the hybrid architecture has a single, non-overlapping resp
 
 | KR Technique | Artifact(s) | Exact Responsibility & Rationale |
 | :--- | :--- | :--- |
-| **OWL 2 Ontology (Protégé)** | `v2/ontology/study_path.owl`, `study_path.ttl` | Formal TBox schema (`Course`, disjoint `CoreCourse`/`Elective`, `Skill`, `Topic`, `Profession`), `owl:TransitiveProperty` on `prerequisiteOf` & `subTopicOf`, `owl:inverseOf`, domain/range axioms, and ABox individuals (1,644 triples, 159 individuals). |
+| **OWL 2 Ontology (Protégé)** | `v2/ontology/study_path.owl`, `study_path.ttl` | Formal TBox schema (`Course`, disjoint `CoreCourse`/`Elective`, `Skill`, `Topic`, `Profession`), `owl:TransitiveProperty` on `prerequisiteOf` & `subTopicOf`, `owl:inverseOf`, domain/range axioms, and ABox individuals (1,604 triples, 159 individuals). |
 | **SPARQL Validation Gate** | `v2/sparql/consistency_checks.rq`, `run_sparql_checks.py` | Pre-export automated consistency verification (`CHECK_A`–`CHECK_G`): labels, domain/range conformance, disjointness, unique course subtype, ESCO URI completeness, DAG acyclicity, and non-empty skill/topic links (`0` violations). |
 | **Knowledge Graph (Neo4j + Cypher + GDS)** | `cypher/01_schema_and_import.cypher`, `cypher/02_core_queries_and_validation.cypher`, `backend/app/reasoning/neo4j_client.py` | Property graph ABox powering transitive prerequisite closure (`Q1`), earliest semester via `gds.dag.longestPath` / Cypher `max(length)` (`Q2`), grade-aware skill gaps (`Q3`), provenance paths (`Q4`), bottleneck centrality & failure cascades (`Q5`), and topic traversal (`Q6`). |
 | **Propositional Logic (SymPy CNF)** | `backend/app/reasoning/prereq_cnf.py` | Normalizes compound boolean prerequisite expressions (e.g., `EF234101 & (EF234202 | EF234203)`) into canonical Conjunctive Normal Form (CNF) clauses via `sympy.logic.boolalg.to_cnf` shared identically by Prolog and Z3. |
@@ -139,13 +139,13 @@ All examples below were generated directly by executing `evaluation/generate_cas
 
 #### Example A — Rani (Sem 3 · Data Scientist · Failed `EF234103 Aljabar Linier`)
 - **Input:** `current_semester = 3`, target = `PROF_DS (Data Scientist)`, `default_max_sks = 24`, transcript of 10 courses — passed 9 courses (`EF234101 Dasar Pemrograman A`, `SM234101 Kalkulus 1 AB`, `SM234201 Kalkulus 2 B`, `EF234201 Struktur Data A`, `EF234104 Sistem Basis Data A`, `EF234305 Matematika Diskrit AB`, `EF234402 Probabilitas dan Statistik A`, `EF234404 Manajemen Basis Data AB`, `EK234201 Konsep Kecerdasan Artifisial B`), **failed `EF234103 Aljabar Linier (E)`**.
-- **Processing (`1636.49 ms`):**
+- **Processing (`3186.26 ms`):**
   - *Prolog `has_skill` (Holds):* Python (computer programming), Statistics, Algebra, Algorithms, Sql.
   - *Prolog `gap` (Missing):* Machine learning, Data mining, Deep learning, Analyse big data, Natural language processing, Cloud technologies, Computer vision.
-  - *Prolog `blocked` (Downstream of `EF234103`):* only `EF234713 Komputasi Kuantum`.
-  - *Sample SymPy CNF clauses:* `CNF(EF234202): EF234203 ; CNF(EF234203): EF234102 ; CNF(EF234204): EF234102 ; CNF(EF234301): EF234104`.
-  - *Z3 Genuine `unsat_core()` within Sem 8:* `prereq_EF234202_0`, `prereq_EF234203_0`, `prereq_EF234303_0`, `req_core_EF234303`, `term_EF234202`, `term_EF234203`, `term_EF234303` - mathematically proving that the unpassed odd/even prerequisite chain `Sistem Digital -> Organisasi Komputer -> Sistem Operasi -> Jaringan Komputer` cannot fit inside Sem 8.
-- **Output:** Extended schedule `Sem 4-11` (`5/24`, `3/24`, `3/24`, `22/24`, `24/24`, `13/24`, `23/24`, `24/24` SKS), status `extended`, readiness `45.7% -> 64.4%`. Because the default religion is Agama Islam, only `UG234901 Agama Islam` is scheduled among the six mutually-exclusive MK Agama (in **Sem 4**). `EF234103 Aljabar Linier` is retaken in **Sem 7 (Ganjil)**; `EF234406 Pembelajaran Mesin` is scheduled in **Sem 4 (Genap)** and `EF234518 Penambangan Data` in **Sem 11 (Ganjil)** as a recommended elective (utility `0.71`, teaches Data mining with direct ESCO & Indonesian job-posting provenance). The explanation for `EF234406` states: *"Compulsory core course scheduled in Semester 4; also builds Machine learning required for Data Scientist."*
+  - *Prolog `blocked` (Downstream of `EF234103`):* `EF234204 Komputasi Numerik`.
+  - *Sample SymPy CNF clauses:* `CNF(EF234202): EF234102 ; CNF(EF234203): EF234102 ; CNF(EF234204): EF234103 ; CNF(EF234301): EF234104`.
+  - *Z3 Genuine `unsat_core()` within Sem 8:* `prereq_EF234202_0`, `prereq_EF234303_0`, `prereq_EF234502_0`, `req_core_EF234502`, `term_EF234303`, `term_EF234502` — mathematically proving that the unpassed odd/even prerequisite chain `Sistem Digital -> Sistem Operasi -> Jaringan Komputer -> Keamanan Informasi` cannot fit inside Sem 8.
+- **Output:** Extended schedule `Sem 4–10` (`11/24`, `21/24`, `14/24`, `24/24`, `20/24`, `17/24`, `10/24` SKS), status `extended`, readiness `45.7% -> 64.4%`. Because the default religion is Agama Islam, only `UG234901 Agama Islam` is scheduled among the six mutually-exclusive MK Agama (in **Sem 6**). `EF234103 Aljabar Linier` is retaken in **Sem 5 (Ganjil)** strictly before `EF234204 Komputasi Numerik` in **Sem 8 (Genap)**; `EF234702 Proposal Tugas Akhir` (Sem 9) strictly precedes `EF234801 Tugas Akhir` (Sem 10); `EF234406 Pembelajaran Mesin` is scheduled in **Sem 4 (Genap)** and `EF234518 Penambangan Data` in **Sem 5 (Ganjil)** as a recommended elective (utility `0.71`, teaches Data mining with direct ESCO & Indonesian job-posting provenance). The explanation for `EF234406` states: *"Compulsory core course scheduled in Semester 4; also builds Machine learning required for Data Scientist."*
 
 #### Example B — Dual-Grade Boundary (`C`/`BC` Weak Skills vs. `>= B` Mastery)
 - **Input:** `current_semester = 2`, `EF234101 (C)`, `EF234201 (BC)`, `EF234103 (B)`; policy `pass_threshold = C`, `skill_threshold = B`.
@@ -153,7 +153,7 @@ All examples below were generated directly by executing `evaluation/generate_cas
 
 #### Example C — What-If Failure Simulation (Budi · Cybersecurity Analyst · Simulated Fail `EF234303`)
 - **Input:** Budi (Sem 4, `PROF_CS`), passed `EF234101 Dasar Pemrograman`, `EF234203 Organisasi Komputer`, `EF234102 Sistem Digital`, `EF234201 Struktur Data`, `EF234202 Sistem Operasi`, `EF234303 Jaringan Komputer`; toggling `EF234303 Jaringan Komputer` to `fail`.
-- **Processing (`14975.88 ms`) & Output:** Identifies **11 blocked downstream courses** (`EF234502`, `EF234506`, `EF234507`, `EF234508`, `EF234604`, `EF234606`, `EF234625`, `EF234703`, `EF234704`, `EF234715`, `EF234717`) with causal chains such as `EF234303 -> EF234502` (*Keamanan Informasi*, depth 1), `EF234303 -> EF234506` (*Teknologi Antar Jaringan*, depth 1), `EF234303 -> EF234507` (*Jaringan Nirkabel*, depth 1), and re-solves the schedule (`Baseline Sem 11 -> Revised Sem 11`, `+0` semesters, with changes such as `EF234501: Sem 5 -> Sem 11`, `EF234704: Sem 5 -> Dropped`, `EF234607: Sem 6 -> Sem 8`, `UG234901 Agama Islam: Sem 6 -> Sem 8`, and `EF234404: Sem 8 -> Sem 6 (moved_earlier)`). Both baseline and revised plans continue to schedule only the selected `UG234901 Agama Islam`.
+- **Processing (`18220.29 ms`) & Output:** Identifies **8 blocked downstream courses** (`EF234401`, `EF234502`, `EF234506`, `EF234507`, `EF234604`, `EF234606`, `EF234625`, `EF234705`) with causal chains such as `EF234303 -> EF234401` (*Pemrograman Jaringan*, depth 1) `-> EF234705` (*Forensik Digital*, depth 2), `EF234303 -> EF234502` (*Keamanan Informasi*, depth 1), `EF234303 -> EF234506` (*Teknologi Antar Jaringan*, depth 1), and re-solves the schedule (`Baseline Sem 12 -> Revised Sem 12`, `+0` semesters, delaying `EF234502`, `EF234104`, `EF234302`, `EF234404`, `EF234501`, `EF234504`, and moving `UG234914` earlier). Both baseline and revised plans continue to schedule only the selected `UG234901 Agama Islam`.
 
 ---
 
@@ -169,7 +169,7 @@ The evaluation suite (`evaluation/`) maps one quantitative or empirical measure 
 
 | Measure | RQ | Protocol & Evidence Artifact | Verified Result (Live Engine) | Pass Target | Status |
 | :--- | :---: | :--- | :--- | :--- | :---: |
-| **OWL/SPARQL Consistency** | RQ1 | 7 SPARQL checks on `v2/ontology/study_path.owl` (`v2/validation/sparql_consistency_report.md`) | **7/7 checks, `0` violations** (1,644 triples, 159 individuals, `0` cycles) | `0` violations | **PASS** |
+| **OWL/SPARQL Consistency** | RQ1 | 7 SPARQL checks on `v2/ontology/study_path.owl` (`v2/validation/sparql_consistency_report.md`) | **7/7 checks, `0` violations** (1,604 triples, 159 individuals, `0` cycles) | `0` violations | **PASS** |
 | **E1 — Plan Validity** | RQ2 | 30 live Z3 plans (`evaluation/verify_validity.py`) | **`30 / 30` valid, `0` violations** | `0` violations | **PASS** |
 | **E2 — Profession Differentiation** | RQ2 | Pairwise elective symmetric diff on Sem 3–4 transcripts (`evaluation/verify_differentiation.py`) | **Min pairwise diff = `7` courses** across all pairs | `>= 3` courses | **PASS** |
 | **E3 — Skill Inference Accuracy** | RQ1 | 5 hand-labelled gold transcripts (`evaluation/evaluate_inference.py`) | **Micro & Macro P = `1.0000`, R = `1.0000`, F1 = `1.0000`** (5/5 weak-skill exact match) | `>= 0.85` | **PASS** |
