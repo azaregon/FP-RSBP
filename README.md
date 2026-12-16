@@ -11,29 +11,31 @@
 
 | Member | NRP | Layer | Responsibilities |
 | :--- | :--- | :--- | :--- |
-| **Ananda Aryasatya Z. A.** | `5025241142` | **Layer 1: Knowledge Base & Ontology** | Curriculum CSVs (`import/*.csv`), ESCO/RPS/Job provenance, Protégé `.owl`, SPARQL checks, `cypher/00–04` |
-| **Bara Semangat R.** | `5025241144` | **Layer 2: Hybrid Reasoning Engine** | Cypher Q1–Q6 + Neo4j GDS, SWI-Prolog inference rules, SymPy CNF parser, Z3 MaxSMT semester packer + unsat core (`LiveReasoningProvider`) |
-| **Adrian Afzal Zaidana** | `5025241151` | **Layer 3: API, Demo UI & Evaluation** | Shared JSON contract (`schemas.py`), FastAPI backend + `MockReasoningProvider`, 5-screen React + Vite Demo UI, Docker Compose, E1–E5 Evaluation Suite |
+| **Ananda Aryasatya Z.A.** | `5025241142` | **Layer 1 Lead Builder & Knowledge Source Owner** | Develops the knowledge base and ontology, including curriculum/ESCO/RPS data acquisition and cleaning, CSV sources, Protégé `.owl` artifacts, SPARQL validation, and Neo4j import seeds. Collaborates with Adrian on reasoning integration with the knowledge graph. |
+| **Adrian Afzal Zaidana** | `5025241151` | **Layer 2–3 Lead Builder** | Collaborates with Ananda on the Cypher/GDS, SWI-Prolog, SymPy CNF, Z3, and greedy reasoning components. Develops the FastAPI backend, shared JSON contract, web interface, Docker configuration, and evaluation tooling. |
+| **Bara Semangat R.** | `5025241144` | **Project Controller, Validator & Refiner** | Controls scope and cross-layer consistency, validates the reasoning system and results, refines the methodology and implementation, executes the full evaluation suite, and produces the final report, presentation materials, and repository guidance. |
 
 ---
 
 ## Architecture & Repository Layout
 
+**Dataset versioning:** `v2/` is the latest corrected and validated knowledge base and the default local/Docker runtime dataset. `import/` is retained as a legacy compatibility snapshot. The canonical `v2/import/` dataset contains eight professions; synthetic job-posting evidence covers Data Scientist, Cybersecurity Analyst, and Web Developer.
+
 ```text
 FP-RSBP/
-├── import/                           # ITS Informatics curriculum CSVs (109 courses, 38 skills, 8 professions, 9 topics)
+├── import/                           # Legacy compatibility baseline (109 courses, 38 skills, 8 professions, 9 topics)
 ├── cypher/                           # Neo4j schema, import, and core validation Cypher scripts
 ├── backend/                          # FastAPI orchestrator & shared ReasoningProvider contract
 │   ├── app/
 │   │   ├── main.py                   # FastAPI entrypoint
 │   │   ├── config.py                 # Environment settings (REASONING_MODE=mock|live)
-│   │   ├── models/schemas.py         # Locked Pydantic v2 JSON API contract (Bara <-> Adrian)
+│   │   ├── models/schemas.py         # Locked Pydantic v2 JSON API contract (Ananda <-> Adrian)
 │   │   ├── repositories/catalog.py   # Live CSV graph loader with backward-compatible safe defaults
 │   │   ├── providers/
 │   │   │   ├── base.py               # ReasoningProvider Protocol
 │   │   │   ├── mock_provider.py      # Deterministic mock provider (REASONING_MODE=mock)
 │   │   │   └── live_provider.py      # Live adapter delegating to Layer 2 HybridReasoningEngine
-│   │   ├── reasoning/                # Layer 2 Hybrid Reasoning Engine (Bara)
+│   │   ├── reasoning/                # Layer 2 Hybrid Reasoning Engine (Ananda + Adrian)
 │   │   │   ├── engine.py             # HybridReasoningEngine orchestrator
 │   │   │   ├── neo4j_client.py       # Cypher Q1-Q6 & Neo4j GDS client (with DAG fallback)
 │   │   │   ├── prereq_cnf.py         # SymPy boolean prerequisite CNF normalizer
@@ -62,8 +64,9 @@ FP-RSBP/
 │   ├── advisor_path_rubric.md        # E4: 20-path advisor evaluation template
 │   └── student_survey_form.md        # E5: Zero-PII volunteer student Likert survey
 ├── docs/
+│   ├── FINAL_PROJECT_GUIDELINES.md   # Final Project guidelines
 │   └── FINAL_PROJECT_REPORT.md       # Complete 5-component Final Project Report
-├── v2/                               # Enriched KB (109 courses, 38 ESCO UUIDs, 30 synthetic jobs, OWL 2 + 7/7 SPARQL)
+├── v2/                               # Canonical latest KB (109 courses, 8 professions, 30 synthetic jobs, OWL 2 + 7/7 SPARQL)
 └── docker-compose.yml                # Neo4j (+ GDS), FastAPI backend, React Nginx frontend
 ```
 
@@ -81,7 +84,7 @@ docker compose up --build
 - **FastAPI OpenAPI Docs:** http://localhost:8000/docs
 - **Neo4j Browser:** http://localhost:7474 (`neo4j` / `studypath123`)
 
-To seed Neo4j from the mounted CSVs, run `cypher/01_schema_and_import.cypher` in Neo4j Browser.
+To seed Neo4j from the latest dataset, copy `v2/import/*.csv` into the Neo4j import directory and run `v2/cypher/01_schema_and_import.cypher` in Neo4j Browser.
 
 ### Option B: Local Development (Windows PowerShell / Linux / macOS)
 
@@ -102,7 +105,7 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173** (Vite automatically proxies `/api/*` to `http://127.0.0.1:8000`).
+Open **http://localhost:5173** (Vite automatically proxies `/api/*` to `http://127.0.0.1:8000`). The backend defaults to `v2/import/`; set `DATA_DIR` to the root `import/` directory only when intentionally testing the legacy dataset.
 
 ---
 

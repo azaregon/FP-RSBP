@@ -10,7 +10,7 @@ COPY backend/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt
 
 COPY backend/app /app/app
-COPY import /app/import
+COPY v2/import /app/import
 
 ENV PYTHONUNBUFFERED=1
 ENV DATA_DIR=/app/import

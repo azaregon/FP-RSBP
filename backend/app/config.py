@@ -7,10 +7,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 def _default_data_dir() -> Path:
-    """Resolve the repository's `import/` directory by default."""
+    """Resolve the latest canonical `v2/import/` directory by default."""
     # backend/app/config.py -> repo root is 3 levels up
     repo_root = Path(__file__).resolve().parents[2]
-    candidate = repo_root / "import"
+    candidate = repo_root / "v2" / "import"
     if candidate.exists():
         return candidate
     return Path("/app/import")

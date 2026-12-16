@@ -1,0 +1,17 @@
+{
+  "dataset_version": "v2",
+  "dataset_path": "v2/import",
+  "status": "canonical",
+  "course_count": 109,
+  "skill_count": 38,
+  "profession_count": 8,
+  "skill_profession_edge_count": 78,
+  "synthetic_job_posting_count": 30,
+  "synthetic_job_professions": [
+    "PROF_DS",
+    "PROF_CS",
+    "PROF_WD"
+  ],
+  "ontology": "v2/ontology/study_path.owl",
+  "sparql_checks": "v2/sparql/consistency_checks.rq"
+}

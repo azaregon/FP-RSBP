@@ -2,3 +2,8 @@ id,name,esco_code
 PROF_DS,Data Scientist,2511.1
 PROF_CS,Cybersecurity Analyst,2529.1
 PROF_WD,Web Developer,2513.1
+PROF_AI,AI & Computer Vision Engineer,2512.4
+PROF_NC,Network & Distributed Systems Engineer,2523.1
+PROF_ME,Mobile Application Developer,2512.2
+PROF_IT,IT Governance & Systems Auditor,2511.3
+PROF_SM,Simulation & Modeling Engineer,2120.2

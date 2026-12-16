@@ -1,9 +1,7 @@
-"""Catalog repository loading real ITS Informatics data from `import/*.csv`.
+"""Catalog repository loading ITS Informatics data from the configured data directory.
 
-Implements PRD Section 6.2 safe schema defaults so Layer 3 works immediately
-with the baseline `azaregon/FP-RSBP` CSVs and seamlessly adopts enriched
-Layer 1 columns (`offered_term`, `source`, `job_freq_count`, `combined_weight`,
-`level`, `prereq_expr`, `advisor_reviewed`) once added by Ananda.
+Implements PRD Section 6.2 safe schema defaults while loading either the
+canonical v2 dataset or an explicitly configured compatibility dataset.
 """
 
 from __future__ import annotations
@@ -127,7 +125,7 @@ class TopicRecord:
 
 
 class CatalogRepository:
-    """In-memory graph catalog backed by `import/*.csv`."""
+    """In-memory graph catalog backed by CSV files in ``data_dir``."""
 
     def __init__(self, data_dir: Path) -> None:
         self.data_dir = Path(data_dir)

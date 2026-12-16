@@ -5,9 +5,9 @@
 > **Department:** Department of Informatics, Institut Teknologi Sepuluh Nopember (ITS)
 > **Repository:** [`https://github.com/azaregon/FP-RSBP`](https://github.com/azaregon/FP-RSBP)
 > **Team Members:**
-> - **Ananda Aryasatya Z. A.** (`5025241142`) — Layer 1: Knowledge Acquisition, OWL Ontology, SPARQL Validation & Neo4j Knowledge Base
-> - **Bara Semangat R.** (`5025241144`) — Layer 2: Hybrid Reasoning Engine (Cypher/GDS, SymPy CNF, SWI-Prolog FOL, Z3 MaxSMT & Greedy Fallback)
-> - **Adrian Afzal Zaidana** (`5025241151`) — Layer 3: Shared API Contract, FastAPI Backend, Interactive Web UI, Docker Packaging & E1–E5 Evaluation Suite
+> - **Ananda Aryasatya Z. A.** (`5025241142`) — Layer 1 Lead Builder: Knowledge Acquisition, OWL Ontology, SPARQL Validation & Neo4j Knowledge Base
+> - **Adrian Afzal Zaidana** (`5025241151`) — Layer 2–3 Lead Builder: Hybrid Reasoning, Shared API Contract, FastAPI Backend, Interactive Web UI & Docker Packaging
+> - **Bara Semangat R.** (`5025241144`) — Project Controller, Validator & Refiner: Cross-Layer Quality Control, Evaluation Execution, Report, Presentation & Repository Documentation
 
 ---
 
@@ -51,21 +51,21 @@ Every node and relationship in the Knowledge Base is grounded in verifiable sour
 | **Job Postings (10 per Profession = 30 Total)** | Skill demand mentions across Data Scientist, Cybersecurity Analyst, and Web Developer roles (`is_actual=false` synthetic complement in `v2/`) | `:JobPosting`, `:REQUIRES_SKILL`, `:FOR_PROFESSION`, `job_freq_count` |
 | **Fictional Test Personas (`students.csv`, `transcripts.csv`)** | Anonymized test transcripts (**Rani**, **Budi**, **Sari**) plus 5 hand-labelled gold transcripts (`evaluation/gold_transcripts.json`) | Ephemeral `:PASSED` / `:FAILED` facts |
 
-### 2.2 Repository Dataset Baselines (`import/` vs. `v2/import/`)
-To preserve backward compatibility while incorporating full Kurikulum 2023 + ESCO UUID enrichment, the repository maintains two fully supported CSV datasets that the backend (`CatalogRepository`) loads dynamically via `DATA_DIR`:
+### 2.2 Repository Dataset Versions (`import/` vs. `v2/import/`)
+`v2/` is the latest corrected and validated knowledge base and is the default local and Docker runtime dataset. The repository retains root `import/` as a legacy compatibility snapshot. The backend (`CatalogRepository`) loads its source dynamically via `DATA_DIR`; set `DATA_DIR` to the root `import/` directory only when intentionally testing the legacy dataset.
 
-| Metric | Baseline Dataset (`import/`) | Enriched v2 Dataset (`v2/import/`) |
+| Metric | Legacy Baseline (`import/`) | Latest Validated Dataset (`v2/import/`) |
 | :--- | :---: | :---: |
 | **Courses (`:Course`)** | 109 (`49 Core`, `60 Elective`, incl. `min_semester` & `min_credits`) | 109 (`49 Core`, `60 Elective`, incl. `min_semester` & `min_credits`) |
 | **Prerequisite Edges (`:PREREQUISITE_OF`)** | 49 (48 Peta Studi Bara tree edges + `EF234702 -> EF234801`, DAG, `0` cycles) | 49 (48 Peta Studi Bara tree edges + `EF234702 -> EF234801`, DAG, `0` cycles) |
 | **Skills (`:Skill`)** | 38 ESCO v1.2.1 UUID skills (`SK01–SK38`) w/ `pref_label` & `alt_labels` | 38 official ESCO v1.2.1 UUID skills w/ `pref_label` & `alt_labels` |
 | **Topics (`:Topic`)** | 9 penjurusan topics (`NETICS`, `NCC`, `AP`, `IIM`, `SE`, `ICV`, `AMC`, `GIGA`, `GENERAL`) | 9 penjurusan topics (`NETICS`, `NCC`, `AP`, `IIM`, `SE`, `ICV`, `AMC`, `GIGA`, `GENERAL`) |
-| **Professions (`:Profession`)** | 8 (`PROF_DS`, `PROF_CS`, `PROF_WD`, `PROF_AI`, `PROF_NC`, `PROF_ME`, `PROF_IT`, `PROF_SM`) | 3 (`PROF_DS`, `PROF_CS`, `PROF_WD`) |
-| **Skill–Profession Edges (`:REQUIRED_FOR`)** | 78 | 32 |
+| **Professions (`:Profession`)** | 8 legacy rows (`PROF_DS`, `PROF_CS`, `PROF_WD`, `PROF_AI`, `PROF_NC`, `PROF_ME`, `PROF_IT`, `PROF_SM`) | 8 canonical v2 rows (same 8 professions) |
+| **Skill–Profession Edges (`:REQUIRED_FOR`)** | 78 legacy rows | 78 canonical v2 rows |
 | **Course–Skill Edges (`:TEACHES_SKILL`)** | 121 (100% of 109 courses teach `>= 1` skill) | 121 (100% of 109 courses teach `>= 1` skill) |
 | **Course–Topic Edges (`:COVERS`)** | 109 (exactly 1 topic per course) | 109 (exactly 1 topic per course) |
 | **Job Postings (`:JobPosting`)** | — | 30 job postings (`180 :REQUIRES_SKILL` + `30 :FOR_PROFESSION`) |
-| **OWL 2 Ontology & SPARQL Checks** | — | `v2/ontology/study_path.owl` (1,604 RDF triples, 159 individuals, **7/7 SPARQL checks = 0 violations**) |
+| **OWL 2 Ontology & SPARQL Checks** | — | `v2/ontology/study_path.owl` (1,680 RDF triples, 164 named individuals, **7/7 SPARQL checks = 0 violations**) |
 
 ### 2.3 Representative Data Samples
 - **`import/courses.csv`:** `EF234406,Pembelajaran Mesin,3,4,core,0,0` | `EF234518,Penambangan Data,3,5,elective,0,0`
@@ -83,7 +83,7 @@ Each KBE technique in the hybrid architecture has a single, non-overlapping resp
 
 | KR Technique | Artifact(s) | Exact Responsibility & Rationale |
 | :--- | :--- | :--- |
-| **OWL 2 Ontology (Protégé)** | `v2/ontology/study_path.owl`, `study_path.ttl` | Formal TBox schema (`Course`, disjoint `CoreCourse`/`Elective`, `Skill`, `Topic`, `Profession`), `owl:TransitiveProperty` on `prerequisiteOf` & `subTopicOf`, `owl:inverseOf`, domain/range axioms, and ABox individuals (1,604 triples, 159 individuals). |
+| **OWL 2 Ontology (Protégé)** | `v2/ontology/study_path.owl`, `study_path.ttl` | Formal TBox schema (`Course`, disjoint `CoreCourse`/`Elective`, `Skill`, `Topic`, `Profession`), `owl:TransitiveProperty` on `prerequisiteOf` & `subTopicOf`, `owl:inverseOf`, domain/range axioms, and ABox individuals (1,680 triples, 164 named individuals). |
 | **SPARQL Validation Gate** | `v2/sparql/consistency_checks.rq`, `run_sparql_checks.py` | Pre-export automated consistency verification (`CHECK_A`–`CHECK_G`): labels, domain/range conformance, disjointness, unique course subtype, ESCO URI completeness, DAG acyclicity, and non-empty skill/topic links (`0` violations). |
 | **Knowledge Graph (Neo4j + Cypher + GDS)** | `cypher/01_schema_and_import.cypher`, `cypher/02_core_queries_and_validation.cypher`, `backend/app/reasoning/neo4j_client.py` | Property graph ABox powering transitive prerequisite closure (`Q1`), earliest semester via `gds.dag.longestPath` / Cypher `max(length)` (`Q2`), grade-aware skill gaps (`Q3`), provenance paths (`Q4`), bottleneck centrality & failure cascades (`Q5`), and topic traversal (`Q6`). |
 | **Propositional Logic (SymPy CNF)** | `backend/app/reasoning/prereq_cnf.py` | Normalizes compound boolean prerequisite expressions (e.g., `EF234101 & (EF234202 | EF234203)`) into canonical Conjunctive Normal Form (CNF) clauses via `sympy.logic.boolalg.to_cnf` shared identically by Prolog and Z3. |
@@ -169,14 +169,14 @@ The evaluation suite (`evaluation/`) maps one quantitative or empirical measure 
 
 | Measure | RQ | Protocol & Evidence Artifact | Verified Result (Live Engine) | Pass Target | Status |
 | :--- | :---: | :--- | :--- | :--- | :---: |
-| **OWL/SPARQL Consistency** | RQ1 | 7 SPARQL checks on `v2/ontology/study_path.owl` (`v2/validation/sparql_consistency_report.md`) | **7/7 checks, `0` violations** (1,604 triples, 159 individuals, `0` cycles) | `0` violations | **PASS** |
+| **OWL/SPARQL Consistency** | RQ1 | 7 SPARQL checks on `v2/ontology/study_path.owl` (`v2/validation/sparql_consistency_report.md`) | **7/7 checks, `0` violations** (1,680 triples, 164 named individuals, `0` cycles) | `0` violations | **PASS** |
 | **E1 — Plan Validity** | RQ2 | 30 live Z3 plans (`evaluation/verify_validity.py`) | **`30 / 30` valid, `0` violations** | `0` violations | **PASS** |
 | **E2 — Profession Differentiation** | RQ2 | Pairwise elective symmetric diff on Sem 3–4 transcripts (`evaluation/verify_differentiation.py`) | **Min pairwise diff = `7` courses** across all pairs | `>= 3` courses | **PASS** |
 | **E3 — Skill Inference Accuracy** | RQ1 | 5 hand-labelled gold transcripts (`evaluation/evaluate_inference.py`) | **Micro & Macro P = `1.0000`, R = `1.0000`, F1 = `1.0000`** (5/5 weak-skill exact match) | `>= 0.85` | **PASS** |
 | **E4 — Structural Provenance** | RQ3 | 90 recommended elective placements across 15 plans (`evaluation/verify_provenance.py`) | **`90 / 90` (`100.0%`)** complete paths & sources | `100%` | **PASS** |
-| **E4 — Advisor Path Review** | RQ3 | Domain expert review of 20 paths (`evaluation/advisor_path_rubric.md`) | Rubric instrument prepared with 20 extracted paths | `>= 80%` valid | **Ready for Sign-off** |
-| **E5 — Student Usefulness** | RQ3 | 5–10 volunteer students, 1–5 Likert, zero PII (`evaluation/student_survey_form.md`) | Ephemeral session protocol & 6-item survey prepared | Median `>= 4.0` | **Ready for Study** |
-| **Automated Test Suite** | All | `pytest` (`test_api.py` + `test_reasoning.py`) | **`16 / 16` PASSED** (incl. `v2/import/` 109-course & MK Agama exclusivity tests) | 100% pass | **PASS** |
+| **E4 — Advisor Path Review** | RQ3 | Domain expert review of 20 paths (`evaluation/advisor_path_rubric.md`) | Instrument and 20 sampled paths prepared; human execution pending | `>= 80%` valid | **Pending Human Review** |
+| **E5 — Student Usefulness** | RQ3 | 5–10 volunteer students, 1–5 Likert, zero PII (`evaluation/student_survey_form.md`) | Ephemeral session protocol and 6-item survey prepared; human execution pending | Median `>= 4.0` | **Pending Human Study** |
+| **Automated Test Suite** | All | `pytest` (`test_api.py` + `test_reasoning.py`) | **`16 / 16` PASSED** in `141.33s` against canonical `v2/import/` on 2026-12-16 (incl. 109-course & MK Agama exclusivity tests); evidence: [`backend_test_execution.md`](../evaluation/reports/backend_test_execution.md) | 100% pass | **PASS** |
 
 Full detailed tables are stored in [`evaluation/reports/evaluation_report.md`](../evaluation/reports/evaluation_report.md) and [`evaluation/reports/evaluation_results.json`](../evaluation/reports/evaluation_results.json).
 

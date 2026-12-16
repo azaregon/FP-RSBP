@@ -1,4 +1,4 @@
-"""Unit & integration tests for Layer 2 Hybrid Reasoning Engine (Bara).
+"""Unit and integration tests for the Layer 2 hybrid reasoning engine.
 
 Covers:
 - SymPy Boolean Prerequisite CNF parser (`prereq_cnf.py`)

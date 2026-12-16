@@ -1043,7 +1043,8 @@
     :escoUri "http://data.europa.eu/esco/skill/ecc4552a-92c5-4222-b18d-faf5ac841080"^^xsd:anyURI ;
     :partOf :Topic_ICV ;
     :prefLabel "deep learning"^^xsd:string ;
-    :requiredFor :Profession_PROF_DS ;
+    :requiredFor :Profession_PROF_AI,
+        :Profession_PROF_DS ;
     :skillId "SK07"^^xsd:string .
 
 :Skill_SK09 a owl:NamedIndividual,
@@ -1053,7 +1054,8 @@
     :escoUri "http://data.europa.eu/esco/skill/47a49cd6-097d-457a-9f7b-c290c14930d5"^^xsd:anyURI ;
     :partOf :Topic_IIM ;
     :prefLabel "analyse big data"^^xsd:string ;
-    :requiredFor :Profession_PROF_DS ;
+    :requiredFor :Profession_PROF_DS,
+        :Profession_PROF_SM ;
     :skillId "SK09"^^xsd:string .
 
 :Skill_SK13 a owl:NamedIndividual,
@@ -1062,7 +1064,9 @@
     :escoUri "http://data.europa.eu/esco/skill/8088750d-8388-4170-a76f-48354c469c44"^^xsd:anyURI ;
     :partOf :Topic_NETICS ;
     :prefLabel "cyber security"^^xsd:string ;
-    :requiredFor :Profession_PROF_CS ;
+    :requiredFor :Profession_PROF_CS,
+        :Profession_PROF_IT,
+        :Profession_PROF_NC ;
     :skillId "SK13"^^xsd:string .
 
 :Skill_SK14 a owl:NamedIndividual,
@@ -1071,7 +1075,8 @@
     :escoUri "http://data.europa.eu/esco/skill/2ddb1226-1117-4eb4-ae65-3a2f5a5a3c80"^^xsd:anyURI ;
     :partOf :Topic_NETICS ;
     :prefLabel "ICT network security risks"^^xsd:string ;
-    :requiredFor :Profession_PROF_CS ;
+    :requiredFor :Profession_PROF_CS,
+        :Profession_PROF_NC ;
     :skillId "SK14"^^xsd:string .
 
 :Skill_SK15 a owl:NamedIndividual,
@@ -1081,7 +1086,8 @@
     :escoUri "http://data.europa.eu/esco/skill/902fb91c-3113-4004-9b4f-79aa86b638b7"^^xsd:anyURI ;
     :partOf :Topic_NETICS ;
     :prefLabel "web application security threats"^^xsd:string ;
-    :requiredFor :Profession_PROF_CS ;
+    :requiredFor :Profession_PROF_CS,
+        :Profession_PROF_NC ;
     :skillId "SK15"^^xsd:string .
 
 :Skill_SK16 a owl:NamedIndividual,
@@ -1090,7 +1096,8 @@
     :escoUri "http://data.europa.eu/esco/skill/118a9b27-1c5a-4214-b685-1a4d9e6365ea"^^xsd:anyURI ;
     :partOf :Topic_NCC ;
     :prefLabel "computer forensics"^^xsd:string ;
-    :requiredFor :Profession_PROF_CS ;
+    :requiredFor :Profession_PROF_CS,
+        :Profession_PROF_NC ;
     :skillId "SK16"^^xsd:string .
 
 :Skill_SK23 a owl:NamedIndividual,
@@ -1102,6 +1109,7 @@
     :prefLabel "cloud technologies"^^xsd:string ;
     :requiredFor :Profession_PROF_CS,
         :Profession_PROF_DS,
+        :Profession_PROF_NC,
         :Profession_PROF_WD ;
     :skillId "SK23"^^xsd:string .
 
@@ -1112,6 +1120,7 @@
     :escoUri "http://data.europa.eu/esco/skill/b8c01891-e3df-4a4b-948d-95b45e1788f5"^^xsd:anyURI ;
     :partOf :Topic_AP ;
     :prefLabel "mobile device software frameworks"^^xsd:string ;
+    :requiredFor :Profession_PROF_ME ;
     :skillId "SK24"^^xsd:string .
 
 :Skill_SK26 a owl:NamedIndividual,
@@ -1121,7 +1130,8 @@
     :escoUri "http://data.europa.eu/esco/skill/fff0e2cd-d0bd-4b02-9daf-158b79d9688a"^^xsd:anyURI ;
     :partOf :Topic_ICV ;
     :prefLabel "natural language processing"^^xsd:string ;
-    :requiredFor :Profession_PROF_DS ;
+    :requiredFor :Profession_PROF_AI,
+        :Profession_PROF_DS ;
     :skillId "SK26"^^xsd:string .
 
 :Skill_SK35 a owl:NamedIndividual,
@@ -1130,7 +1140,8 @@
     :escoUri "http://data.europa.eu/esco/skill/f0de4973-0a70-4644-8fd4-3a97080476f4"^^xsd:anyURI ;
     :partOf :Topic_SE ;
     :prefLabel "DevOps"^^xsd:string ;
-    :requiredFor :Profession_PROF_WD ;
+    :requiredFor :Profession_PROF_IT,
+        :Profession_PROF_WD ;
     :skillId "SK35"^^xsd:string .
 
 :covers a owl:ObjectProperty ;
@@ -1282,6 +1293,7 @@
     :escoUri "http://data.europa.eu/esco/skill/e465a154-93f7-4973-9ce1-31659fe16dd2"^^xsd:anyURI ;
     :partOf :Topic_ICV ;
     :prefLabel "principles of artificial intelligence"^^xsd:string ;
+    :requiredFor :Profession_PROF_AI ;
     :skillId "SK10"^^xsd:string .
 
 :Skill_SK17 a owl:NamedIndividual,
@@ -1291,7 +1303,8 @@
     :escoUri "http://data.europa.eu/esco/skill/0af062de-eb43-41e9-9b96-249e2cd22d26"^^xsd:anyURI ;
     :partOf :Topic_AP ;
     :prefLabel "use markup languages"^^xsd:string ;
-    :requiredFor :Profession_PROF_WD ;
+    :requiredFor :Profession_PROF_ME,
+        :Profession_PROF_WD ;
     :skillId "SK17"^^xsd:string .
 
 :Skill_SK19 a owl:NamedIndividual,
@@ -1300,7 +1313,8 @@
     :escoUri "http://data.europa.eu/esco/skill/5b9cde20-f1b9-4adc-bfb3-dbf70b14138d"^^xsd:anyURI ;
     :partOf :Topic_AP ;
     :prefLabel "use object-oriented programming"^^xsd:string ;
-    :requiredFor :Profession_PROF_WD ;
+    :requiredFor :Profession_PROF_ME,
+        :Profession_PROF_WD ;
     :skillId "SK19"^^xsd:string .
 
 :Skill_SK21 a owl:NamedIndividual,
@@ -1309,7 +1323,8 @@
     :escoUri "http://data.europa.eu/esco/skill/95ee5e38-5c1e-4cd2-a21d-6921390025a9"^^xsd:anyURI ;
     :partOf :Topic_GIGA ;
     :prefLabel "usability engineering"^^xsd:string ;
-    :requiredFor :Profession_PROF_WD ;
+    :requiredFor :Profession_PROF_ME,
+        :Profession_PROF_WD ;
     :skillId "SK21"^^xsd:string .
 
 :Skill_SK22 a owl:NamedIndividual,
@@ -1318,6 +1333,7 @@
     :escoUri "http://data.europa.eu/esco/skill/b633eb55-8f1f-4ae6-ab4c-2022ffe2cb7f"^^xsd:anyURI ;
     :partOf :Topic_AP ;
     :prefLabel "C++"^^xsd:string ;
+    :requiredFor :Profession_PROF_AI ;
     :skillId "SK22"^^xsd:string .
 
 :Skill_SK25 a owl:NamedIndividual,
@@ -1326,7 +1342,8 @@
     :escoUri "http://data.europa.eu/esco/skill/7b0d5000-00da-4864-b776-6de49a87a669"^^xsd:anyURI ;
     :partOf :Topic_ICV ;
     :prefLabel "computer vision"^^xsd:string ;
-    :requiredFor :Profession_PROF_DS ;
+    :requiredFor :Profession_PROF_AI,
+        :Profession_PROF_DS ;
     :skillId "SK25"^^xsd:string .
 
 :Skill_SK29 a owl:NamedIndividual,
@@ -1336,6 +1353,7 @@
     :escoUri "http://data.europa.eu/esco/skill/f049d050-12da-4e40-813a-2b5eb6df6b51"^^xsd:anyURI ;
     :partOf :Topic_NETICS ;
     :prefLabel "Internet of Things"^^xsd:string ;
+    :requiredFor :Profession_PROF_NC ;
     :skillId "SK29"^^xsd:string .
 
 :Skill_SK30 a owl:NamedIndividual,
@@ -1344,7 +1362,8 @@
     :escoUri "http://data.europa.eu/esco/skill/78a74fd1-efc6-49dc-adb1-1b0fbe35c22c"^^xsd:anyURI ;
     :partOf :Topic_SE ;
     :prefLabel "provide software testing documentation"^^xsd:string ;
-    :requiredFor :Profession_PROF_WD ;
+    :requiredFor :Profession_PROF_IT,
+        :Profession_PROF_WD ;
     :skillId "SK30"^^xsd:string .
 
 :Skill_SK31 a owl:NamedIndividual,
@@ -1354,6 +1373,7 @@
     :escoUri "http://data.europa.eu/esco/skill/f28617ad-afdd-4041-814c-216153a38998"^^xsd:anyURI ;
     :partOf :Topic_SE ;
     :prefLabel "analyse software specifications"^^xsd:string ;
+    :requiredFor :Profession_PROF_IT ;
     :skillId "SK31"^^xsd:string .
 
 :Skill_SK34 a owl:NamedIndividual,
@@ -1363,7 +1383,8 @@
     :escoUri "http://data.europa.eu/esco/skill/9bb7a97a-1a16-431e-8ea6-ad0f9f59aa0a"^^xsd:anyURI ;
     :partOf :Topic_IIM ;
     :prefLabel "control objectives for information and related technology"^^xsd:string ;
-    :requiredFor :Profession_PROF_CS ;
+    :requiredFor :Profession_PROF_CS,
+        :Profession_PROF_IT ;
     :skillId "SK34"^^xsd:string .
 
 :Course_EF234202 a owl:NamedIndividual,
@@ -1412,8 +1433,12 @@
     :escoUri "http://data.europa.eu/esco/skill/ccd0a1d9-afda-43d9-b901-96344886e14d"^^xsd:anyURI ;
     :partOf :Topic_AP ;
     :prefLabel "Python (computer programming)"^^xsd:string ;
-    :requiredFor :Profession_PROF_CS,
+    :requiredFor :Profession_PROF_AI,
+        :Profession_PROF_CS,
         :Profession_PROF_DS,
+        :Profession_PROF_ME,
+        :Profession_PROF_NC,
+        :Profession_PROF_SM,
         :Profession_PROF_WD ;
     :skillId "SK01"^^xsd:string .
 
@@ -1424,7 +1449,8 @@
     :escoUri "http://data.europa.eu/esco/skill/7ee4c2ea-b349-4bd2-81a3-ec31475d4833"^^xsd:anyURI ;
     :partOf :Topic_AMC ;
     :prefLabel "statistics"^^xsd:string ;
-    :requiredFor :Profession_PROF_DS ;
+    :requiredFor :Profession_PROF_DS,
+        :Profession_PROF_SM ;
     :skillId "SK04"^^xsd:string .
 
 :Skill_SK05 a owl:NamedIndividual,
@@ -1435,6 +1461,7 @@
     :partOf :Topic_IIM ;
     :prefLabel "SQL"^^xsd:string ;
     :requiredFor :Profession_PROF_DS,
+        :Profession_PROF_IT,
         :Profession_PROF_WD ;
     :skillId "SK05"^^xsd:string .
 
@@ -1444,7 +1471,8 @@
     :escoUri "http://data.europa.eu/esco/skill/f9a6f35b-01a7-40c9-8b61-b6ee46f97272"^^xsd:anyURI ;
     :partOf :Topic_NETICS ;
     :prefLabel "operating systems"^^xsd:string ;
-    :requiredFor :Profession_PROF_CS ;
+    :requiredFor :Profession_PROF_CS,
+        :Profession_PROF_NC ;
     :skillId "SK12"^^xsd:string .
 
 :Skill_SK18 a owl:NamedIndividual,
@@ -1454,7 +1482,8 @@
     :escoUri "http://data.europa.eu/esco/skill/69bbd53f-fbb0-4476-b4b2-ef7844464e28"^^xsd:anyURI ;
     :partOf :Topic_AP ;
     :prefLabel "web programming"^^xsd:string ;
-    :requiredFor :Profession_PROF_WD ;
+    :requiredFor :Profession_PROF_ME,
+        :Profession_PROF_WD ;
     :skillId "SK18"^^xsd:string .
 
 :Skill_SK33 a owl:NamedIndividual,
@@ -1463,6 +1492,9 @@
     :escoUri "http://data.europa.eu/esco/skill/897b393f-e7e0-4248-a40d-d77119694e83"^^xsd:anyURI ;
     :partOf :Topic_NCC ;
     :prefLabel "distributed computing"^^xsd:string ;
+    :requiredFor :Profession_PROF_ME,
+        :Profession_PROF_NC,
+        :Profession_PROF_SM ;
     :skillId "SK33"^^xsd:string .
 
 :Course_EF234201 a owl:NamedIndividual,
@@ -1529,7 +1561,9 @@
     :escoUri "http://data.europa.eu/esco/skill/55e910e4-736d-44cf-bfa9-b15adc5d91d2"^^xsd:anyURI ;
     :partOf :Topic_AMC ;
     :prefLabel "algebra"^^xsd:string ;
-    :requiredFor :Profession_PROF_DS ;
+    :requiredFor :Profession_PROF_AI,
+        :Profession_PROF_DS,
+        :Profession_PROF_SM ;
     :skillId "SK03"^^xsd:string .
 
 :Skill_SK06 a owl:NamedIndividual,
@@ -1538,7 +1572,8 @@
     :escoUri "http://data.europa.eu/esco/skill/3a2d5b45-56e4-4f5a-a55a-4a4a65afdc43"^^xsd:anyURI ;
     :partOf :Topic_ICV ;
     :prefLabel "machine learning"^^xsd:string ;
-    :requiredFor :Profession_PROF_DS ;
+    :requiredFor :Profession_PROF_AI,
+        :Profession_PROF_DS ;
     :skillId "SK06"^^xsd:string .
 
 :Skill_SK27 a owl:NamedIndividual,
@@ -1605,7 +1640,8 @@
     :escoUri "http://data.europa.eu/esco/skill/2164e860-7f20-48bc-b98c-5d9f8a561550"^^xsd:anyURI ;
     :partOf :Topic_NETICS ;
     :prefLabel "design computer network"^^xsd:string ;
-    :requiredFor :Profession_PROF_CS ;
+    :requiredFor :Profession_PROF_CS,
+        :Profession_PROF_NC ;
     :skillId "SK11"^^xsd:string .
 
 :Skill_SK20 a owl:NamedIndividual,
@@ -1614,7 +1650,8 @@
     :escoUri "http://data.europa.eu/esco/skill/2450c3b3-e78e-435b-b84d-e05d984e71dc"^^xsd:anyURI ;
     :partOf :Topic_SE ;
     :prefLabel "software architecture models"^^xsd:string ;
-    :requiredFor :Profession_PROF_WD ;
+    :requiredFor :Profession_PROF_ME,
+        :Profession_PROF_WD ;
     :skillId "SK20"^^xsd:string .
 
 :Skill_SK32 a owl:NamedIndividual,
@@ -1623,6 +1660,7 @@
     :escoUri "http://data.europa.eu/esco/skill/0823ccef-813f-4f22-afef-ac0d68615e8f"^^xsd:anyURI ;
     :partOf :Topic_AMC ;
     :prefLabel "computer simulation"^^xsd:string ;
+    :requiredFor :Profession_PROF_SM ;
     :skillId "SK32"^^xsd:string .
 
 :Skill_SK38 a owl:NamedIndividual,
@@ -1631,6 +1669,7 @@
     :escoUri "http://data.europa.eu/esco/skill/94dd823c-148e-4614-a6e8-99249b16357d"^^xsd:anyURI ;
     :partOf :Topic_SE ;
     :prefLabel "ICT project management"^^xsd:string ;
+    :requiredFor :Profession_PROF_IT ;
     :skillId "SK38"^^xsd:string .
 
 :Course_EF234303 a owl:NamedIndividual,
@@ -1651,12 +1690,33 @@
     :semester 3 ;
     :teachesSkill :Skill_SK11 .
 
+:Profession_PROF_AI a owl:NamedIndividual,
+        :Profession ;
+    rdfs:label "AI & Computer Vision Engineer"@en ;
+    :escoCode "2512.4"^^xsd:string ;
+    :professionId "PROF_AI"^^xsd:string ;
+    :professionName "AI & Computer Vision Engineer"^^xsd:string .
+
 :Profession_PROF_CS a owl:NamedIndividual,
         :Profession ;
     rdfs:label "Cybersecurity Analyst"@en ;
     :escoCode "2529.1"^^xsd:string ;
     :professionId "PROF_CS"^^xsd:string ;
     :professionName "Cybersecurity Analyst"^^xsd:string .
+
+:Profession_PROF_IT a owl:NamedIndividual,
+        :Profession ;
+    rdfs:label "IT Governance & Systems Auditor"@en ;
+    :escoCode "2511.3"^^xsd:string ;
+    :professionId "PROF_IT"^^xsd:string ;
+    :professionName "IT Governance & Systems Auditor"^^xsd:string .
+
+:Profession_PROF_SM a owl:NamedIndividual,
+        :Profession ;
+    rdfs:label "Simulation & Modeling Engineer"@en ;
+    :escoCode "2120.2"^^xsd:string ;
+    :professionId "PROF_SM"^^xsd:string ;
+    :professionName "Simulation & Modeling Engineer"^^xsd:string .
 
 :Skill_SK02 a owl:NamedIndividual,
         :Skill ;
@@ -1666,6 +1726,8 @@
     :partOf :Topic_AP ;
     :prefLabel "algorithms"^^xsd:string ;
     :requiredFor :Profession_PROF_DS,
+        :Profession_PROF_ME,
+        :Profession_PROF_SM,
         :Profession_PROF_WD ;
     :skillId "SK02"^^xsd:string .
 
@@ -1676,6 +1738,9 @@
     :escoUri "http://data.europa.eu/esco/skill/15d76317-c71a-4fa2-aadc-2ecc34e627b7"^^xsd:anyURI ;
     :partOf :Topic_GENERAL ;
     :prefLabel "communication"^^xsd:string ;
+    :requiredFor :Profession_PROF_IT,
+        :Profession_PROF_ME,
+        :Profession_PROF_SM ;
     :skillId "SK36"^^xsd:string .
 
 :Skill_SK37 a owl:NamedIndividual,
@@ -1685,10 +1750,23 @@
     :escoUri "http://data.europa.eu/esco/skill/d2564da5-c21f-4c02-8887-c78a001bb183"^^xsd:anyURI ;
     :partOf :Topic_GENERAL ;
     :prefLabel "adhere to organisational code of ethics"^^xsd:string ;
+    :requiredFor :Profession_PROF_IT,
+        :Profession_PROF_SM ;
     :skillId "SK37"^^xsd:string .
 
-:Profession a owl:Class ;
-    rdfs:label "Target Profession / Occupation"@en .
+:Profession_PROF_ME a owl:NamedIndividual,
+        :Profession ;
+    rdfs:label "Mobile Application Developer"@en ;
+    :escoCode "2512.2"^^xsd:string ;
+    :professionId "PROF_ME"^^xsd:string ;
+    :professionName "Mobile Application Developer"^^xsd:string .
+
+:Profession_PROF_NC a owl:NamedIndividual,
+        :Profession ;
+    rdfs:label "Network & Distributed Systems Engineer"@en ;
+    :escoCode "2523.1"^^xsd:string ;
+    :professionId "PROF_NC"^^xsd:string ;
+    :professionName "Network & Distributed Systems Engineer"^^xsd:string .
 
 :Profession_PROF_WD a owl:NamedIndividual,
         :Profession ;
@@ -1719,11 +1797,11 @@
 :Course a owl:Class ;
     rdfs:label "Academic Course"@en ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty :teachesSkill ;
-            owl:someValuesFrom :Skill ],
-        [ a owl:Restriction ;
             owl:onProperty :covers ;
-            owl:someValuesFrom :Topic ] ;
+            owl:someValuesFrom :Topic ],
+        [ a owl:Restriction ;
+            owl:onProperty :teachesSkill ;
+            owl:someValuesFrom :Skill ] ;
     owl:disjointWith :Profession,
         :Skill,
         :Topic .
@@ -1745,6 +1823,9 @@
     rdfs:label "Rekayasa Perangkat Lunak (SE/RPL)"@en ;
     :topicId "SE"^^xsd:string ;
     :topicName "Rekayasa Perangkat Lunak (SE/RPL)"^^xsd:string .
+
+:Profession a owl:Class ;
+    rdfs:label "Target Profession / Occupation"@en .
 
 :Topic_NETICS a owl:NamedIndividual,
         :Topic ;

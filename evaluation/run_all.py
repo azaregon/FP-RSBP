@@ -2,14 +2,21 @@
 
 from __future__ import annotations
 
+import csv
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 EVAL_DIR = Path(__file__).resolve().parent
+REPO_ROOT = EVAL_DIR.parent
+os.environ.setdefault("DATA_DIR", str(REPO_ROOT / "v2" / "import"))
 if str(EVAL_DIR) not in sys.path:
     sys.path.insert(0, str(EVAL_DIR))
+
+ACTIVE_DATA_DIR = Path(os.environ["DATA_DIR"]).resolve()
+DATASET_MANIFEST = ACTIVE_DATA_DIR.parent / "dataset_manifest.json"
 
 from evaluate_inference import run_e3
 from verify_differentiation import run_e2
@@ -17,14 +24,38 @@ from verify_provenance import run_e4_provenance
 from verify_validity import run_e1
 
 
+def active_dataset_metadata() -> dict[str, str | int]:
+    with (ACTIVE_DATA_DIR / "professions.csv").open("r", encoding="utf-8-sig", newline="") as f:
+        profession_count = sum(1 for _ in csv.DictReader(f))
+
+    if DATASET_MANIFEST.exists():
+        manifest = json.loads(DATASET_MANIFEST.read_text(encoding="utf-8"))
+        version = str(manifest["dataset_version"])
+        status = str(manifest["status"])
+    else:
+        version = "legacy/custom"
+        status = "compatibility"
+
+    return {
+        "version": version,
+        "status": status,
+        "path": str(ACTIVE_DATA_DIR),
+        "profession_count": profession_count,
+    }
+
+
 def generate_markdown_report(e1: dict, e2: dict, e3: dict, e4: dict) -> str:
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    dataset = active_dataset_metadata()
+    profession_count = int(dataset["profession_count"])
+    pair_count = profession_count * (profession_count - 1) // 2
     lines = [
         "# Study Path Planner — Automated Evaluation Report (E1–E4)",
         "",
         f"> **Generated:** {ts}",
-        "> **Owner:** Adrian Afzal Zaidana (`5025241151`) — Layer 3: API, UI & Evaluation",
-        "> **Dataset Baseline:** `azaregon/FP-RSBP/import/*.csv` (109 ITS Informatics courses, 9 topics, 38 ESCO skills, 8 professions)",
+        "> **Evaluation Owner:** Bara Semangat R. (`5025241144`) — Test Execution, Metric Validation & Result Refinement",
+        "> **Implementation Owner:** Adrian Afzal Zaidana (`5025241151`) — Evaluation Tooling, API & UI",
+        f"> **Active Dataset:** `{dataset['path']}` — {dataset['status']} {dataset['version']} dataset with {profession_count} professions",
         "",
         "## 1. Executive Summary",
         "",
@@ -34,8 +65,8 @@ def generate_markdown_report(e1: dict, e2: dict, e3: dict, e4: dict) -> str:
         f"| **E2 — Profession Differentiation** | RQ2 | Pairwise symmetric diff on Sem 3–4 transcripts | **Min diff = {e2['min_pairwise_diff']} courses** | `>= 3` courses | {'**PASS**' if e2['passed'] else '**FAIL**'} |",
         f"| **E3 — Skill Inference Accuracy** | RQ1 | 5 hand-labelled gold transcripts (`gold_transcripts.json`) | **Micro P={e3['micro_precision']:.4f}, R={e3['micro_recall']:.4f}, F1={e3['micro_f1']:.4f}** | `>= 0.85` | {'**PASS**' if e3['passed'] else '**FAIL**'} |",
         f"| **E4 — Structural Provenance** | RQ3 | All recommended electives across 15 baseline plans | **{e4['complete_provenance_count']}/{e4['total_recommended_electives_checked']} ({e4['provenance_completeness_pct']}%)** | `100%` | {'**PASS**' if e4['passed'] else '**FAIL**'} |",
-        "| **E4 — Advisor Path Validity** | RQ3 | Academic advisor / reviewer rates `>= 20` paths | *Pending human review (`advisor_path_rubric.md`)* | `>= 80%` valid | *Template Ready* |",
-        "| **E5 — Student Usefulness** | RQ3 | 5–10 volunteer Informatics students (1–5 Likert, zero PII) | *Pending human study (`student_survey_form.md`)* | Median `>= 4.0` | *Template Ready* |",
+        "| **E4 — Advisor Path Validity** | RQ3 | Academic advisor / reviewer rates `>= 20` paths | *Pending human review (`advisor_path_rubric.md`)* | `>= 80%` valid | *Pending Execution* |",
+        "| **E5 — Student Usefulness** | RQ3 | 5–10 volunteer Informatics students (1–5 Likert, zero PII) | *Pending human study (`student_survey_form.md`)* | Median `>= 4.0` | *Pending Execution* |",
         "",
         "---",
         "",
@@ -61,6 +92,8 @@ def generate_markdown_report(e1: dict, e2: dict, e3: dict, e4: dict) -> str:
             "---",
             "",
             "## 3. E2 — Profession Differentiation Matrix (Sem 3–4 Transcripts)",
+            "",
+            f"> `E2` compares every profession in the active dataset ({profession_count} professions; {pair_count} pairs).",
             "",
             "| Transcript | Pair | Unique to Track A | Unique to Track B | Symmetric Diff | Target (`>= 3`) |",
             "| :--- | :--- | :--- | :--- | :---: | :---: |",
@@ -132,6 +165,7 @@ def main() -> None:
 
     bundle = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
+        "dataset": active_dataset_metadata(),
         "E1": e1,
         "E2": e2,
         "E3": e3,
