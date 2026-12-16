@@ -19,9 +19,11 @@
 
 ## Architecture & Repository Layout
 
+**Dataset versioning:** `v2/` is the latest corrected and validated knowledge base. `import/` is retained as the legacy compatibility baseline used by the default runtime configuration and contains eight professions. Set `DATA_DIR=v2/import` to run the backend against the latest three-profession `v2` dataset.
+
 ```text
 FP-RSBP/
-├── import/                           # ITS Informatics curriculum CSVs (109 courses, 38 skills, 8 professions, 9 topics)
+├── import/                           # Legacy compatibility baseline (109 courses, 38 skills, 8 professions, 9 topics)
 ├── cypher/                           # Neo4j schema, import, and core validation Cypher scripts
 ├── backend/                          # FastAPI orchestrator & shared ReasoningProvider contract
 │   ├── app/
@@ -64,7 +66,7 @@ FP-RSBP/
 ├── docs/
 │   ├── FINAL_PROJECT_GUIDELINES.md   # Final Project guidelines
 │   └── FINAL_PROJECT_REPORT.md       # Complete 5-component Final Project Report
-├── v2/                               # Enriched KB (109 courses, 38 ESCO UUIDs, 30 synthetic jobs, OWL 2 + 7/7 SPARQL)
+├── v2/                               # Latest validated KB (109 courses, 38 ESCO UUIDs, 30 synthetic jobs, OWL 2 + 7/7 SPARQL)
 └── docker-compose.yml                # Neo4j (+ GDS), FastAPI backend, React Nginx frontend
 ```
 

@@ -1,6 +1,6 @@
-# Study Path Planner Knowledge Base (v2 — ITS Informatika 2023/2026)
+# Study Path Planner Knowledge Base (v2 — Latest, ITS Informatika 2023/2026)
 
-Direktori `v2/` berisi artefak Knowledge Base yang telah dirapikan, divalidasi, dan diselaraskan dengan:
+Direktori `v2/` adalah artefak Knowledge Base **latest/terbaru yang telah dikoreksi dan divalidasi**. Direktori `import/` tetap dipertahankan sebagai baseline lama untuk kompatibilitas dan konfigurasi Docker/runtime bawaan. Artefak `v2/` telah diselaraskan dengan:
 1. **Kurikulum Program Studi S1 Teknik Informatika ITS (Tahun Kurikulum 2023)** berdasarkan *Daftar Prasyarat Mata Kuliah SIAKAD*, *Data Kurikulum Program Studi SIAKAD*, dan *Module Handbook Bachelor of Informatics Program (BIP)*.
 2. **Taksonomi Skill ESCO v1.2.1** dengan URI UUID resmi dari portal/API ESCO (`http://data.europa.eu/esco/skill/...`), dilengkapi `pref_label` dan `alt_labels`.
 3. **30 Lowongan Kerja Sintetis `(NOT ACTUAL)`** (10 per profesi: *Data Scientist*, *Cybersecurity Analyst*, *Web Developer*) sebagai pelengkap knowledge base.

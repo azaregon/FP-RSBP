@@ -1,8 +1,10 @@
 """E2 — Profession Differentiation Automated Checker (PRD Section 9).
 
-Computes pairwise symmetric difference of recommended electives across
-(Data Scientist, Cybersecurity Analyst), (Data Scientist, Web Developer),
-and (Cybersecurity Analyst, Web Developer) on identical Sem 3-4 transcripts.
+Computes pairwise symmetric difference of recommended electives for every
+profession available in the active runtime catalog on identical Sem 3-4
+transcripts. Under the legacy default `import/` baseline this covers the
+eight-profession 28-pair matrix; the latest `v2/import/` scope covers three
+professions.
 
 Target: >= 3 differing courses per pair.
 """

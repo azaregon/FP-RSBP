@@ -3,7 +3,8 @@
 > **Generated:** 2026-12-15 16:13 UTC
 > **Evaluation Owner:** Bara Semangat R. (`5025241144`) — Test Execution, Metric Validation & Result Refinement
 > **Implementation Owner:** Adrian Afzal Zaidana (`5025241151`) — Evaluation Tooling, API & UI
-> **Dataset Baseline:** `azaregon/FP-RSBP/import/*.csv` (109 ITS Informatics courses, 9 topics, 38 ESCO skills, 8 professions)
+> **Runtime Baseline:** `azaregon/FP-RSBP/import/*.csv` — retained legacy dataset with 8 professions
+> **Latest Validated Dataset:** `azaregon/FP-RSBP/v2/import/*.csv` — 3-profession scope
 
 ## 1. Executive Summary
 
@@ -13,8 +14,8 @@
 | **E2 — Profession Differentiation** | RQ2 | Pairwise symmetric diff on Sem 3–4 transcripts | **Min diff = 7 courses** | `>= 3` courses | **PASS** |
 | **E3 — Skill Inference Accuracy** | RQ1 | 5 hand-labelled gold transcripts (`gold_transcripts.json`) | **Micro P=1.0000, R=1.0000, F1=1.0000** | `>= 0.85` | **PASS** |
 | **E4 — Structural Provenance** | RQ3 | All recommended electives across 15 baseline plans | **90/90 (100.0%)** | `100%` | **PASS** |
-| **E4 — Advisor Path Validity** | RQ3 | Academic advisor / reviewer rates `>= 20` paths | *Pending human review (`advisor_path_rubric.md`)* | `>= 80%` valid | *Template Ready* |
-| **E5 — Student Usefulness** | RQ3 | 5–10 volunteer Informatics students (1–5 Likert, zero PII) | *Pending human study (`student_survey_form.md`)* | Median `>= 4.0` | *Template Ready* |
+| **E4 — Advisor Path Validity** | RQ3 | Academic advisor / reviewer rates `>= 20` paths | *Pending human review (`advisor_path_rubric.md`)* | `>= 80%` valid | *Pending Execution* |
+| **E5 — Student Usefulness** | RQ3 | 5–10 volunteer Informatics students (1–5 Likert, zero PII) | *Pending human study (`student_survey_form.md`)* | Median `>= 4.0` | *Pending Execution* |
 
 ---
 
@@ -60,6 +61,8 @@
 ---
 
 ## 3. E2 — Profession Differentiation Matrix (Sem 3–4 Transcripts)
+
+> `E2` uses every profession available in the active runtime catalog. This report was generated against the retained legacy `import/` baseline and therefore contains eight professions (28 pairs). The latest `v2/import/` scope contains three professions.
 
 | Transcript | Pair | Unique to Track A | Unique to Track B | Symmetric Diff | Target (`>= 3`) |
 | :--- | :--- | :--- | :--- | :---: | :---: |
