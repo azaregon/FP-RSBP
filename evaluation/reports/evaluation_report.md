@@ -1,10 +1,11 @@
 # Study Path Planner — Automated Evaluation Report (E1–E4)
 
-> **Generated:** 2026-12-15 16:13 UTC
+> **Generated:** 2026-12-15 16:13 UTC (saved E1-E4 baseline)
 > **Evaluation Owner:** Bara Semangat R. (`5025241144`) — Test Execution, Metric Validation & Result Refinement
 > **Implementation Owner:** Adrian Afzal Zaidana (`5025241151`) — Evaluation Tooling, API & UI
-> **Runtime Baseline:** `azaregon/FP-RSBP/import/*.csv` — retained legacy dataset with 8 professions
-> **Latest Validated Dataset:** `azaregon/FP-RSBP/v2/import/*.csv` — 3-profession scope
+> **Active Dataset:** `azaregon/FP-RSBP/v2/import/*.csv` — canonical latest dataset with 8 professions
+> **Legacy Compatibility Dataset:** `azaregon/FP-RSBP/import/*.csv` — retained 8-profession snapshot
+> **Refresh note:** E2 and E4 were rerun against canonical v2 on 2026-12-16 (E2: 28 pairs/transcript, minimum diff 7; E4: 90/90). The full Z3-backed runner did not complete during the refresh, so saved E1/E3 metrics retain their prior run.
 
 ## 1. Executive Summary
 
@@ -62,7 +63,7 @@
 
 ## 3. E2 — Profession Differentiation Matrix (Sem 3–4 Transcripts)
 
-> `E2` uses every profession available in the active runtime catalog. This report was generated against the retained legacy `import/` baseline and therefore contains eight professions (28 pairs). The latest `v2/import/` scope contains three professions.
+> `E2` uses every profession available in the active runtime catalog. This 28-pair result was rerun against the canonical `v2/import/` dataset on 2026-12-16; the retained root `import/` directory is a legacy compatibility snapshot.
 
 | Transcript | Pair | Unique to Track A | Unique to Track B | Symmetric Diff | Target (`>= 3`) |
 | :--- | :--- | :--- | :--- | :---: | :---: |

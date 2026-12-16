@@ -10,7 +10,9 @@ python -m pytest -q
 Pop-Location
 ```
 
-**Result:** `16 passed in 155.53s`
+**Result:** `16 passed in 141.33s`
+
+**Dataset:** Canonical `v2/import/` (8 professions).
 
 **Scope:** Complete `backend/tests/test_api.py` and `backend/tests/test_reasoning.py` suite.
 

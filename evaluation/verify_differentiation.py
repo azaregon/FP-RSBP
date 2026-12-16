@@ -2,9 +2,9 @@
 
 Computes pairwise symmetric difference of recommended electives for every
 profession available in the active runtime catalog on identical Sem 3-4
-transcripts. Under the legacy default `import/` baseline this covers the
-eight-profession 28-pair matrix; the latest `v2/import/` scope covers three
-professions.
+transcripts. The canonical `v2/import/` dataset contains eight professions
+and produces a 28-pair matrix; the retained legacy dataset is selected only
+when `DATA_DIR` explicitly points to the root `import/` directory.
 
 Target: >= 3 differing courses per pair.
 """

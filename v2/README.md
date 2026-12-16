@@ -1,10 +1,12 @@
 # Study Path Planner Knowledge Base (v2 — Latest, ITS Informatika 2023/2026)
 
-Direktori `v2/` adalah artefak Knowledge Base **latest/terbaru yang telah dikoreksi dan divalidasi**. Direktori `import/` tetap dipertahankan sebagai baseline lama untuk kompatibilitas dan konfigurasi Docker/runtime bawaan. Artefak `v2/` telah diselaraskan dengan:
+Direktori `v2/` adalah artefak Knowledge Base **latest/terbaru yang telah dikoreksi dan divalidasi**. Direktori root `import/` tetap dipertahankan sebagai snapshot lama untuk kompatibilitas. Artefak `v2/` telah diselaraskan dengan:
 1. **Kurikulum Program Studi S1 Teknik Informatika ITS (Tahun Kurikulum 2023)** berdasarkan *Daftar Prasyarat Mata Kuliah SIAKAD*, *Data Kurikulum Program Studi SIAKAD*, dan *Module Handbook Bachelor of Informatics Program (BIP)*.
 2. **Taksonomi Skill ESCO v1.2.1** dengan URI UUID resmi dari portal/API ESCO (`http://data.europa.eu/esco/skill/...`), dilengkapi `pref_label` dan `alt_labels`.
 3. **30 Lowongan Kerja Sintetis `(NOT ACTUAL)`** (10 per profesi: *Data Scientist*, *Cybersecurity Analyst*, *Web Developer*) sebagai pelengkap knowledge base.
 4. **Ontologi OWL 2** (`study_path.owl` & `study_path.ttl`) yang siap dibuka di Protégé serta telah lolos 7 pemeriksaan konsistensi SPARQL (`0 pelanggaran`).
+
+Dataset canonical ini mencakup 109 mata kuliah, 38 skill ESCO, 9 topik, dan 8 profesi. Metadata ringkas tersedia di `dataset_manifest.json`.
 
 ---
 
@@ -27,6 +29,10 @@ v2/
 ## Cara Verifikasi Lokal (Python `venv`)
 
 ```powershell
+# 0. Siapkan environment dan dependency untuk generator OWL/validator SPARQL
+python -m venv v2\.venv
+.\v2\.venv\Scripts\python.exe -m pip install -r v2\requirements.txt
+
 # 1. Validasi integritas seluruh CSV & bebas siklus prasyarat (DAG)
 .\v2\.venv\Scripts\python.exe v2\scripts\validate_csvs.py
 

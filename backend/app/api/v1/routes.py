@@ -36,11 +36,11 @@ def get_provider(request: Request) -> ReasoningProvider:
     return request.app.state.provider
 
 
-def _check_neo4j() -> ComponentStatus:
+def _check_neo4j(catalog: CatalogRepository) -> ComponentStatus:
     if not settings.neo4j_enabled:
         return ComponentStatus(
             status="mock",
-            detail="Reading live curriculum directly from import/*.csv (set NEO4J_ENABLED=true to connect to Bolt)",
+            detail=f"Reading live curriculum directly from {catalog.data_dir} (set NEO4J_ENABLED=true to connect to Bolt)",
         )
     try:
         from neo4j import GraphDatabase
@@ -75,7 +75,7 @@ def health_check(
     is_live = isinstance(provider, LiveReasoningProvider) and provider.is_live_ready
     swipl_path = find_swipl_binary()
     components = {
-        "neo4j": _check_neo4j(),
+        "neo4j": _check_neo4j(catalog),
         "gds": ComponentStatus(
             status="ok" if is_live else "mock",
             detail="DAG longestPath & bottleneck reach active (GDS + Cypher fallback)",

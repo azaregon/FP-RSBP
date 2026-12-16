@@ -2,14 +2,21 @@
 
 from __future__ import annotations
 
+import csv
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 EVAL_DIR = Path(__file__).resolve().parent
+REPO_ROOT = EVAL_DIR.parent
+os.environ.setdefault("DATA_DIR", str(REPO_ROOT / "v2" / "import"))
 if str(EVAL_DIR) not in sys.path:
     sys.path.insert(0, str(EVAL_DIR))
+
+ACTIVE_DATA_DIR = Path(os.environ["DATA_DIR"]).resolve()
+DATASET_MANIFEST = ACTIVE_DATA_DIR.parent / "dataset_manifest.json"
 
 from evaluate_inference import run_e3
 from verify_differentiation import run_e2
@@ -17,16 +24,38 @@ from verify_provenance import run_e4_provenance
 from verify_validity import run_e1
 
 
+def active_dataset_metadata() -> dict[str, str | int]:
+    with (ACTIVE_DATA_DIR / "professions.csv").open("r", encoding="utf-8-sig", newline="") as f:
+        profession_count = sum(1 for _ in csv.DictReader(f))
+
+    if DATASET_MANIFEST.exists():
+        manifest = json.loads(DATASET_MANIFEST.read_text(encoding="utf-8"))
+        version = str(manifest["dataset_version"])
+        status = str(manifest["status"])
+    else:
+        version = "legacy/custom"
+        status = "compatibility"
+
+    return {
+        "version": version,
+        "status": status,
+        "path": str(ACTIVE_DATA_DIR),
+        "profession_count": profession_count,
+    }
+
+
 def generate_markdown_report(e1: dict, e2: dict, e3: dict, e4: dict) -> str:
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    dataset = active_dataset_metadata()
+    profession_count = int(dataset["profession_count"])
+    pair_count = profession_count * (profession_count - 1) // 2
     lines = [
         "# Study Path Planner — Automated Evaluation Report (E1–E4)",
         "",
         f"> **Generated:** {ts}",
         "> **Evaluation Owner:** Bara Semangat R. (`5025241144`) — Test Execution, Metric Validation & Result Refinement",
         "> **Implementation Owner:** Adrian Afzal Zaidana (`5025241151`) — Evaluation Tooling, API & UI",
-        "> **Runtime Baseline:** `azaregon/FP-RSBP/import/*.csv` — retained legacy dataset with 8 professions",
-        "> **Latest Validated Dataset:** `azaregon/FP-RSBP/v2/import/*.csv` — 3-profession scope",
+        f"> **Active Dataset:** `{dataset['path']}` — {dataset['status']} {dataset['version']} dataset with {profession_count} professions",
         "",
         "## 1. Executive Summary",
         "",
@@ -64,7 +93,7 @@ def generate_markdown_report(e1: dict, e2: dict, e3: dict, e4: dict) -> str:
             "",
             "## 3. E2 — Profession Differentiation Matrix (Sem 3–4 Transcripts)",
             "",
-            "> `E2` uses every profession available in the active runtime catalog. With the default legacy `import/` baseline, the matrix covers eight professions (28 pairs); with `DATA_DIR=v2/import`, the latest validated scope covers three professions.",
+            f"> `E2` compares every profession in the active dataset ({profession_count} professions; {pair_count} pairs).",
             "",
             "| Transcript | Pair | Unique to Track A | Unique to Track B | Symmetric Diff | Target (`>= 3`) |",
             "| :--- | :--- | :--- | :--- | :---: | :---: |",
@@ -136,6 +165,7 @@ def main() -> None:
 
     bundle = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
+        "dataset": active_dataset_metadata(),
         "E1": e1,
         "E2": e2,
         "E3": e3,

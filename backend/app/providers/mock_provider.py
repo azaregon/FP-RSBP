@@ -1,8 +1,7 @@
-"""Deterministic, constraint-valid MockReasoningProvider over real `import/*.csv`.
+"""Deterministic, constraint-valid MockReasoningProvider over the configured CSV catalog.
 
-Used during parallel Layer 3 development (Weeks 12-14) and as a fallback/reference
-implementation obeying the exact same `ReasoningProvider` protocol and Pydantic
-schemas as Bara's Layer 2 `LiveReasoningProvider`.
+Used as a deterministic fallback/reference implementation obeying the exact same
+`ReasoningProvider` protocol and Pydantic schemas as `LiveReasoningProvider`.
 """
 
 from __future__ import annotations
@@ -883,7 +882,7 @@ class MockReasoningProvider:
             sympy_cnf_clauses=cnf_trace,
             cypher_queries=cypher_trace,
             notes=[
-                f"Evaluated {len(self.catalog.courses)} ITS Informatics courses and {len(self.catalog.skills)} ESCO skills from import/*.csv.",
+                f"Evaluated {len(self.catalog.courses)} ITS Informatics courses and {len(self.catalog.skills)} ESCO skills from {self.catalog.data_dir}.",
                 f"Dual grade policy active: pass >= {req.options.pass_threshold}, skill mastery >= {req.options.skill_threshold}.",
                 f"Term parity (Ganjil/Genap): {'ENFORCED' if req.options.enforce_term_parity else 'RELAXED'}.",
                 (

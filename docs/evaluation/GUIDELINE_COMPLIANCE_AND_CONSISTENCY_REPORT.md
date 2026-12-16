@@ -13,7 +13,7 @@ The project substantially fulfills the functional and technical requirements of 
 - The system has a FastAPI backend, React/Vite frontend, Neo4j integration, and Docker deployment.
 - Automated evaluation evidence exists for plan validity, profession differentiation, skill inference, and structural provenance.
 
-The most important unmet requirement is **human validation**. The academic-advisor and student-usefulness protocols are prepared, but no completed sign-off or survey result is stored in the repository. The project also contains several high-impact documentation inconsistencies: the evaluation suite primarily tests three professions, while the retained legacy baseline advertises eight; `v2/` is the latest and corrected three-profession dataset; and the evaluation report generator still uses an outdated team ownership label.
+The most important unmet requirement is **human validation**. The academic-advisor and student-usefulness protocols are prepared, but no completed sign-off or survey result is stored in the repository. The evaluation scope is intentionally mixed: E1 and E4 automate three-profession cases, while E2 now evaluates the full eight-profession canonical dataset. Synthetic job-posting evidence remains available for three professions only.
 
 ## 2. Guideline Compliance Matrix
 
@@ -69,141 +69,153 @@ The README does not list a completed presentation or slide deck as a deliverable
 
 ## 4. Significant Documentation and Repository Inconsistencies
 
-### 4.1 Dataset Scope and Profession Count Require Explicit Versioning
+### 4.1 Evaluation Metrics Cover Different Profession Subsets
 
-**Severity: High**
+**Severity: Medium**
 
-[README.md](../../../README.md) and [FINAL_PROJECT_REPORT.md](../../FINAL_PROJECT_REPORT.md) describe eight professions and the 28-pair readiness matrix. These eight professions belong to the legacy `import/` baseline, which remains in the repository for compatibility. The latest corrected and validated knowledge base is `v2/`; according to the team, `v2` is the current version and supersedes the earlier `import/` dataset.
+[README.md](../../../README.md) and [FINAL_PROJECT_REPORT.md](../../FINAL_PROJECT_REPORT.md) describe eight professions and the 28-pair readiness matrix. These eight professions are now present in canonical `v2/import/`; root `import/` remains as a legacy compatibility snapshot.
 
-The current latest `v2/import/` dataset contains three professions:
+The automated evaluation protocols have different coverage:
 
-- Data Scientist
-- Cybersecurity Analyst
-- Web Developer
-
-This is not inherently an incorrect dataset design. The inconsistency is that documentation does not consistently state whether a result refers to the legacy eight-profession baseline or the latest three-profession `v2` knowledge base.
-
-The quantitative evidence also has a narrower scope:
-
-- `E1` iterates only `PROF_DS`, `PROF_CS`, and `PROF_WD`.
+- `E1` generates 30 plans using `PROF_DS`, `PROF_CS`, and `PROF_WD`.
 - `E3` evaluates skill inference without a professional target.
-- `E4` checks provenance only for the same three professions.
-- [student_survey_form.md](../../../evaluation/student_survey_form.md) asks students to evaluate only those three professions.
-- The latest `v2/import/professions.csv` contains only three professions.
+- `E4` checks structural provenance for those same three professions.
+- `E2` compares all professions in the active runtime catalog and was rerun on canonical `v2/import/`: 8 professions, 28 pairs, minimum symmetric difference 7.
+- [student_survey_form.md](../../../evaluation/student_survey_form.md) currently asks participants to compare three professions.
 
-**Required clarification:** Documentation should identify `v2/` as the latest version, `import/` as the retained compatibility/legacy baseline, and 8-profession behavior as legacy-baseline functionality unless it is explicitly reproduced against `v2/`. E1-E4 results should be identified as evidence for the three-profession quantitative scope.
+This is a difference in evaluation scope rather than a runtime/data inconsistency. Documentation should avoid implying that E1/E4 directly validate all eight professions. Synthetic job-posting evidence also remains limited to the three occupations represented in `job_postings.csv`.
 
-**Status:** **Corrected** in repository documentation and the evaluation report scope labels.
+**Status:** **Clarified** in the evaluation scripts and report. E1/E4 remain narrower by design.
 
-### 4.2 E2 Protocol is Inconsistent with the Evaluation Report
+### 4.2 E2 Protocol and Saved Result Scope
 
-**Severity: High**
+**Severity: Low**
 
-[verify_differentiation.py](../../../evaluation/verify_differentiation.py) computes pairwise differences for every profession returned by the readiness endpoint. Because the normal runtime loads `import/`, the generated report can contain 28-pair matrix data for eight professions. However:
+[verify_differentiation.py](../../../evaluation/verify_differentiation.py) computes pairwise differences for every profession returned by the readiness endpoint. The active runtime now defaults to canonical `v2/import/`, which contains eight professions. The report's E2 matrix was rerun against that dataset on 2026-12-16. The protocol is therefore aligned, with these qualifications:
 
-- The script's module-level documentation says the original protocol covers only Data Scientist, Cybersecurity Analyst, and Web Developer.
-- E1, E3, and E4 still use only those three professions.
-- The README and report describe eight-profession readiness, while the main E1/E3/E4 protocols and the latest `v2/` dataset use three professions.
+- E2 uses all 8 professions (28 pairs).
+- E1 and E4 still use only Data Scientist, Cybersecurity Analyst, and Web Developer.
+- The optional `DATA_DIR` override can run the E2 script against another dataset; report generation now reads active dataset metadata.
 
-The minimum difference of 7 should be presented as the result of the specified legacy-runtime/matrix protocol unless the team reruns it explicitly against the latest `v2/` scope.
+**Status:** **Corrected and verified** on canonical v2: 4 Sem 3-4 transcripts, 28 pairs each, minimum symmetric difference 7 (target >= 3).
 
-**Status:** **Corrected** in [verify_differentiation.py](../../../evaluation/verify_differentiation.py), [run_all.py](../../../evaluation/run_all.py), and [evaluation_report.md](evaluation_report.md).
-
-### 4.3 Evaluation Report Ownership Metadata is Stale
+### 4.3 Evaluation Report Ownership Metadata — Resolved
 
 **Severity: Medium**
 
-[evaluation_report.md](evaluation_report.md) and [FINAL_PROJECT_REPORT.md](../../FINAL_PROJECT_REPORT.md) now identify Bara as the evaluation owner and Adrian as the implementation/evaluation-tooling owner. The following source path still generates old ownership text:
+[evaluation_report.md](evaluation_report.md) and [FINAL_PROJECT_REPORT.md](../../FINAL_PROJECT_REPORT.md) identify Bara as the evaluation owner and Adrian as the implementation/evaluation-tooling owner. [run_all.py](../../../evaluation/run_all.py) now generates the same ownership labels.
 
-- [run_all.py](../../../evaluation/run_all.py) contains `Owner: Adrian Afzal Zaidana — Layer 3: API, UI & Evaluation`.
+**Status:** **Resolved**.
 
-Running `evaluation/run_all.py` will overwrite the report with stale ownership metadata.
-
-**Required correction:** The generator should use the updated ownership split.
-
-**Status:** **Corrected** in [run_all.py](../../../evaluation/run_all.py) and [evaluation_report.md](evaluation_report.md).
-
-### 4.4 Test Ownership Comment is Stale
+### 4.4 Test Ownership Comment — Resolved
 
 **Severity: Medium**
 
-[test_reasoning.py](../../../backend/tests/test_reasoning.py) begins with “Unit & integration tests for Layer 2 Hybrid Reasoning Engine (Bara).” This conflicts with the updated ownership model, under which Ananda and Adrian build the reasoning implementation and Bara validates/refines it.
+[test_reasoning.py](../../../backend/tests/test_reasoning.py) now uses a neutral implementation description consistent with the team ownership model.
 
-**Required correction:** Change the file-level description to a neutral implementation description or the agreed collaborative ownership.
+**Status:** **Resolved**.
 
-**Status:** **Corrected** in [test_reasoning.py](../../../backend/tests/test_reasoning.py).
-
-### 4.5 Legacy and Latest Dataset Versions Need Explicit Naming
+### 4.5 Legacy and Latest Dataset Versions — Resolved
 
 **Severity: Medium**
 
-The repository retains `import/` as the earlier/legacy baseline and provides `v2/` as the latest corrected, validated knowledge base. They have equivalent course totals in this repository, but differ materially:
+The repository retains root `import/` as the earlier/legacy snapshot and uses `v2/` as the latest corrected, validated knowledge base. Both now contain the same 8 professions and 78 skill-profession mappings, and their shared curriculum files are byte-identical:
 
-- `import/` contains 8 professions and 78 skill-profession edges.
-- `v2/import/` contains 3 professions and 32 skill-profession edges.
-- `v2/import/` adds synthetic job-posting data.
+- Both contain 8 professions and 78 skill-profession edges.
+- `v2/import/` additionally contains synthetic job-posting data.
 - `v2/import/` is the latest and enriched source for OWL and 30 synthetic jobs.
 - `v2/` is the current validated dataset and should be treated as the recommended source for final project documentation and verification.
 
-This version relationship is accurate in the repository structure, but README-level summaries should explicitly label `import/` as legacy/compatibility baseline rather than describing both directories as equally current.
+The runtime default, Docker image, and compose volume now use `v2/import/`; documentation labels root `import/` as legacy compatibility.
 
-**Status:** **Corrected** in [README.md](../../../README.md), [FINAL_PROJECT_REPORT.md](../../FINAL_PROJECT_REPORT.md), and [v2/README.md](../../../v2/README.md).
+**Status:** **Corrected and verified**. v2 CSV validation reports 8 professions and 78 mappings.
 
-### 4.6 Automated Test Claims Need a Clear Execution Snapshot
+### 4.6 Automated Test Claims — Resolved
 
 **Severity: Medium**
 
-The final report states that `16 / 16` automated tests passed. Static source counting finds 16 test functions:
+The final report states that `16 / 16` automated tests passed. Static source counting confirms 16 test functions:
 
 - 9 tests in `backend/tests/test_api.py`
 - 7 tests in `backend/tests/test_reasoning.py`
 
-However, no pytest execution was available in the current shell because pytest is not installed in the detected Python environment. The repository should preserve a timestamped test execution result or an explicit command/run log alongside the claim.
+The complete suite was run after switching the default catalog to canonical v2. `python -m pytest -q` completed with `16 passed in 141.33s` on 2026-12-16. The command, dataset, and result are recorded in [backend_test_execution.md](../../evaluation/reports/backend_test_execution.md).
 
-**Status:** **Corrected**. Backend dependencies were installed from `backend/requirements.txt`, and `python -m pytest -q` completed with `16 passed in 155.53s` on 2026-12-16. The evidence is recorded in [backend_test_execution.md](../../evaluation/reports/backend_test_execution.md).
+**Status:** **Resolved and verified**.
 
 ### 4.7 E5 Instrument Scope and RQ3 Evidence are Mixed
 
 **Severity: Medium**
 
-The report section on student usefulness says that 5-10 volunteer students should be recruited, but no aggregate result or completed survey is included. The automated report marks E5 as “Template Ready,” while the final report also uses “Ready for Study.” These labels are consistent about pending work, but neither should be interpreted as an executed or passing metric.
+The report section on student usefulness says that 5-10 volunteer students should be recruited, but no aggregate result or completed survey is included. The protocol is explicitly pending. It currently compares three professions even though the canonical system offers eight, so the resulting study will validate only the three selected careers unless its tasks are expanded.
 
 **Status:** **Pending execution; labels corrected** to “Pending Execution” in the automated report and “Pending Human Study” in the final project report.
 
-### 4.8 Generated and Hand-Edited Report Metadata May Drift
+### 4.8 Generated and Hand-Edited Report Metadata
 
 **Severity: Medium**
 
-The evaluation report can be regenerated by `run_all.py`, but ownership and timestamps can be overwritten without a synchronized source. The team ownership, report, and evaluation generator currently need to share one consistent source or naming convention.
+`run_all.py` now reads the active dataset path and profession count for generated report metadata. Report timestamps are generated at execution time by design. The currently committed E1/E3 values are historical; the report explicitly notes that they were not refreshed because the full Z3-backed run did not complete.
 
-**Status:** **Partially corrected** because ownership metadata is now synchronized in `run_all.py` and the report. Timestamp synchronization remains normal generator behavior and is not a defect.
+**Status:** Dataset metadata generation is dynamic; full metric refresh remains pending.
 
 ## 5. Accuracy Assessment of Existing Automated Results
 
 | Metric | Repository claim | Evidence type | Assessment |
 | :--- | :--- | :--- | :--- |
-| OWL/SPARQL | 7/7 checks, 0 violations | Validation report and ontology artifacts | **Credible, but rerun evidence should be timestamped** |
-| E1 Plan validity | 30/30, 0 violations | `evaluation_results.json` and E1 script | **Executable automated result for 3 professions** |
-| E2 Differentiation | Minimum symmetric diff 7 | E2 script/report | **Executable automated result for the legacy-runtime matrix; latest-`v2` scope must be stated separately** |
+| OWL/SPARQL | 7/7 checks, 0 violations; 1,680 triples, 164 named individuals | Regenerated ontology and validation report | **PASS — v2 regenerated and all 7 checks passed on 2026-12-16** |
+| E1 Plan validity | 30/30, 0 violations | `evaluation_results.json` and E1 script | **Historical automated result for 3 target professions; full runner did not complete during this refactor** |
+| E2 Differentiation | Minimum symmetric diff 7 | Direct E2 run against default v2 catalog | **PASS — 4 Sem 3-4 transcripts, all 28 pairs checked on 2026-12-16** |
 | E3 Skill inference | P/R/F1 1.0000 | E3 script/report | **Executed automated result; based on hand-labelled gold data** |
-| E4 Structural provenance | 90/90, 100% | E4 script/report | **Executed structural check, not human advisor validity** |
+| E4 Structural provenance | 90/90, 100% | Direct E4 run against default v2 catalog | **PASS — 90/90 on 2026-12-16; structural check, not human advisor validity** |
 | E4 Advisor validity | 80% target pending | Rubric only | **Not fulfilled** |
 | E5 Student usefulness | Median 4.0 target pending | Survey only | **Not fulfilled** |
-| Backend tests | 16/16 claimed | Timestamped pytest snapshot and complete 16-test suite | **PASS — 16 passed in 155.53s on 2026-12-16** |
+| Backend tests | 16/16 | Timestamped pytest snapshot and complete 16-test suite | **PASS — 16 passed against canonical v2 in 141.33s on 2026-12-16** |
 
 ## 6. Priority Remediation
 
 1. Conduct and record the academic-advisor review for at least 20 paths within the planned three-day period.
 2. Conduct and record the 5-10 student usefulness study within the planned three-day period.
-3. Update `evaluation/run_all.py` with current team ownership and run it once, so the generated report does not revert stale metadata.
-4. Define and document the exact professional scope for each result: legacy baseline/UI (8 professions), latest `v2` dataset (3 professions), or quantitative E1-E4 protocol (3 professions).
-5. Add an explicit “legacy baseline vs latest v2” label in README and final-project report section 2.
-6. Preserve a timestamped pytest execution result in `evaluation/reports/`.
-7. Update stale test and documentation ownership text.
-8. Add the presentation artifact or explicitly state that slide delivery is external to the repository.
+3. Rerun E1 and E3 individually or via `run_all.py` when Z3 runtime permits, then replace historical E1/E3 snapshots.
+4. Decide whether to expand the student study tasks from three to eight professions before the planned human sessions.
+5. Add the presentation artifact or explicitly state that slide delivery is external to the repository.
 
 ## 7. Overall Conclusion
 
 At the repository level, the project meets the core guideline components: domain introduction, knowledge sources, method, implementation, KR artifacts, and automated evaluation. The principal outstanding components are empirical domain-expert validation, student-usefulness validation, and finalized presentation/dissemination evidence.
 
-The strongest documentation risk is version and scope ambiguity. The repository retains an eight-profession legacy baseline in `import/` and uses `v2/` as the latest corrected three-profession knowledge base. The final report should clearly label each result with its dataset version and profession scope instead of presenting legacy and latest behavior as if they were the same baseline.
+The main repository versioning ambiguity is resolved: `v2/import/` is the canonical eight-profession dataset, and root `import/` is retained for compatibility. Remaining evaluation limits are that E1/E4 and the student survey focus on three professions, synthetic job evidence covers three professions, and the full Z3-backed E1-E4 runner did not complete during this refactor.
+
+## 8. `v2/` Refactoring: Implementation and Remaining Work
+
+### 8.1 Canonical Dataset and Compatibility Strategy — Implemented
+
+- `v2/import/` is now the canonical/latest knowledge base.
+- Root `import/` remains in place as a legacy compatibility snapshot; no destructive moves or deletions were made.
+- The canonical `v2/import/` now includes all 8 professions and 78 skill-profession mappings.
+- The 30 synthetic job postings remain explicitly limited to Data Scientist, Cybersecurity Analyst, and Web Developer; no job evidence was fabricated for the other five professions.
+- Dataset metadata is recorded in [dataset_manifest.json](../../../v2/dataset_manifest.json).
+
+### 8.2 Runtime and Artifact Migration — Implemented
+
+- Local backend configuration defaults to `v2/import/`.
+- Docker builds and mounts `v2/import/` as the active catalog, while preserving the `DATA_DIR` override.
+- Backend catalog and health descriptions now report the configured data directory instead of hard-coding root `import/`.
+- OWL and standalone Neo4j seed artifacts were regenerated from canonical v2 data.
+- Validation completed: 109 courses, 8 professions, 78 profession-skill mappings; 0 prerequisite cycles; 7/7 SPARQL checks passed.
+- Backend test suite passed: 16/16 against canonical v2.
+
+### 8.3 Evaluation Migration — Partially Implemented
+
+- `run_all.py` defaults to canonical `v2/import/` and reads the active dataset's manifest/profession count for report metadata.
+- E2 was rerun against canonical v2: 4 Sem 3-4 transcripts, 28 pairs per transcript, minimum symmetric difference 7 (target >= 3).
+- E4 structural provenance was rerun against canonical v2: 90/90 recommendations passed.
+- The full `run_all.py` did not complete during this refactor because repeated Z3 timeouts/fallbacks made it exceed the available run window. No new E1/E3 results are claimed from that attempt.
+- Existing E1/E3 result files remain the prior saved automated results; rerun these independently or retry the full suite when runtime permits.
+
+### 8.4 Remaining Work
+
+1. Re-run E1 and E3 individually or via `run_all.py` and update saved outputs only after successful completion.
+2. Decide whether the planned student usefulness study should cover the current three selected careers or be expanded to all eight professions.
+3. Keep the 5-10 student survey and 20-path advisor review marked pending until the team records actual results.
+4. Consider moving the legacy snapshot under a dedicated archive path only after checking remaining external references and user workflows; it is currently retained at root to avoid breaking compatibility.

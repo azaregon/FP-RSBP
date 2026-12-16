@@ -19,7 +19,7 @@
 
 ## Architecture & Repository Layout
 
-**Dataset versioning:** `v2/` is the latest corrected and validated knowledge base. `import/` is retained as the legacy compatibility baseline used by the default runtime configuration and contains eight professions. Set `DATA_DIR=v2/import` to run the backend against the latest three-profession `v2` dataset.
+**Dataset versioning:** `v2/` is the latest corrected and validated knowledge base and the default local/Docker runtime dataset. `import/` is retained as a legacy compatibility snapshot. The canonical `v2/import/` dataset contains eight professions; synthetic job-posting evidence covers Data Scientist, Cybersecurity Analyst, and Web Developer.
 
 ```text
 FP-RSBP/
@@ -66,7 +66,7 @@ FP-RSBP/
 ├── docs/
 │   ├── FINAL_PROJECT_GUIDELINES.md   # Final Project guidelines
 │   └── FINAL_PROJECT_REPORT.md       # Complete 5-component Final Project Report
-├── v2/                               # Latest validated KB (109 courses, 38 ESCO UUIDs, 30 synthetic jobs, OWL 2 + 7/7 SPARQL)
+├── v2/                               # Canonical latest KB (109 courses, 8 professions, 30 synthetic jobs, OWL 2 + 7/7 SPARQL)
 └── docker-compose.yml                # Neo4j (+ GDS), FastAPI backend, React Nginx frontend
 ```
 
@@ -84,7 +84,7 @@ docker compose up --build
 - **FastAPI OpenAPI Docs:** http://localhost:8000/docs
 - **Neo4j Browser:** http://localhost:7474 (`neo4j` / `studypath123`)
 
-To seed Neo4j from the mounted CSVs, run `cypher/01_schema_and_import.cypher` in Neo4j Browser.
+To seed Neo4j from the latest dataset, copy `v2/import/*.csv` into the Neo4j import directory and run `v2/cypher/01_schema_and_import.cypher` in Neo4j Browser.
 
 ### Option B: Local Development (Windows PowerShell / Linux / macOS)
 
@@ -105,7 +105,7 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:5173** (Vite automatically proxies `/api/*` to `http://127.0.0.1:8000`).
+Open **http://localhost:5173** (Vite automatically proxies `/api/*` to `http://127.0.0.1:8000`). The backend defaults to `v2/import/`; set `DATA_DIR` to the root `import/` directory only when intentionally testing the legacy dataset.
 
 ---
 
