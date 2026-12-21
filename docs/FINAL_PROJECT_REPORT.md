@@ -1,12 +1,12 @@
 # Final Project Report: Study Path Planner
 ## A Hybrid Knowledge-Based Academic Planning System for ITS Informatics
 
-> **Course:** Knowledge-Based Engineering / Rekayasa Sistem Berbasis Pengetahuan (KBE / RSBP) — Class D
-> **Department:** Department of Informatics, Institut Teknologi Sepuluh Nopember (ITS)
-> **Repository:** [`https://github.com/azaregon/FP-RSBP`](https://github.com/azaregon/FP-RSBP)
-> **Team Members:**
-> - **Ananda Aryasatya Z. A.** (`5025241142`) — Layer 1 Lead Builder: Knowledge Acquisition, OWL Ontology, SPARQL Validation & Neo4j Knowledge Base
-> - **Adrian Afzal Zaidana** (`5025241151`) — Layer 2–3 Lead Builder: Hybrid Reasoning, Shared API Contract, FastAPI Backend, Interactive Web UI & Docker Packaging
+> **Course:** Knowledge-Based Engineering / Rekayasa Sistem Berbasis Pengetahuan (KBE / RSBP) — Class D  
+> **Department:** Department of Informatics, Institut Teknologi Sepuluh Nopember (ITS)  
+> **Repository:** [`https://github.com/azaregon/FP-RSBP`](https://github.com/azaregon/FP-RSBP)  
+> **Team Members:**  
+> - **Ananda Aryasatya Z. A.** (`5025241142`) — Layer 1 Lead Builder: Knowledge Acquisition, OWL Ontology, SPARQL Validation & Neo4j Knowledge Base  
+> - **Adrian Afzal Zaidana** (`5025241151`) — Layer 2–3 Lead Builder: Hybrid Reasoning, Shared API Contract, FastAPI Backend, Interactive Web UI & Docker Packaging  
 > - **Bara Semangat R.** (`5025241144`) — Project Controller, Validator & Refiner: Cross-Layer Quality Control, Evaluation Execution, Report, Presentation & Repository Documentation
 
 ---
